@@ -1,3 +1,5 @@
+import { ProjectDocsRequestError } from "@t3tools/contracts";
+import * as ProjectDocs from "./project/ProjectDocs.ts";
 import {
   AgentToolsListError,
   GitCommandError,
@@ -2035,6 +2037,7 @@ export const layerWsRpc = (
       const applicationEvents = yield* OrchestrationEventStore.OrchestrationEventStore;
       const projectStore = yield* ProjectStore.ProjectStoreV2;
       const projectService = yield* ProjectService.ProjectService;
+      const projectDocs = yield* ProjectDocs.ProjectDocs;
       const managedFolders = yield* ManagedProjectFolders.ManagedProjectFolders;
       const threadWorkspace = yield* ThreadWorkspaceService.ThreadWorkspaceService;
       const eventLoopMonitor = yield* EventLoopMonitor.EventLoopMonitor;
@@ -4026,6 +4029,72 @@ export const layerWsRpc = (
                 }),
             ),
           ),
+        [WS_METHODS.projectDocsInit]: (input) =>
+          projectDocs
+            .init(input.projectId)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsStatus]: (input) =>
+          projectDocs
+            .status(input.projectId)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsList]: (input) =>
+          projectDocs
+            .list(input.projectId)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsRead]: (input) =>
+          projectDocs
+            .read(input.projectId, input.path)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsWrite]: (input) =>
+          projectDocs
+            .write(input.projectId, input.path, input.content)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsCommit]: (input) =>
+          projectDocs
+            .commit(input.projectId, input.message)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsLog]: (input) =>
+          projectDocs
+            .log(input.projectId)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsShow]: (input) =>
+          projectDocs
+            .show(input.projectId, input.revision, input.path)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsCheckout]: (input) =>
+          projectDocs
+            .checkout(input.projectId, input.revision)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsSetRemote]: (input) =>
+          projectDocs
+            .setRemote(input.projectId, input.url)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
+        [WS_METHODS.projectDocsSync]: (input) =>
+          projectDocs
+            .sync(input.projectId, input.direction)
+            .pipe(
+              Effect.mapError((error) => new ProjectDocsRequestError({ reason: error.reason })),
+            ),
         [WS_METHODS.projectsMutate]: (mutation) =>
           startup.enqueueCommand(mutateProject(mutation)).pipe(
             Effect.mapError(

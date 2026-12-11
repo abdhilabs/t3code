@@ -1,3 +1,4 @@
+import * as ProjectDocs from "../project/ProjectDocs.ts";
 import { makeAssistantStreamingFilter } from "./assistantStreaming.ts";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import {
@@ -730,6 +731,7 @@ export const layer: Layer.Layer<
   | IdAllocator.IdAllocatorV2
   | ProviderEventIngestor.ProviderEventIngestorV2
   | ServerSettings.ServerSettingsService
+  | ProjectDocs.ProjectDocs
   | McpAppModelContext.McpAppModelContext
   | PreviewAgentActivity.PreviewAgentActivity
   | TurnItemPositionStore.TurnItemPositionStoreV2
@@ -744,6 +746,7 @@ export const layer: Layer.Layer<
     const providerEventIngestor = yield* ProviderEventIngestor.ProviderEventIngestorV2;
     const serverSettings = yield* ServerSettings.ServerSettingsService;
     const mcpAppModelContext = yield* McpAppModelContext.McpAppModelContext;
+    const projectDocs = yield* ProjectDocs.ProjectDocs;
     const previewAgentActivity = yield* PreviewAgentActivity.PreviewAgentActivity;
     const turnItemPositions = yield* TurnItemPositionStore.TurnItemPositionStoreV2;
     const finalizationObserver = yield* RunFinalizationService.RunFinalizationObserver;
@@ -2323,10 +2326,14 @@ export const layer: Layer.Layer<
           }),
         );
         yield* touchMcpCredential;
-        const appContext = yield* McpAppModelContext.forProvider(
+        const mcpContext = yield* McpAppModelContext.forProvider(
           mcpAppModelContext,
           input.run.threadId,
         );
+        const appContext = [
+          ...mcpContext,
+          ...(yield* projectDocs.promptContext(input.appThread.projectId)),
+        ];
         const turnInput = {
           appThread: input.appThread,
           threadId: input.run.threadId,

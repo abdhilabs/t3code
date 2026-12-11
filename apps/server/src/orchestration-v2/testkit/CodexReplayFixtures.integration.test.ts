@@ -1,12 +1,25 @@
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import { ProjectId } from "@t3tools/contracts";
+import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import { checkpointWorkspace } from "@t3tools/provider-testing/replayWorkspace";
+import * as ProjectDocs from "../../project/ProjectDocs.ts";
+import * as ProviderReplayHarness from "./ProviderReplayHarness.ts";
+import { materializeFixtureInput } from "./fixtures/shared.ts";
+import { provideDeterministicTestRuntime } from "./DeterministicRuntime.ts";
+import { runOrchestratorV2Scenario } from "./OrchestratorScenario.ts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Tracer from "effect/Tracer";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
+import * as Logger from "effect/Logger";
+import * as Layer from "effect/Layer";
+import * as References from "effect/References";
 
 import type { ProviderReplayTranscript } from "@t3tools/contracts";
 import { materializeReplayTranscriptWorkspace } from "@t3tools/provider-testing/replayTranscript";
 import { CodexOrchestratorReplayHarness } from "../Adapters/CodexAdapterV2.testkit.ts";
 import {
+  readReplayFixtureTranscript,
   findReplayFixture,
   itRunsReplayFixtures,
   runReplayFixture,
@@ -114,4 +127,98 @@ it.effect(
       );
       assert.isTrue(writes.every((count) => count <= 3));
     }),
+);
+
+it.effect(
+  "delivers project docs to the real Codex adapter through orchestrator run execution",
+  () =>
+    Effect.gen(function* () {
+      const fixture = findReplayFixture("multi_turn")!;
+      const variant = fixture.providers.find((provider) => provider.driver === "codex")!;
+      const workspace = yield* checkpointWorkspace("project-docs-provider");
+      const recorded = yield* readReplayFixtureTranscript(variant.transcriptFile);
+      const projectId = ProjectId.make("project-docs-provider");
+      const files = {
+        "AGENTS.md": "DOCS_PROVIDER_SENTINEL",
+        "architecture.md": "Architecture context",
+        "conventions.md": "Conventions context",
+      };
+      const additionalContext = Object.fromEntries(
+        Object.entries(files).map(([file, text]) => [
+          `project-docs:${projectId}:${file}`,
+          {
+            kind: "untrusted",
+            value: `<project-docs project="${projectId}" file="${file}">\n${text}\n</project-docs>`,
+          },
+        ]),
+      );
+      const transcript = yield* CodexOrchestratorReplayHarness.decodeTranscript(
+        materializeReplayTranscriptWorkspace(
+          {
+            ...recorded,
+            entries: recorded.entries.map((entry) => {
+              if (
+                entry.type !== "expect_outbound" ||
+                !Predicate.isObject(entry.frame) ||
+                entry.frame.method !== "turn/start" ||
+                !Predicate.isObject(entry.frame.params)
+              )
+                return entry;
+              return {
+                ...entry,
+                frame: { ...entry.frame, params: { ...entry.frame.params, additionalContext } },
+              };
+            }),
+          },
+          workspace,
+        ),
+      );
+      const materialized = yield* materializeFixtureInput({
+        scenario: "multi_turn",
+        fixtureInput: fixture.buildInput(),
+        driver: variant.driver,
+        modelSelection: variant.modelSelection,
+      }).pipe(Effect.provide(IdAllocator.layer), provideDeterministicTestRuntime);
+      const injectedFiles: Array<string> = [];
+      const logger = Logger.make(({ logLevel, message, fiber }) => {
+        if (
+          logLevel === "Info" &&
+          Array.isArray(message) &&
+          message.includes("Injected project documentation")
+        ) {
+          const filename = fiber.getRef(References.CurrentLogAnnotations)["filename"];
+          if (typeof filename === "string") injectedFiles.push(filename);
+        }
+      });
+      const scenario = {
+        name: "project-docs/provider",
+        transcript,
+        commands: materialized.commands.map((command) =>
+          command.type === "thread.create" ? { ...command, projectId } : command,
+        ),
+        steps: materialized.steps.map((step) =>
+          step.type === "dispatch" && step.command.type === "thread.create"
+            ? { ...step, command: { ...step.command, projectId } }
+            : step,
+        ),
+        projectionThreadIds: materialized.projectionThreadIds,
+        runtimePolicyOverride: { cwd: workspace },
+      };
+      yield* Effect.gen(function* () {
+        const docs = yield* ProjectDocs.ProjectDocs;
+        for (const [file, content] of Object.entries(files))
+          yield* docs.write(projectId, file, content);
+        yield* docs.write(projectId, "memory/private.md", "NEVER_DELIVER_MEMORY");
+        const result = yield* runOrchestratorV2Scenario(scenario);
+        assert.strictEqual([...result.projections.values()][0]?.runs.at(-1)?.status, "completed");
+        assert.deepEqual([...new Set(injectedFiles)].sort(), Object.keys(files).sort());
+      }).pipe(
+        Effect.provide(
+          ProviderReplayHarness.layerProviderReplay(scenario, CodexOrchestratorReplayHarness, {
+            settings: ProviderReplayHarness.enabledInstanceSettings(variant),
+          }).pipe(Layer.provideMerge(Logger.layer([logger]))),
+        ),
+        provideDeterministicTestRuntime,
+      );
+    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );

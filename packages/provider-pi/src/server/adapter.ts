@@ -80,7 +80,11 @@ import {
   materializePiT3McpExtension,
   resolvePiLaunchArgs,
 } from "./mcpInjection.ts";
-import { PI_FILE_CHANGE_TOOLS, PI_T3_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
+import {
+  PI_FILE_CHANGE_TOOLS,
+  PI_T3_APP_CONTEXT_COMMAND,
+  PI_T3_SERVICE_TIER_COMMAND,
+} from "./mcpExtensionSource.ts";
 import { PI_STANDARD_SERVICE_TIER } from "./modelCapabilities.ts";
 
 export const PI_PROVIDER = ProviderDriverKind.make("pi");
@@ -93,6 +97,17 @@ const PI_INHERIT_MODEL_SLUG = "default";
 const STREAM_FLUSH_MS = 50;
 const PI_REQUEST_TIMEOUT_MS = 15_000;
 const PI_SUBAGENT_ASYNC_PREFIX = "PI_SUBAGENT_ASYNC_JSON:";
+const encodePiAppContext = Schema.encodeEffect(
+  Schema.fromJsonString(
+    Schema.Array(
+      Schema.Struct({
+        key: Schema.String,
+        text: Schema.String,
+        updatedAt: Schema.optional(Schema.String),
+      }),
+    ),
+  ),
+);
 const decodePiJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));
 const PI_SESSION_TIMEOUT_MS = 60_000;
 /** pi refreshes an idle prompt cache only while it runs: first after 270 s, then for up to 30 minutes. */
@@ -3556,6 +3571,23 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
         }
       });
 
+      let appliedAppContext = "[]";
+      const applyAppContext = Effect.fn("PiAdapter.applyAppContext")(function* (
+        entries: ProviderAdapter.ProviderAdapterV2TurnInput["appContext"],
+      ) {
+        const serialized = yield* encodePiAppContext(entries ?? []);
+        if (serialized === "[]" && appliedAppContext === "[]") return;
+        const result = yield* request({
+          type: "prompt",
+          message: `/${PI_T3_APP_CONTEXT_COMMAND} ${serialized}`,
+        });
+        const disposition = recordString(result, "disposition");
+        if (disposition !== undefined && disposition !== "handled") {
+          return yield* protocolError("T3 Code's Pi extension did not apply app context");
+        }
+        appliedAppContext = serialized;
+      });
+
       const resolvePromptPayload = Effect.fnUntraced(function* (
         text: string,
         attachments: ReadonlyArray<ChatAttachment>,
@@ -3689,6 +3721,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
               turnInput.message.createdBy === "agent" &&
               turnInput.message.creationSource === "provider";
             if (!continuation) yield* applySelection(turnInput.modelSelection);
+            yield* applyAppContext(turnInput.appContext);
             if (turnInput.appThread.title !== appliedSessionName) {
               yield* request({
                 type: "set_session_name",
@@ -3867,6 +3900,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             if (turn === null || turn.providerTurn.id !== steerInput.providerTurnId) {
               return yield* protocolError(`Pi turn ${steerInput.providerTurnId} is not active`);
             }
+            yield* applyAppContext(steerInput.appContext);
             const compactCommand = parsePiCompactCommand(steerInput.message.text);
             const payload =
               compactCommand === null

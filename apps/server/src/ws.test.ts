@@ -1,3 +1,5 @@
+import * as RuntimeLayer from "./orchestration-v2/runtimeLayer.ts";
+import * as ProjectDocs from "./project/ProjectDocs.ts";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import { WebSocket } from "@effect/platform-node/NodeWS";
@@ -9,6 +11,7 @@ import { assert, it } from "@effect/vitest";
 import {
   AuthAccessReadScope,
   AuthEnvironmentScope,
+  CommandId,
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,
   AuthProvidersManageScope,
@@ -1606,6 +1609,7 @@ it.effect("shell snapshots omit idle children and older settled threads only on 
 
 // Build the production RPC layer; unrelated capabilities fail if this test calls them.
 const layerUnusedConfigRpcServices = Layer.mergeAll(
+  Layer.mock(ProjectDocs.ProjectDocs)({}),
   Layer.mock(BuiltInDrivers.SourceControlDrivers)({ kinds: [], loaded: () => [] }),
   Layer.mock(DocumentText.DocumentText)({}),
   Layer.mock(ServerSecretStore.ServerSecretStore)({}),
@@ -7030,4 +7034,148 @@ it.effect("vcs.refreshStatus omits the full status payload when omitResult is tr
       { cwd: "/repo", localOnly: true },
     ]);
   }).pipe(Effect.provide(layerWorkflowRpcTest), Effect.scoped),
+);
+
+it.effect("project documentation RPCs seed, version and safely restore an isolated project", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const base = yield* fs.makeTempDirectoryScoped();
+    const workspaceRoot = `${base}/workspace`;
+    yield* fs.makeDirectory(workspaceRoot);
+    const scopes = [AuthOrchestrationReadScope, AuthOrchestrationOperateScope];
+    const docsTags = [
+      WS_METHODS.projectsMutate,
+      WS_METHODS.projectDocsStatus,
+      WS_METHODS.projectDocsRead,
+      WS_METHODS.projectDocsWrite,
+      WS_METHODS.projectDocsCommit,
+      WS_METHODS.projectDocsLog,
+      WS_METHODS.projectDocsCheckout,
+      WS_METHODS.projectDocsShow,
+    ] as const;
+    const group = WsRpcGroup.omit(
+      ...[...WsRpcGroup.requests.keys()].filter(
+        (
+          tag,
+        ): tag is Exclude<
+          keyof typeof RpcAuthorization.RPC_REQUIRED_SCOPES,
+          (typeof docsTags)[number]
+        > => !(docsTags as ReadonlyArray<string>).includes(tag),
+      ),
+    );
+    const domain = Layer.merge(
+      RuntimeLayer.layerProjectService,
+      RuntimeLayer.layerProjectDocs,
+    ).pipe(
+      Layer.provide(
+        ProjectEnrichment.layer.pipe(
+          Layer.provide(
+            Layer.merge(
+              Layer.succeed(RepositoryIdentityResolver.RepositoryIdentityResolver, {
+                resolve: () => Effect.succeed(null),
+              }),
+              Layer.succeed(ProjectFaviconResolver.ProjectFaviconResolver, {
+                invalidate: () => Effect.void,
+                resolvePath: () => Effect.succeed(null),
+              }),
+            ),
+          ),
+        ),
+      ),
+      Layer.provide(WorkspacePaths.layer),
+    );
+    const services = Layer.merge(
+      layerUnusedConfigRpcServices,
+      Layer.mergeAll(
+        Layer.mock(ServerRuntimeStartup.ServerRuntimeStartup)({
+          enqueueCommand: (command) => command,
+        }),
+        domain,
+        Layer.mock(ExternalLauncher.ExternalLauncher)({}),
+        Layer.mock(ProviderRegistry.ProviderRegistry)({}),
+        Layer.mock(UsageLimitSources.UsageLimitSources)({}),
+        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
+        Layer.mock(DirectEndpoints.DirectEndpoints)({}),
+        Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
+        Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
+        Layer.mock(ServerEnvironment.ServerEnvironment)({}),
+        Layer.mock(EnvironmentAuth.EnvironmentAuth)({}),
+      ),
+    );
+    yield* Effect.gen(function* () {
+      const rpcContext = yield* Layer.build(
+        layerWsRpc(
+          {
+            sessionId: AuthSessionId.make("project-docs-rpc"),
+            subject: "docs-test",
+            method: "browser-session-cookie",
+            scopes,
+          },
+          {},
+          yield* ServerBrowser.ServerBrowser,
+          () => Effect.void,
+          { secretReferences: true },
+        ).pipe(Layer.provide(services), Layer.merge(RpcAuthorization.layer(scopes))),
+      );
+      const client = yield* RpcTest.makeClient(group).pipe(Effect.provide(rpcContext));
+      const projectId = ProjectId.make("rpc-docs-project");
+      yield* client[WS_METHODS.projectsMutate]({
+        type: "project.create",
+        commandId: CommandId.make("create-docs-project"),
+        projectId,
+        title: "Docs",
+        workspaceRoot,
+      });
+      const original = yield* client[WS_METHODS.projectDocsRead]({ projectId, path: "AGENTS.md" });
+      const initial = (yield* client[WS_METHODS.projectDocsStatus]({ projectId })).head;
+      assert.strictEqual(
+        (yield* client[WS_METHODS.projectDocsLog]({ projectId }))[0]?.message,
+        "init: project docs",
+      );
+      yield* client[WS_METHODS.projectDocsWrite]({
+        projectId,
+        path: "AGENTS.md",
+        content: "RPC_DOCS_SENTINEL",
+      });
+      assert.isTrue((yield* client[WS_METHODS.projectDocsStatus]({ projectId })).dirty);
+      yield* client[WS_METHODS.projectDocsCommit]({
+        projectId,
+        message: "docs: instructions from RPC",
+      });
+      assert.isFalse((yield* client[WS_METHODS.projectDocsStatus]({ projectId })).dirty);
+      assert.lengthOf(yield* client[WS_METHODS.projectDocsLog]({ projectId }), 2);
+      assert.strictEqual(
+        yield* client[WS_METHODS.projectDocsShow]({
+          projectId,
+          revision: initial,
+          path: "AGENTS.md",
+        }),
+        original,
+      );
+      yield* client[WS_METHODS.projectDocsCheckout]({ projectId, revision: initial });
+      assert.strictEqual(
+        yield* client[WS_METHODS.projectDocsRead]({ projectId, path: "AGENTS.md" }),
+        original,
+      );
+      const failure = yield* client[WS_METHODS.projectDocsWrite]({
+        projectId,
+        path: "../escape",
+        content: "bad",
+      }).pipe(Effect.flip);
+      assert.strictEqual(failure._tag, "ProjectDocsRequestError");
+      assert.isFalse(yield* fs.exists(`${workspaceRoot}/AGENTS.md`));
+    }).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          Keybindings.layer,
+          Layer.mock(AssetSigner.AssetSigner)({}),
+          Layer.mock(WorkspacePreviewRevisions.WorkspacePreviewRevisions)({}),
+          ServerSettings.layerTest(),
+          Layer.mock(ServerBrowser.ServerBrowser)({}),
+          Layer.mock(PreviewAutomationBroker.PreviewAutomationBroker)({}),
+          SqlitePersistence.layerMemory,
+        ).pipe(Layer.provideMerge(ServerConfigModule.layerTest(base, base))),
+      ),
+    );
+  }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
 );

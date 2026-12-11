@@ -1,4 +1,18 @@
 import {
+  ProjectDocsCommit,
+  ProjectDocsCommitInput,
+  ProjectDocsFile,
+  ProjectDocsInput,
+  ProjectDocsPathInput,
+  ProjectDocsRemoteInput,
+  ProjectDocsRequestError,
+  ProjectDocsRevisionInput,
+  ProjectDocsShowInput,
+  ProjectDocsStatus,
+  ProjectDocsSyncInput,
+  ProjectDocsWriteInput,
+} from "./projectDocs.ts";
+import {
   OrchestrationV2SearchThreadError,
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
@@ -524,6 +538,18 @@ export const WS_METHODS = {
   projectsSearchEntries: "projects.searchEntries",
   projectsWriteFile: "projects.writeFile",
   projectsMutate: "projects.mutate",
+  projectDocsInit: "projectDocs.init",
+  projectDocsStatus: "projectDocs.status",
+  projectDocsList: "projectDocs.list",
+  projectDocsRead: "projectDocs.read",
+  projectDocsWrite: "projectDocs.write",
+  projectDocsCommit: "projectDocs.commit",
+  projectDocsLog: "projectDocs.log",
+  projectDocsShow: "projectDocs.show",
+  projectDocsCheckout: "projectDocs.checkout",
+  projectDocsSetRemote: "projectDocs.setRemote",
+  projectDocsSync: "projectDocs.sync",
+
   projectsEnsureScratch: "projects.ensureScratch",
   projectsCreateNew: "projects.createNew",
   projectsCreateFromThread: "projects.createFromThread",
@@ -2695,7 +2721,75 @@ export class RpcScopeAuthorization extends RpcMiddleware.Service<RpcScopeAuthori
   { error: EnvironmentAuthorizationError },
 ) {}
 
+const WsProjectDocsInitRpc = Rpc.make(WS_METHODS.projectDocsInit, {
+  payload: ProjectDocsInput,
+  success: Schema.Void,
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsStatusRpc = Rpc.make(WS_METHODS.projectDocsStatus, {
+  payload: ProjectDocsInput,
+  success: ProjectDocsStatus,
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsListRpc = Rpc.make(WS_METHODS.projectDocsList, {
+  payload: ProjectDocsInput,
+  success: Schema.Array(ProjectDocsFile),
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsReadRpc = Rpc.make(WS_METHODS.projectDocsRead, {
+  payload: ProjectDocsPathInput,
+  success: Schema.String,
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsWriteRpc = Rpc.make(WS_METHODS.projectDocsWrite, {
+  payload: ProjectDocsWriteInput,
+  success: Schema.Void,
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsCommitRpc = Rpc.make(WS_METHODS.projectDocsCommit, {
+  payload: ProjectDocsCommitInput,
+  success: Schema.String,
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsLogRpc = Rpc.make(WS_METHODS.projectDocsLog, {
+  payload: ProjectDocsInput,
+  success: Schema.Array(ProjectDocsCommit),
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsShowRpc = Rpc.make(WS_METHODS.projectDocsShow, {
+  payload: ProjectDocsShowInput,
+  success: Schema.String,
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsCheckoutRpc = Rpc.make(WS_METHODS.projectDocsCheckout, {
+  payload: ProjectDocsRevisionInput,
+  success: Schema.Void,
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsSetRemoteRpc = Rpc.make(WS_METHODS.projectDocsSetRemote, {
+  payload: ProjectDocsRemoteInput,
+  success: Schema.Void,
+  error: ProjectDocsRequestError,
+});
+const WsProjectDocsSyncRpc = Rpc.make(WS_METHODS.projectDocsSync, {
+  payload: ProjectDocsSyncInput,
+  success: Schema.Void,
+  error: ProjectDocsRequestError,
+});
+
 export const WsRpcGroup = RpcGroup.make(
+  WsProjectDocsInitRpc,
+  WsProjectDocsStatusRpc,
+  WsProjectDocsListRpc,
+  WsProjectDocsReadRpc,
+  WsProjectDocsWriteRpc,
+  WsProjectDocsCommitRpc,
+  WsProjectDocsLogRpc,
+  WsProjectDocsShowRpc,
+  WsProjectDocsCheckoutRpc,
+  WsProjectDocsSetRemoteRpc,
+  WsProjectDocsSyncRpc,
+
   WsIssuesListRpc,
   WsIssuesDetailRpc,
   WsIssuesCommentsRpc,

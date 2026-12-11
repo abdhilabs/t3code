@@ -1,3 +1,4 @@
+import * as ProjectDocs from "./ProjectDocs.ts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import {
@@ -48,6 +49,7 @@ const layerEventPersistence = EventSink.layer.pipe(
   ),
 );
 const layerServices = Layer.mergeAll(
+  ProjectDocs.layer,
   LegacyV1ThreadImporter.layer.pipe(Layer.provideMerge(layerEventPersistence)),
   ProjectionReplay.layer.pipe(Layer.provide(layerEventPersistence)),
   ProjectStore.layer,

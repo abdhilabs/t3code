@@ -15,6 +15,7 @@ export const T3_MCP_URL_ENV = "T3_MCP_URL";
 export const T3_MCP_BEARER_ENV = "T3_MCP_BEARER_TOKEN";
 export const T3_PI_RUNTIME_MODE_ENV = "T3_PI_RUNTIME_MODE";
 export const T3_PI_MCP_EXTENSION_PATH_ENV = "T3_PI_MCP_EXTENSION_PATH";
+export const PI_T3_APP_CONTEXT_COMMAND = "t3-app-context";
 export const PI_T3_SERVICE_TIER_COMMAND = "t3-service-tier";
 // Anthropic models with fast mode (the \`speed\` field, no beta header); Pi's catalog lists no tiers for them.
 export const PI_ANTHROPIC_FAST_MODE_MODELS = [
@@ -43,6 +44,7 @@ const BROWSER_TOOLS_ENV = ${JSON.stringify(T3_MCP_BROWSER_TOOLS_ENV)};
 const BROWSER_INSTRUCTIONS = ${JSON.stringify(T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim())};
 const ORCHESTRATION_INSTRUCTIONS = ${JSON.stringify(T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim())};
 const PULL_REQUEST_LINKING_INSTRUCTIONS = ${JSON.stringify(PULL_REQUEST_LINKING_INSTRUCTIONS)};
+const APP_CONTEXT_COMMAND = ${JSON.stringify(PI_T3_APP_CONTEXT_COMMAND)};
 const SERVICE_TIER_COMMAND = ${JSON.stringify(PI_T3_SERVICE_TIER_COMMAND)};
 const ANTHROPIC_FAST_MODE_MODELS = new Set(${JSON.stringify(PI_ANTHROPIC_FAST_MODE_MODELS)});
 const PI_SKILL_MENTION_PATTERN = new RegExp(${JSON.stringify(String.raw`(?<=(?:^|\s|${SCRIPT_PUNCTUATION.source})[*~]*)\p{Sc}((?:(?!${SCRIPT_PUNCTUATION.source})\S)+)`)}, "gu");
@@ -387,6 +389,18 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
     };
   });
 
+  let appContext = "";
+  pi.registerCommand(APP_CONTEXT_COMMAND, {
+    description: "Set project and app context for the next provider request",
+    handler: async (args) => {
+      const entries: unknown = JSON.parse(args);
+      if (!Array.isArray(entries) || entries.some((entry) => !entry || typeof entry.text !== "string")) {
+        throw new Error("Invalid app context");
+      }
+      appContext = entries.map((entry) => entry.text).join("\\n\\n");
+    },
+  });
+
   // Pi has no service tier setting, so T3 sets one through this command before each turn.
   // Only a tier the active model offers is sent; Standard sends none.
   let serviceTier: string | undefined;
@@ -690,12 +704,13 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
     reconcileDiscovery(ctx);
     const instructions = ORCHESTRATION_INSTRUCTIONS + "\\n\\n" + PULL_REQUEST_LINKING_INSTRUCTIONS + (env(BROWSER_TOOLS_ENV) === "1" ? "\\n\\n" + BROWSER_INSTRUCTIONS : "");
     const sections = event.systemPromptOptions?.sections;
+    const withContext = appContext ? instructions + "\\n\\n" + appContext : instructions;
     if (sections && typeof sections === "object" && event.systemPromptOptions?.forceSystemPrompt === undefined) {
       // A full prompt override bypasses Pi's later section rendering.
-      sections.t3_code_orchestration = instructions;
+      sections.t3_code_orchestration = withContext;
       return undefined;
     }
-    return { systemPrompt: event.systemPrompt + "\\n\\n" + instructions };
+    return { systemPrompt: event.systemPrompt + "\\n\\n" + withContext };
   });
 }
 `;

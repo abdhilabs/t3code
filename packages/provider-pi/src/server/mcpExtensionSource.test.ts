@@ -117,6 +117,21 @@ describe("Pi orchestration prompt section", () => {
     }
   });
 
+  it("delivers project docs through the system hook and clears stale context", async () => {
+    const bridge = await loadMcpBridge();
+    const setContext = bridge.commands.get("t3-app-context");
+    assert.isDefined(setContext);
+    await setContext!(
+      JSON.stringify([{ key: "project-docs:one:AGENTS.md", text: "Project docs sentinel" }]),
+    );
+    const hook = bridge.handlers.get("before_agent_start")!;
+    const prompt = await hook({ systemPrompt: "base" }, { ui: { notify: assert.fail } });
+    assert.include(prompt!.systemPrompt, "Project docs sentinel");
+    await setContext!("[]");
+    const cleared = await hook({ systemPrompt: "base" }, { ui: { notify: assert.fail } });
+    assert.notInclude(cleared!.systemPrompt, "Project docs sentinel");
+  });
+
   it("sets the guidance section on Pi builds with prompt sections", async () => {
     const bridge = await loadMcpBridge();
     const sections: Record<string, string> = {};

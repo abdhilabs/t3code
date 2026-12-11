@@ -19,6 +19,18 @@ import { WS_METHODS } from "./rpc.ts";
 
 /** Incremental client enforcement; the server still authorizes every request. */
 export const CLIENT_GUARDED_RPC_SCOPES = {
+  [WS_METHODS.projectDocsInit]: AuthOrchestrationOperateScope,
+  [WS_METHODS.projectDocsStatus]: AuthOrchestrationReadScope,
+  [WS_METHODS.projectDocsList]: AuthOrchestrationReadScope,
+  [WS_METHODS.projectDocsRead]: AuthOrchestrationReadScope,
+  [WS_METHODS.projectDocsWrite]: AuthOrchestrationOperateScope,
+  [WS_METHODS.projectDocsCommit]: AuthOrchestrationOperateScope,
+  [WS_METHODS.projectDocsLog]: AuthOrchestrationReadScope,
+  [WS_METHODS.projectDocsShow]: AuthOrchestrationReadScope,
+  [WS_METHODS.projectDocsCheckout]: AuthOrchestrationOperateScope,
+  [WS_METHODS.projectDocsSetRemote]: AuthOrchestrationOperateScope,
+  [WS_METHODS.projectDocsSync]: AuthOrchestrationOperateScope,
+
   [WS_METHODS.providerAuthRemoveMethod]: AuthProvidersManageScope,
   // An MCP sign-in stores a credential for the agent, as an account sign-in does.
   [WS_METHODS.providerMcpSignInStart]: AuthProvidersManageScope,

@@ -1,3 +1,4 @@
+import * as ProjectDocs from "./ProjectDocs.ts";
 import {
   CommandId,
   type OrchestrationProjectShell,
@@ -207,6 +208,7 @@ const FOLDER_SYNC_INTERVAL_MS = 30_000;
 
 export const make = Effect.gen(function* () {
   const projects = yield* ProjectStore.ProjectStoreV2;
+  const projectDocs = yield* ProjectDocs.ProjectDocs;
   const projectEnrichment = yield* ProjectEnrichmentService.ProjectEnrichmentService;
   const workspacePaths = yield* WorkspacePaths.WorkspacePaths;
   const threadProjections = yield* ProjectionStore.ProjectionStoreV2;
@@ -291,6 +293,14 @@ export const make = Effect.gen(function* () {
 
   const hydrate = Effect.fn("ProjectService.hydrate")(function* (row: ProjectStore.ProjectRow) {
     if (row.deletedAt === null) {
+      yield* projectDocs.init(row.projectId).pipe(
+        Effect.catchTags({
+          ProjectDocsError: (error) =>
+            Effect.logWarning("Project docs initialization failed").pipe(
+              Effect.annotateLogs({ errorTag: error._tag, reason: error.reason }),
+            ),
+        }),
+      );
       yield* syncFolders(row).pipe(Effect.ignoreCause({ log: true }), Effect.forkIn(scope));
     }
     const enrichment =

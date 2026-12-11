@@ -57,7 +57,7 @@ import {
 } from "./adapter.ts";
 import { makePiRpcConnection, type PiRpcRecord } from "./rpc.ts";
 import { loadMcpBridge } from "./mcpBridge.testkit.ts";
-import { PI_T3_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
+import { PI_T3_APP_CONTEXT_COMMAND, PI_T3_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
 import { turnItemOutputText } from "../../../client-runtime/src/work-log/itemDetail.ts";
 
 const layerTest = Layer.mergeAll(
@@ -327,6 +327,9 @@ const makeFakePiWithResponses = Effect.fnUntraced(function* (
           serviceTier = String(record["message"]).slice(serviceTierCommand.length).trim() || null;
           return promptDisposition ? { ...base, data: { disposition: "handled" } } : base;
         }
+        if (String(record["message"]).startsWith(`/${PI_T3_APP_CONTEXT_COMMAND}`)) {
+          return promptDisposition ? { ...base, data: { disposition: "handled" } } : base;
+        }
         if (isCompacting) {
           return { ...base, success: false, error: PI_COMPACTING_PROMPT_ERROR };
         }
@@ -405,7 +408,8 @@ const makeFakePiWithResponses = Effect.fnUntraced(function* (
         const record = decodeJsonLine(line) as PiRpcRecord;
         if (
           record["type"] === "prompt" &&
-          !String(record["message"]).startsWith(serviceTierCommand)
+          !String(record["message"]).startsWith(serviceTierCommand) &&
+          !String(record["message"]).startsWith(`/${PI_T3_APP_CONTEXT_COMMAND}`)
         ) {
           promptThinkingLevels.push(thinkingLevel);
           promptModels.push(currentModel);
@@ -660,6 +664,7 @@ const startTurn = Effect.fnUntraced(function* (
   threadId = THREAD_ID,
   continuation = false,
   policy = runtimePolicy,
+  appContext?: ProviderAdapter.ProviderAdapterV2TurnInput["appContext"],
 ) {
   const appThread = yield* makeAppThread(model, threadId);
   const runId = RunId.make(`run:${threadId}:${runOrdinal}`);
@@ -681,6 +686,7 @@ const startTurn = Effect.fnUntraced(function* (
     },
     modelSelection: selection ?? modelSelection(model),
     runtimePolicy: policy,
+    ...(appContext === undefined ? {} : { appContext }),
   });
 });
 
@@ -2055,6 +2061,51 @@ describe("PiAdapterV2", () => {
         );
         yield* fake.takeRequest("prompt");
         assert.deepEqual(fake.promptThinkingLevels, ["high", "high"]);
+      }).pipe(Effect.scoped, Effect.provide(layerTest)),
+  );
+
+  it.effect(
+    "refreshes docs through the runtime hook after extension reload and preserves slash commands",
+    () =>
+      Effect.gen(function* () {
+        const fake = yield* makeFakePi;
+        const { runtime, takeEvent } = yield* openRuntime(fake);
+        const thread = yield* runtime.ensureThread({
+          threadId: THREAD_ID,
+          modelSelection: modelSelection("default"),
+          runtimePolicy,
+        });
+        const docs = [{ key: "project-docs:one:AGENTS.md", text: "DOCS_SENTINEL" }];
+        for (const ordinal of [1, 2, 3]) {
+          yield* startTurn(
+            runtime,
+            thread,
+            "default",
+            [],
+            "/skill:review",
+            undefined,
+            ordinal,
+            THREAD_ID,
+            false,
+            runtimePolicy,
+            ordinal === 3 ? [] : docs,
+          );
+          if (ordinal < 3) {
+            const command = yield* fake.takeRequest("prompt");
+            assert.include(String(command["message"]), "DOCS_SENTINEL");
+          } else {
+            assert.strictEqual(
+              (yield* fake.takeRequest("prompt"))["message"],
+              `/${PI_T3_APP_CONTEXT_COMMAND} []`,
+            );
+          }
+          assert.strictEqual((yield* fake.takeRequest("prompt"))["message"], "/skill:review");
+          yield* fake.emit({ type: "agent_start" });
+          yield* fake.emit({ type: "agent_end", messages: [], willRetry: false });
+          yield* fake.emit({ type: "agent_settled" });
+          yield* takeEvent((event) => event.type === "turn.terminal");
+          fake.reloadExtensions();
+        }
       }).pipe(Effect.scoped, Effect.provide(layerTest)),
   );
 

@@ -1,3 +1,4 @@
+import * as ProjectDocs from "./ProjectDocs.ts";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -110,8 +111,8 @@ const layerTestFor = (
     Layer.provideMerge(projectMetadataLayer),
     Layer.provideMerge(SqlitePersistence.layerMemory),
     Layer.provideMerge(ServerSettings.layerTest()),
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "project-service-test-" })),
-    Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
+    Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "project-service-test-" })),
+    Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
     Layer.provideMerge(layerEnrichmentCompletions),
   );
 
@@ -221,6 +222,7 @@ it.effect("a retry finishes saving project actions after a settings write failur
     const settings = yield* ServerSettings.ServerSettingsService;
     let failWrite = true;
     const service = yield* ProjectService.make.pipe(
+      Effect.provide(ProjectDocs.layer),
       Effect.provideService(ServerSettings.ServerSettingsService, {
         ...settings,
         updateSettings: (patch) =>
@@ -290,6 +292,29 @@ const waitForProject = Effect.fn("ProjectServiceTest.waitForProject")(function* 
     }),
   );
 });
+
+it.effect("creates project docs after adding a project without writing its workspace", () =>
+  Effect.gen(function* () {
+    const service = yield* ProjectService.ProjectService;
+    const fs = yield* FileSystem.FileSystem;
+    const { baseDir } = yield* ServerConfig.ServerConfig;
+    const projectId = ProjectId.make("docs-project");
+    yield* service.create({
+      commandId: CommandId.make("docs-create"),
+      projectId,
+      title: "Documentation",
+      workspaceRoot: "/work/documentation",
+    });
+    assert.isTrue(yield* fs.exists(`${baseDir}/docs/${projectId}/AGENTS.md`));
+    assert.isFalse(yield* fs.exists("/work/documentation/AGENTS.md"));
+    yield* fs.writeFileString(`${baseDir}/docs/${projectId}/AGENTS.md`, "Keep this edit");
+    yield* service.getById(projectId);
+    assert.strictEqual(
+      yield* fs.readFileString(`${baseDir}/docs/${projectId}/AGENTS.md`),
+      "Keep this edit",
+    );
+  }).pipe(Effect.provide(layerTest)),
+);
 
 it.layer(layerTest)("ProjectService", (it) => {
   it.effect("creates, updates, resolves, snapshots, and soft-deletes projects", () =>
@@ -882,6 +907,7 @@ it.effect("serializes two projects claiming the same workspace root", () =>
           : eventSink.commitProjectCommand(input),
     });
     const service = yield* ProjectService.make.pipe(
+      Effect.provide(ProjectDocs.layer),
       Effect.provideService(EventSink.EventSinkV2, gatedSink),
     );
     const claim = (name: string) =>
@@ -921,6 +947,7 @@ it.effect("bumps topologyRevision even when interrupted after a durable project 
         }),
     });
     const service = yield* ProjectService.make.pipe(
+      Effect.provide(ProjectDocs.layer),
       Effect.provideService(EventSink.EventSinkV2, gatedSink),
     );
     const projectId = ProjectId.make("project:interrupt-topology");
@@ -970,6 +997,7 @@ it.effect(
       let serviceRef: Context.Service.Shape<typeof ProjectService.ProjectService> | null = null;
 
       const service = yield* ProjectService.make.pipe(
+        Effect.provide(ProjectDocs.layer),
         Effect.provideService(ServerSettings.ServerSettingsService, {
           ...settings,
           updateSettings: (patch) =>

@@ -1,3 +1,4 @@
+import * as ProjectDocs from "../src/project/ProjectDocs.ts";
 // oxlint-disable effecttsgo/node-builtin-import -- Measures real local HTTP, SSE, and WebSocket sockets.
 import * as NodeHttp from "node:http";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
@@ -1350,6 +1351,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         Layer.mock(ProcessDiagnostics.ProcessDiagnostics)({}),
         Layer.mock(ProcessResourceMonitor.ProcessResourceMonitor)({}),
         Layer.mock(ProjectCloneTracker.ProjectCloneTracker)({}),
+        Layer.mock(ProjectDocs.ProjectDocs)({}),
         Layer.mock(ProjectService.ProjectService)({
           getShell: () => Effect.succeedNone,
         }),

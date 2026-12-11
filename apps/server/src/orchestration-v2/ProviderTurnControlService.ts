@@ -1,3 +1,4 @@
+import * as ProjectDocs from "../project/ProjectDocs.ts";
 import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
 import { Quiescence } from "@t3tools/shared/Quiescence";
 import {
@@ -107,6 +108,7 @@ export const layer: Layer.Layer<
   ProviderTurnControlServiceV2,
   never,
   | EventSink.EventSinkV2
+  | ProjectDocs.ProjectDocs
   | McpAppModelContext.McpAppModelContext
   | ProjectionStore.ProjectionStoreV2
   | ProviderSessionManager.ProviderSessionManagerV2
@@ -117,6 +119,7 @@ export const layer: Layer.Layer<
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const sessions = yield* ProviderSessionManager.ProviderSessionManagerV2;
     const mcpAppModelContext = yield* McpAppModelContext.McpAppModelContext;
+    const projectDocs = yield* ProjectDocs.ProjectDocs;
 
     const load = Effect.fn("ProviderTurnControlService.load")(function* (input: {
       readonly threadId: ThreadId;
@@ -430,10 +433,15 @@ export const layer: Layer.Layer<
               cause: "The persisted steering message or target run is missing.",
             });
           }
-          const appContext = yield* McpAppModelContext.forProvider(
+          const mcpContext = yield* McpAppModelContext.forProvider(
             mcpAppModelContext,
             input.threadId,
           );
+          const { thread } = yield* projections.getThreadRecords(input.threadId, []);
+          const appContext = [
+            ...mcpContext,
+            ...(yield* projectDocs.promptContext(thread.projectId)),
+          ];
           yield* loaded.session.value
             .steerTurn({
               threadId: input.threadId,

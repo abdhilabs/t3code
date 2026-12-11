@@ -95,6 +95,7 @@ export async function loadMcpBridge(
     inputSchema: options.inputSchema ?? { type: "object", properties: {} },
     outputSchema: { type: "object", properties: { count: { type: "number" } } },
   }));
+  const commands = new Map<string, (args: string) => Promise<void>>();
   const source = NodeModule.stripTypeScriptTypes(
     PI_T3_MCP_EXTENSION_SOURCE.replace(/^import .*;$/gm, "").replace(
       "export default async function",
@@ -143,7 +144,8 @@ export async function loadMcpBridge(
     },
     pi: {
       on: (name: string, handler: AgentStartHook) => handlers.set(name, handler),
-      registerCommand: () => {},
+      registerCommand: (name: string, options: { handler: (args: string) => Promise<void> }) =>
+        commands.set(name, options.handler),
       registerTool: (tool: RegisteredTool) => {
         if (options.allowsTool && !options.allowsTool(tool.name)) return;
         const index = tools.findIndex((current) => current.name === tool.name);
@@ -206,6 +208,7 @@ export async function loadMcpBridge(
     return active.map((tool) => tool.name).filter((name) => !hidden.has(name));
   };
   return {
+    commands,
     handlers,
     tools,
     declaredTools,

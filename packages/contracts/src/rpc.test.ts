@@ -80,3 +80,21 @@ describe("WebSocket RPC contracts", () => {
     expect(Exit.isFailure(decode({ ...request, path: "/repo/.git/hooks" }))).toBe(true);
   });
 });
+
+it("exposes the additive project documentation operations", () => {
+  for (const operation of [
+    "init",
+    "status",
+    "list",
+    "read",
+    "write",
+    "commit",
+    "log",
+    "show",
+    "checkout",
+    "setRemote",
+    "sync",
+  ]) {
+    expect(WsRpcGroup.requests.has(`projectDocs.${operation}`)).toBe(true);
+  }
+});
