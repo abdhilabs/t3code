@@ -6,6 +6,9 @@ import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo } from "react";
 
+import { Link } from "@tanstack/react-router";
+import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { FileTextIcon } from "lucide-react";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { contextMenuSourceOf } from "../../contextMenuSource";
@@ -130,6 +133,15 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
           )}
         />
       </button>
+      <Link
+        to="/projects/$projectKey"
+        params={{ projectKey: scopedProjectKey(scopeProjectRef(group.environmentId, group.id)) }}
+        search={{ doc: undefined }}
+        className="absolute right-14 top-2 text-muted-foreground hover:text-foreground"
+        aria-label={gt`Project documents for ${{ project: group.displayName }}`}
+      >
+        <FileTextIcon className="size-3.5" />
+      </Link>
       {/* Sits over the count, which hides on hover or focus, and left of the chevron. */}
       <span className="absolute inset-y-0 right-6 flex items-center opacity-0 focus-within:opacity-100 group-hover/project-folder:opacity-100 pointer-coarse:opacity-100">
         <SharedTooltipTrigger

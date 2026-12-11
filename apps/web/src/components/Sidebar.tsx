@@ -66,6 +66,8 @@ import {
 } from "@t3tools/client-runtime/state/models";
 import {
   parseScopedThreadKey,
+  parseScopedProjectKey,
+  scopedProjectKey,
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
@@ -272,6 +274,7 @@ import {
   SidebarThreadGroup,
   useSidebarOutlines,
 } from "./sidebar/SidebarThreadGroup";
+import { ProjectDocsNavigation, SidebarDocsTree } from "./ProjectDocsNavigation";
 import { SidebarChromeFooter, SidebarChromeHeader } from "./sidebar/SidebarChrome";
 import { isSidebarUtilityPage } from "./sidebar/mainAppLocation";
 import { onNavigationBlocked } from "../lib/navigationBlockers";
@@ -3445,6 +3448,43 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       ? shortcutLabelForCommand(keybindings, "chat.newLocal")
       : undefined);
   const newThreadInProjectShortcutLabel = shortcutLabelForCommand(keybindings, "chat.newLocal");
+  const docsProjectKey = useMatches({
+    select: (matches) => {
+      for (const match of matches) {
+        if (
+          match.routeId === "/projects/$projectKey" &&
+          "projectKey" in match.params &&
+          typeof match.params.projectKey === "string"
+        )
+          return match.params.projectKey;
+      }
+      return null;
+    },
+  });
+  const docsRef = docsProjectKey ? parseScopedProjectKey(docsProjectKey) : null;
+  const docsGroup =
+    docsRef &&
+    projectGroups.find((group) =>
+      group.memberProjects.some(
+        (member) =>
+          member.id === docsRef.projectId && member.environmentId === docsRef.environmentId,
+      ),
+    );
+  if (docsGroup)
+    return (
+      <SidebarFolderDrop>
+        <SidebarChromeHeader isElectron={isElectron} />
+        <SidebarContent>
+          <ProjectDocsNavigation
+            groups={projectGroups}
+            active={docsGroup}
+            onAdd={openAddProjectCommandPalette}
+            onContextMenu={handleProjectFolderContextMenu}
+          />
+        </SidebarContent>
+        <SidebarChromeFooter />
+      </SidebarFolderDrop>
+    );
   return (
     <SidebarFolderDrop>
       <SidebarChromeHeader isElectron={isElectron} />
@@ -3453,6 +3493,26 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         className="min-h-full"
         fixedHeader={
           <SidebarGroup className="z-[1]">
+            {scopeGroups[0] && (
+              <button
+                type="button"
+                className="mb-1 px-2 text-left text-2xs uppercase tracking-wider text-muted-foreground hover:text-foreground"
+                onClick={() => {
+                  const project = chosenProjectGroups[0] ?? scopeGroups[0]!;
+                  void router.navigate({
+                    to: "/projects/$projectKey",
+                    params: {
+                      projectKey: scopedProjectKey(
+                        scopeProjectRef(project.environmentId, project.id),
+                      ),
+                    },
+                    search: { doc: undefined },
+                  });
+                }}
+              >
+                <T>Projects · documents</T>
+              </button>
+            )}
             <SidebarThreadHeader
               hasProjects={projectGroups.length > 0}
               projectScope={
@@ -3920,6 +3980,25 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               onContextMenu={handleProjectFolderContextMenu}
                             />,
                           );
+                          if (
+                            !folder.collapsed &&
+                            folder.group.memberProjects.some(
+                              (member) =>
+                                serverConfigs.get(member.environmentId)?.environment.capabilities
+                                  .projectDocs === 1,
+                            )
+                          )
+                            items.push(
+                              <li
+                                key={`project-docs:${folder.group.projectKey}`}
+                                className="list-none"
+                              >
+                                <SidebarDocsTree group={folder.group} />
+                                <h3 className="px-5 py-2 text-2xs uppercase tracking-wider text-muted-foreground">
+                                  <T>Sessions</T>
+                                </h3>
+                              </li>,
+                            );
                           for (const thread of folder.threads) {
                             items.push(renderThreadRow(thread, "active", folderRow));
                           }

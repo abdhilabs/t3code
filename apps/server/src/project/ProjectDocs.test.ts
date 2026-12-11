@@ -65,6 +65,22 @@ it.effect(
         yield* docs.init("history");
         assert.strictEqual(yield* docs.read("history", "AGENTS.md"), "Follow the project docs.\n");
         assert.isTrue((yield* docs.status("history")).dirty);
+        yield* docs.write("history", "memory/new.md", "New memory\n");
+        const vcs = yield* VcsProcess.VcsProcess;
+        yield* vcs.run({
+          operation: "test",
+          command: "git",
+          args: ["add", "--", "memory/new.md"],
+          cwd: `${base}/docs/history`,
+        });
+        const files = yield* docs.list("history");
+        assert.strictEqual(files.find((file) => file.path === "AGENTS.md")?.state, "dirty");
+        assert.strictEqual(files.find((file) => file.path === "memory/new.md")?.state, "new");
+        assert.strictEqual(files.find((file) => file.path === "architecture.md")?.state, "synced");
+        assert.strictEqual(
+          files.find((file) => file.path === "architecture.md")?.revision,
+          initial,
+        );
         assert.isTrue((yield* Effect.exit(docs.checkout("history", initial)))._tag === "Failure");
         const revision = yield* docs.commit("history", "docs: project instructions");
         assert.isFalse((yield* docs.status("history")).dirty);
@@ -87,7 +103,10 @@ it.effect(
           ),
         ),
       );
-    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+    }).pipe(
+      Effect.scoped,
+      Effect.provide(VcsProcess.layer.pipe(Layer.provideMerge(NodeServices.layer))),
+    ),
 );
 
 it.effect(

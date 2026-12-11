@@ -195,6 +195,10 @@ const make = Effect.gen(function* () {
   const list = Effect.fn("ProjectDocs.list")(function* (id: string) {
     yield* init(id);
     const files: Array<ProjectDocsFile> = [];
+    const changed = new Set((yield* git(id, ["diff", "HEAD", "--name-only", "-z"])).split("\0"));
+    const tracked = new Set(
+      (yield* git(id, ["ls-tree", "-r", "--name-only", "-z", "HEAD"])).split("\0"),
+    );
     const walk = Effect.fn("ProjectDocs.walk")(function* (
       prefix: string,
     ): Effect.fn.Return<void, ProjectDocsError> {
@@ -207,7 +211,14 @@ const make = Effect.gen(function* () {
         if (info.type === "Directory") yield* walk(file);
         else if (info.type === "File") {
           const content = yield* read(id, file);
+          const history = !tracked.has(file)
+            ? ""
+            : yield* git(id, ["log", "-1", "--format=%H%x00%aI", "--", file]);
+          const [revision, committedAt] = history.trimEnd().split("\0");
           files.push({
+            state: !tracked.has(file) ? "new" : changed.has(file) ? "dirty" : "synced",
+            revision: revision || null,
+            committedAt: committedAt || null,
             path: file,
             bytes: Number(info.size),
             lines:

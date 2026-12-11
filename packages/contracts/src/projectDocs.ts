@@ -35,6 +35,9 @@ export const ProjectDocsFile = Schema.Struct({
   bytes: Schema.Number,
   lines: Schema.Number,
   updatedAt: Schema.String,
+  state: Schema.Literals(["dirty", "new", "synced"]),
+  revision: Schema.NullOr(Schema.String),
+  committedAt: Schema.NullOr(Schema.String),
 });
 export type ProjectDocsFile = typeof ProjectDocsFile.Type;
 export const ProjectDocsStatus = Schema.Struct({
