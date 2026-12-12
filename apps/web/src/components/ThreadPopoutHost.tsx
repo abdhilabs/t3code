@@ -6,6 +6,8 @@ import { T } from "gt-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { APP_BASE_NAME, APP_DISPLAY_NAME, APP_STAGE_LABEL } from "../branding";
+import { resolveServerBackedAppDisplayName, resolveWindowTitle } from "../branding.logic";
 import { ComposerHandleContext } from "../composerHandleContext";
 import { useStableCallback } from "../hooks/useStableCallback";
 import type { SideChatParentPanel } from "../lib/sideChatPane";
@@ -14,6 +16,7 @@ import { useDiffPanelStore } from "../diffPanelStore";
 import { OwnerWindowContext } from "../lib/ownerWindow";
 import { useQuietThreadShell } from "../state/entities";
 import { useEnvironmentShellStatus } from "../state/shell";
+import { primaryServerConfigAtom } from "../state/server";
 import { environmentThreadShells, useEnvironmentThread } from "../state/threads";
 import {
   buildThreadRouteParams,
@@ -40,6 +43,7 @@ function ThreadPopoutWindow({ popout }: { readonly popout: ThreadPopout }) {
   const navigate = useNavigate();
   const { threadRef } = popout;
   const shell = useQuietThreadShell(threadRef);
+  const serverConfig = useAtomValue(primaryServerConfigAtom);
   const shellStatus = useEnvironmentShellStatus(threadRef.environmentId);
   // An archived or deleted thread leaves the shell, so its own detail says which it was.
   const unlistedDetail = useEnvironmentThread(
@@ -95,7 +99,18 @@ function ThreadPopoutWindow({ popout }: { readonly popout: ThreadPopout }) {
     // The attribute is how the embedded chat knows the keyboard is meant for it.
     <div data-side-chat-pane className="flex h-dvh min-h-0 flex-col bg-background text-foreground">
       {/* React moves a title to the head of the document it is drawn in: the native window's name. */}
-      <title>{shell?.title}</title>
+      <title>
+        {resolveWindowTitle({
+          appDisplayName: resolveServerBackedAppDisplayName({
+            baseName: APP_BASE_NAME,
+            fallbackDisplayName: APP_DISPLAY_NAME,
+            fallbackStageLabel: APP_STAGE_LABEL,
+            primaryServerVersion: serverConfig?.environment.serverVersion ?? null,
+          }),
+          projectTitle: null,
+          threadTitle: shell?.title ?? null,
+        })}
+      </title>
       <OwnerWindowContext value={popout.window}>
         <PortalContainerContext value={popout.popups}>
           <SharedTooltipProvider>

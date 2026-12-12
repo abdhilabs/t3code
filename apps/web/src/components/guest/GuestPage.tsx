@@ -34,6 +34,8 @@ import {
 import { msg, T, useGT, useMessages, type Msg } from "gt-react";
 
 import { m } from "~/i18n/messages";
+import { APP_DISPLAY_NAME } from "~/branding";
+import { resolveWindowTitle } from "~/branding.logic";
 
 import { useDeadlinePassed } from "~/hooks/useDeadline";
 import { useNowMinute } from "~/hooks/useNowMinute";
@@ -321,7 +323,11 @@ function GuestSession({ shareId }: { readonly shareId: string }) {
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- sets document.title to the shared thread's title
   useEffect(() => {
-    if (stream.view) document.title = stream.view.title;
+    document.title = resolveWindowTitle({
+      appDisplayName: APP_DISPLAY_NAME,
+      projectTitle: null,
+      threadTitle: stream.view?.title ?? null,
+    });
   }, [stream.view]);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- opens the guest EventSource stream and closes it on cleanup
