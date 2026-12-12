@@ -1102,9 +1102,9 @@ describe("CursorAdapterV2", () => {
         ).length;
         const sent = sentMessages.at(-1)!;
         return {
-          orchestration: sent.includes("## T3 Code orchestration"),
-          devices: sent.includes("## T3 Code devices"),
-          browser: sent.includes("## T3 Code browser"),
+          orchestration: sent.includes("## TriCode orchestration"),
+          devices: sent.includes("## TriCode devices"),
+          browser: sent.includes("## TriCode browser"),
           runtime: sent.includes("<runtime_info>"),
         };
       });

@@ -1,3 +1,4 @@
+import { brandCatalog } from "@t3tools/client-runtime/brand-catalog";
 import { resolveLocale } from "@t3tools/client-runtime/locales";
 import * as Effect from "effect/Effect";
 import { initializeGT, setLocale } from "gt-i18n";
@@ -33,7 +34,7 @@ const SUPPORTED_LOCALES = [DEFAULT_LOCALE, ...Object.keys(CATALOGS)];
 void initializeGT({
   defaultLocale: DEFAULT_LOCALE,
   locales: SUPPORTED_LOCALES,
-  loadTranslations: async (locale) => (await CATALOGS[locale]!()).default,
+  loadTranslations: async (locale) => brandCatalog((await CATALOGS[locale]!()).default),
 });
 
 /** Activates the saved `language` client setting; "system" follows the OS language order. */

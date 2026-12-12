@@ -2,6 +2,8 @@ import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import { deriveServerPaths } from "../../../server/src/config.ts";
+import { resolveUserDataPath } from "./DesktopUserData.ts";
 import * as Layer from "effect/Layer";
 
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
@@ -13,9 +15,9 @@ const defaultInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "0.0.22",
-  appPath: "/Applications/T3 Code.app/Contents/Resources/app.asar",
+  appPath: "/Applications/TriCode.app/Contents/Resources/app.asar",
   isPackaged: false,
-  resourcesPath: "/Applications/T3 Code.app/Contents/Resources",
+  resourcesPath: "/Applications/TriCode.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 
@@ -66,10 +68,36 @@ describe("DesktopEnvironment", () => {
         {},
         { VITE_DEV_SERVER_URL: "http://localhost:5173" },
       );
-      const production = yield* makeEnvironment();
+      const production = yield* makeEnvironment({ isPackaged: true });
+      assert.equal(development.baseDir, "/Users/alice/.tricode");
+      assert.equal(production.baseDir, "/Users/alice/.tricode");
 
-      assert.equal(development.stateDir, "/Users/alice/.t3/dev");
-      assert.equal(production.stateDir, "/Users/alice/.t3/userdata");
+      assert.equal(development.stateDir, "/Users/alice/.tricode/dev");
+      assert.equal(production.stateDir, "/Users/alice/.tricode/userdata");
+      for (const environment of [production, development]) {
+        const profile = yield* resolveUserDataPath(environment).pipe(
+          Effect.provide(NodePath.layerPosix),
+        );
+        const server = yield* deriveServerPaths(
+          environment.baseDir,
+          environment.isDevelopment ? new URL("http://localhost:5173") : undefined,
+        ).pipe(Effect.provide(NodePath.layerPosix));
+        assert.equal(server.stateDir, environment.stateDir);
+        assert.equal(profile, `${environment.baseDir}/${environment.appUserModelId}`);
+        assert.equal(server.dbPath, `${environment.stateDir}/statev2.sqlite`);
+      }
+    }),
+  );
+  it.effect("preserves explicit desktop home precedence in both modes", () =>
+    Effect.gen(function* () {
+      for (const env of [{}, { VITE_DEV_SERVER_URL: "http://localhost:5173" }]) {
+        const environment = yield* makeEnvironment(
+          {},
+          { ...env, T3CODE_HOME: " /isolated/custom " },
+        );
+        assert.equal(environment.baseDir, "/isolated/custom");
+        assert.equal(environment.stateDir, "/isolated/custom/userdata");
+      }
     }),
   );
 });

@@ -2,11 +2,13 @@ import type { Messages } from "./en";
 
 export const zh: Messages = {
   layout: {
-    defaultTitle: "T3 Code",
-    defaultDescription: "T3 Code：面向编程智能体的开源控制中心。",
+    forkNotice:
+      "TriCode 是 T3 Code 的非官方分支，与 T3 Tools, Inc. 无关联，也未获其认可。用户评价、用户数量、GitHub 星标和下载链接均指上游 T3 Code，而非 TriCode。",
+    defaultTitle: "TriCode",
+    defaultDescription: "TriCode：面向编程智能体的开源控制中心。",
     socialImageAlt:
-      "T3 Code：面向编程智能体的开源控制中心，支持 Claude Code、Codex、OpenCode、Grok Build、Muse Code 和 Antigravity。",
-    homeLabel: "T3 Code 首页",
+      "TriCode：面向编程智能体的开源控制中心，支持 Claude Code、Codex、OpenCode、Grok Build、Muse Code 和 Antigravity。",
+    homeLabel: "TriCode 首页",
     docs: "文档",
     download: "下载",
     starsLabel: "在 GitHub 上为 T3 Code 加星标，已有 {stars} 个星标",
@@ -20,8 +22,8 @@ export const zh: Messages = {
     security: "安全",
   },
   home: {
-    title: "T3 Code | 面向编程智能体的开源控制中心",
-    description: "T3 Code：面向编程智能体的开源控制中心。",
+    title: "TriCode | 面向编程智能体的开源控制中心",
+    description: "TriCode：面向编程智能体的开源控制中心。",
     heroTitle: ["开源的", "编程智能体", "控制中心。"],
     heroSub:
       "在同一个界面里调度 Claude Code、Codex、Antigravity、OpenCode、Grok Build 和 Muse Code。用你自己的订阅。整个项目都可以 fork。",
@@ -32,21 +34,21 @@ export const zh: Messages = {
     downloadForAndroid: "下载 Android 版",
     sourceLink: "来偷我们的代码（合法地）",
     alsoOnPhone: "手机上也能用：",
-    screenshotAlt: "T3 Code 在同一个线程中运行 Claude、Codex、Muse 和 Gemini 子智能体",
+    screenshotAlt: "TriCode 在同一个线程中运行 Claude、Codex、Muse 和 Gemini 子智能体",
     endorsementsTitle: "超过 {users} 名开发者觉得还行",
     endorsementsSub: "有些人甚至发推夸了它。",
     endorsementsLabel: "开发者评价",
     readPost: "在 X 上阅读 {handle} 的帖子",
     harnessTitle: "自带订阅",
     harnessBody:
-      "T3 Code 不转售 token。用你现有的凭据接入 Claude Code、Codex、Antigravity、OpenCode、Grok Build 或 Muse Code。我们负责调度，你的套餐还是你的。",
+      "TriCode 不转售 token。用你现有的凭据接入 Claude Code、Codex、Antigravity、OpenCode、Grok Build 或 Muse Code。我们负责调度，你的套餐还是你的。",
     googleSignIn: "Google 登录",
     harnessPoints: [
       "不转售密钥，不设额度上限。",
       "线程进行中也能切换模型。",
       "每周都有新的智能体接入。",
     ],
-    gitVisualLabel: "T3 Code Git 工作流示意图：审查 diff、提交并推送更改、创建 PR。",
+    gitVisualLabel: "TriCode Git 工作流示意图：审查 diff、提交并推送更改、创建 PR。",
     prReady: "就绪",
     prCommits: "3 个提交",
     viewDiff: "查看 diff",
@@ -71,7 +73,7 @@ export const zh: Messages = {
     forkOnGithub: "在 GitHub 上 fork",
     browseSource: "浏览源码",
     ctaTitle: "终端配不上你的智能体。",
-    ctaSub: "T3 Code 免费、开源、速度快。安装它，接入你已经订阅的智能体，然后让它们开工。",
+    ctaSub: "TriCode 免费、开源、速度快。安装它，接入你已经订阅的智能体，然后让它们开工。",
     otherPlatforms: "其他平台",
   },
   download: {

@@ -1,3 +1,6 @@
+// ponytail: Reused-icon ceiling only; this does not establish permission from upstream.
+// Future branding: replace with original TriCode artwork,
+// then regenerate platform assets with icons:export; the current icon is not a distinct fork identity.
 export const BRAND_ASSET_PATHS = {
   developmentIconComposerProject: "assets/dev/app-icon.icon",
   developmentIosIconPng: "assets/dev/blueprint-ios-1024.png",

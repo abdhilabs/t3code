@@ -2,11 +2,13 @@
 // `{name}` placeholders are filled at render time and must survive translation.
 export const en = {
   layout: {
-    defaultTitle: "T3 Code",
-    defaultDescription: "T3 Code. The open-source control plane for coding agents.",
+    forkNotice:
+      "TriCode is an unofficial fork of T3 Code, not affiliated with or endorsed by T3 Tools, Inc. Testimonials, user counts, GitHub stars, and linked downloads describe upstream T3 Code, not TriCode.",
+    defaultTitle: "TriCode",
+    defaultDescription: "TriCode. The open-source control plane for coding agents.",
     socialImageAlt:
-      "T3 Code: the open-source control plane for coding agents, with Claude Code, Codex, OpenCode, Grok Build, Muse Code and Antigravity.",
-    homeLabel: "T3 Code home",
+      "TriCode: the open-source control plane for coding agents, with Claude Code, Codex, OpenCode, Grok Build, Muse Code and Antigravity.",
+    homeLabel: "TriCode home",
     docs: "Docs",
     download: "Download",
     starsLabel: "Star T3 Code on GitHub, {stars} stars",
@@ -20,8 +22,8 @@ export const en = {
     security: "Security",
   },
   home: {
-    title: "T3 Code | The open-source control plane for coding agents",
-    description: "T3 Code. The open-source control plane for coding agents.",
+    title: "TriCode | The open-source control plane for coding agents",
+    description: "TriCode. The open-source control plane for coding agents.",
     heroTitle: ["The open-source", "control plane", "for coding agents."],
     heroSub:
       "Orchestrate Claude Code, Codex, Antigravity, OpenCode, Grok Build, and Muse Code from one surface. Bring your own subscription. Fork the whole thing.",
@@ -32,14 +34,14 @@ export const en = {
     downloadForAndroid: "Download for Android",
     sourceLink: "Steal our code (legally)",
     alsoOnPhone: "Also on your phone:",
-    screenshotAlt: "T3 Code running Claude, Codex, Muse, and Gemini subagents in one thread",
+    screenshotAlt: "TriCode running Claude, Codex, Muse, and Gemini subagents in one thread",
     endorsementsTitle: "Tolerated by over {users} devs",
     endorsementsSub: "Some of them even tweeted about it.",
     endorsementsLabel: "Developer endorsements",
     readPost: "Read {handle}'s post on X",
     harnessTitle: "Bring your own sub",
     harnessBody:
-      "T3 Code doesn't resell tokens. Plug in Claude Code, Codex, Antigravity, OpenCode, Grok Build, or Muse Code with the credentials you already have. We orchestrate them, you keep your plan.",
+      "TriCode doesn't resell tokens. Plug in Claude Code, Codex, Antigravity, OpenCode, Grok Build, or Muse Code with the credentials you already have. We orchestrate them, you keep your plan.",
     googleSignIn: "Google sign-in",
     harnessPoints: [
       "No keys resold. No quota caps.",
@@ -47,7 +49,7 @@ export const en = {
       "More harnesses shipping weekly.",
     ],
     gitVisualLabel:
-      "Illustration of the T3 Code Git workflow: review a diff, commit and push changes, and open a pull request.",
+      "Illustration of the TriCode Git workflow: review a diff, commit and push changes, and open a pull request.",
     prReady: "Ready",
     prCommits: "3 commits",
     viewDiff: "View diff",
@@ -73,7 +75,7 @@ export const en = {
     browseSource: "Browse source",
     ctaTitle: "Your agents deserve better than a terminal.",
     ctaSub:
-      "T3 Code is free, open source and fast. Install it, plug in the harness you already pay for, and let your agents get to work.",
+      "TriCode is free, open source and fast. Install it, plug in the harness you already pay for, and let your agents get to work.",
     otherPlatforms: "Other platforms",
   },
   download: {

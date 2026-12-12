@@ -8,7 +8,7 @@
     "ensure:electron": "node scripts/ensure-electron-runtime.mjs",
     "start": "node scripts/start-electron.mjs",
     "test": "vp test run --passWithNoTests",
-    "i18n:generate": "gt generate"
+    "i18n:generate": "node ../../scripts/i18n-check.ts --write desktop"
   },
   "dependencies": {
     "@clerk/electron": "catalog:",
@@ -44,5 +44,5 @@
     "tailwindcss": "^4.0.0",
     "vite-plus": "catalog:"
   },
-  "productName": "T3 Code (Beta)"
+  "productName": "TriCode"
 }

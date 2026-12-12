@@ -1,3 +1,4 @@
+import { brandCatalog } from "@t3tools/client-runtime/brand-catalog";
 import { resolveLocaleSelection } from "@t3tools/client-runtime/locales";
 import { initializeGT, m as gtM, setLocale, type M } from "gt-i18n";
 import { useSyncExternalStore } from "react";
@@ -36,7 +37,7 @@ export function ensureGTInitialized(): Promise<void> {
     locales: [...SUPPORTED_LOCALES],
     loadTranslations: async (locale) => {
       const load = CATALOGS[locale];
-      return load ? (await load()).default : {};
+      return brandCatalog(load ? (await load()).default : {});
     },
   }).catch((error) => {
     gtInitPromise = undefined;

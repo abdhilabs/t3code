@@ -383,7 +383,9 @@ function AboutVersionSection() {
         <SettingsRow
           {...setting("update-track")}
           description={
-            nightlyDeniedBy !== undefined ? (
+            updateState?.enabled === false ? (
+              (updateState.message ?? gt`Automatic updates are not available in this build.`)
+            ) : nightlyDeniedBy !== undefined ? (
               selectedUpdateChannel === "nightly" ? (
                 gt`${{ policy: managedUpdatesMessage(nightlyDeniedBy, messages) }} Nightly builds are not available; switch to Stable to keep getting updates.`
               ) : (
@@ -436,7 +438,9 @@ function AboutVersionSection() {
                 size="sm"
                 className="w-full sm:w-40"
                 aria-label={gt`Update track`}
-                disabled={switchChannel !== null || updateRun !== null}
+                disabled={
+                  updateState?.enabled === false || switchChannel !== null || updateRun !== null
+                }
               >
                 <SelectValue>{channelSwitchLabel(selectedUpdateChannel, messages)}</SelectValue>
               </SelectTrigger>
@@ -2635,7 +2639,7 @@ export function AboutSettingsPanel() {
           {...setting("privacy-policy")}
           description={
             telemetryOff === undefined
-              ? gt`How we handle your data, including the pseudonymous product usage data T3 Code collects.`
+              ? gt`How we handle your data, including the pseudonymous product usage data TriCode collects.`
               : gt`How we handle your data. ${{ telemetryOff }}`
           }
           control={
@@ -2650,7 +2654,7 @@ export function AboutSettingsPanel() {
         />
         <SettingsRow
           {...setting("open-source-licenses")}
-          description={gt`Notices for dependencies, assets, and optional tools used by T3 Code.`}
+          description={gt`Notices for dependencies, assets, and optional tools used by TriCode.`}
           control={
             <Button
               render={<Link to="/settings/open-source-licenses" />}

@@ -1,3 +1,4 @@
+import { brandCatalog } from "@t3tools/client-runtime/brand-catalog";
 import { resolveLocaleSelection } from "@t3tools/client-runtime/locales";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
@@ -28,7 +29,7 @@ const CATALOGS: Readonly<Record<string, () => unknown>> = {
 initializeGT({
   defaultLocale: DEFAULT_LOCALE,
   locales: [...SUPPORTED_LOCALES],
-  loadTranslations: async (locale: string) => CATALOGS[locale]?.() ?? {},
+  loadTranslations: async (locale: string) => brandCatalog(CATALOGS[locale]?.() ?? {}),
 });
 
 export function useLanguagePreference(): string {

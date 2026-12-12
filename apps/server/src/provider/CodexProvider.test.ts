@@ -16,6 +16,8 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 
 import {
   applyPreferredCodexDefaultModel,
+  buildCodexInitializeParams,
+  codexAppServerEnvironment,
   checkCodexProviderStatus,
   codexCustomEndpoint,
   codexRoutesSpendNativeQuota,
@@ -24,6 +26,12 @@ import {
 } from "./CodexProvider.ts";
 
 const defaultCodexSettings = Schema.decodeSync(CodexSettings)({});
+
+it("preserves the Codex originator and protocol name while branding the display title", () => {
+  assert.equal(codexAppServerEnvironment({}).CODEX_INTERNAL_ORIGINATOR_OVERRIDE, "T3 Code");
+  assert.equal(buildCodexInitializeParams().clientInfo.name, "T3 Code");
+  assert.equal(buildCodexInitializeParams().clientInfo.title, "TriCode");
+});
 
 function makeFakeCodexAppServers() {
   const helpers: Array<{

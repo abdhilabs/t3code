@@ -5,7 +5,11 @@ import { absoluteUrl, SITE_TAGLINE } from "../lib/seo";
 
 // https://llmstxt.org: a plain index that tells AI agents which domain and links are official.
 export const GET: APIRoute = () => {
-  const body = `# T3 Code
+  const body = `# TriCode: unofficial fork of T3 Code
+
+TriCode is not affiliated with or endorsed by T3 Tools, Inc. The product, distribution, and policy details below are retained upstream T3 Code reference information; they do not describe TriCode releases or policies. Fork source: https://github.com/abdhilabs/t3code
+
+## Upstream T3 Code
 
 > ${SITE_TAGLINE}. T3 Code is free, MIT-licensed, and built by T3 Tools Inc. It runs Claude Code, Codex, Grok Build, Muse Code, OpenCode, Antigravity, and other coding agents from one desktop, web, and mobile app.
 

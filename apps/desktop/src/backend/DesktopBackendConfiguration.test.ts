@@ -337,6 +337,7 @@ describe("DesktopBackendConfiguration", () => {
         ),
       );
 
+      assert.equal(config.bootstrap.t3Home, "~/.tricode");
       assert.equal(config.runningDistro, "Ubuntu");
       assert.deepEqual(config.args.slice(0, 5), ["-d", "Ubuntu", "--cd", "~", "--exec"]);
       assert.deepEqual(observedDistros, ["Ubuntu", "Ubuntu", "Ubuntu"]);
