@@ -29,7 +29,7 @@ export class DesktopUpdatePolicy extends Context.Service<DesktopUpdatePolicy, Up
   "@t3tools/desktop/updates/DesktopUpdatePolicy",
 ) {}
 
-export const unmanagedUpdatePolicy: UpdatePolicy = {
+const unmanagedUpdatePolicy: UpdatePolicy = {
   mode: "auto",
   feedUrl: undefined,
   allowNightly: true,
