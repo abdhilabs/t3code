@@ -3,7 +3,6 @@
   "ff043b6f11a3c75e": "Filen är för stor för att förhandsgranska.",
   "1cddd78588e82fc5": "Chattar",
   "b6bcd5a674924f68": "Pull requests",
-  "fa6d4078ba835d1f": "Ärenden",
   "3230b4dad06dff84": "Användning",
   "1d27750e85c2b8dc": "Konto",
   "a959d634705a5dc5": "Ny chatt",
@@ -27,8 +26,6 @@
   "73c0b71886204b98": "Välj en pull request i sidofältet för att granska den.",
   "8ec215d16420c7ad": "Välj en inställning",
   "8ab0b82371b72126": "Välj en sida i sidofältet.",
-  "cb0dfc74bf4b1a47": "Välj ett ärende",
-  "df7afcdf1b878813": "Välj ett ärende i sidofältet för att läsa det.",
   "419f0d628cf40808": "Gren",
   "0311ad49db915a1c": "Repon",
   "727ca118d2b4c130": "Välj projekt",
@@ -68,13 +65,9 @@
   "84b2622c626d0b01": "Subagentarbete",
   "b66171431b1948db": "Ordna trådar",
   "39727ba5f67a4a40": ["Tråd på ", ["label"]],
-  "92e0c20d16914811": "Etiketter",
-  "d37430d49c7b81e2": "Tilldelade",
   "2ed828f101ee52bf": "Filtrera efter etikett",
-  "c73d016420bae71c": "Filtrera efter tilldelad",
   "b7593803ebac3aeb": "Filtrera efter författare",
   "d203713c8ff65b1e": "PR",
-  "307416b42698c471": "Ärenden",
   "9549028c19657d3b": "Arbetsflöde",
   "875130258f1dc96e": [
     "Det gick inte att ladda upp ”",
@@ -540,26 +533,6 @@
   "d87189f4efe88d9a": "Försök igen om en stund.",
   "4a0fe16bbac8d9cf": "Lägg till en reaktion",
   "68d280547b03eb64": "Reaktioner",
-  "9970a739c4907e43": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Byt namn på ärendevy",
-        "pullRequest": "Byt namn på PR-vy"
-      }
-    ]
-  ],
-  "3ddb2a7139c59fb9": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Spara ärendevy",
-        "pullRequest": "Spara PR-vy"
-      }
-    ]
-  ],
   "ab72d114d0d156a9": "Spara",
   "23597fffacbcda41": "Kunde inte spara vyn",
   "d56ee365797fccd0": "Vyer",
@@ -567,17 +540,6 @@
   "42fe44dc8844d5bd": "Uppdatera sparad vy",
   "ed59284b7fcf8dbc": "Byt namn på vy…",
   "3961708dd5257576": "Ta bort vy",
-  "cf0a17d6b4b901cd": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Sparade vyer för ärenden",
-        "pullRequest": "Sparade vyer för pull requests"
-      }
-    ]
-  ],
-  "1c4e9b198e796a3b": "Lista",
   "ec7b0cdfbad3781b": "Senaste sökningar",
   "864ca44018ff0359": "Rensa sökhistorik",
   "9b5fb6b0463a9e37": "Miljö",
@@ -794,98 +756,31 @@
   "01d4c303ea0528cd": "Lossad tråd",
   "c9d86f68f5e2e61f": "Ångra",
   "dd633616606eb095": "Sök etiketter",
-  "fc859072a76ba3d6": "Sök personer",
   "07c70cd83e3aa30c": "Kunde inte läsa in etiketter",
-  "219c131ec25608b9": "Kunde inte läsa in personer",
   "f63b3f39ee494c80": "Inga matchande etiketter",
-  "c8b3f1804f03d3a6": "Inga matchande personer",
-  "9730c3539cdb49ab": "Den här ärendehanteraren har inga etiketter",
-  "eb46001dcc19a82b": "Ingen kan tilldelas här",
   "2804d8a3ef971826": "Prova ett annat namn.",
-  "80b18b870e99f87f": "Lägg till dem i ärendehanteraren för att använda dem här.",
-  "d195950285932ca0": "Det finns fler etiketter än som listas här.",
-  "f68c98020a1dcb99": "Det finns fler personer än som listas här.",
-  "a08dc15d5a75f0af": "Titel",
   "9c14882e16c9eef8": "Skriv i Markdown…",
-  "08e6731c7e71f01a": "Du kan inte redigera det här ärendet.",
   "3d7f0127e2fee356": "Sparar…",
-  "f014b8c4f111a8d0": "Kunde inte ändra etiketter",
-  "ceb04aa7bec4922a": "Att ändra etiketter kräver triageåtkomst i den här ärendehanteraren.",
-  "bc34dd4771eb7472": "Kunde inte ändra tilldelade",
-  "6c153c606975ca7d": "Att ändra tilldelade kräver triageåtkomst i den här ärendehanteraren.",
-  "49e9fd60a80f16b4": ["Ärendestatus, ", ["state"]],
-  "10970e64555d9978": "Ärendestatus",
   "dba9c00ab2c89e1a": "Okänd författare",
-  "1f2a1a01291a134d": ["Stängdes för ", ["time"], " sedan"],
-  "e6b4b5bdcd6e1fdd": ["Öppnades för ", ["time"], " sedan"],
-  "da726a0e478a93bd": "Redigera",
   "c250e7baa84197cf": "Lägg till etiketter",
-  "f44329dc97a47c84": "inga",
-  "71ed66a05a706942": "Redigera",
-  "816aa5221d68ebab": "Tilldela",
   "43fd78982dfdb01f": "Beskrivning",
   "3a02a2fef4bc8115": "Aktivitet",
   "5c71760552564704": "Ingen beskrivning angiven.",
-  "29a923a7d62653b4": "stänger",
-  "7f77eca3a806c5db": "Länkade trådar",
   "d35e15e79ab8b8eb": "Namnlös tråd",
   "8000324897b0612e": "Arkiverad tråd",
   "ade9e61c4ba82bd0": "Projekt",
-  "ba3fa151a0d1cbad": "Läs in äldre kommentarer",
-  "0973e04154d07e98": "Inget har hänt här än.",
-  "76a4114404a71d1e": "Någon",
-  "8766d8fd086c8040": "Ärendedetaljer",
-  "57ef2ee5f9ac77d8": "Äldre kommentarer kunde inte läsas.",
-  "b1be806dc7b23b2f": "Kunde inte läsa in det här ärendet",
-  "aebdcc0ed8a1d53c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Aktivitet · ", ["count"], " kommentar"],
-        "other": ["Aktivitet · ", ["count"], " kommentarer"]
-      }
-    ]
-  ],
-  "7bab2b82defa0500": "Du kan inte kommentera här.",
-  "c3df902b7fb471d4": "Öppna i ärendehanteraren",
   "3e8600bbd366d3b6": "Kopiera länk",
   "ca8e4f30a27fbf0a": "Dela…",
-  "6be8c19493f7e7de": [["scope"], " · Offline"],
-  "643abdf3e75bfc11": "Ärendeåtgärder",
-  "c28af7f82321f337": "Lämna en kommentar",
-  "0b5fd614f5e2d41c": "Öppet",
-  "aafd11c2573b140b": "Stängt",
   "840e673a677949cd": "Alla tillstånd",
-  "c2e2e420465925fb": "Alla personer",
-  "e90eb1e1e6dc6210": "Tilldelade till dig",
-  "f95f9a35dff7eaa4": "Öppnade av dig",
-  "c16b049429b1d52c": "Som nämner dig",
   "29d8b88c443dab1f": "Nyligen uppdaterade",
   "b09ad1ea73a1d76c": "Nyaste",
-  "a02c7f95c854e2ce": "Den här ärendehanteraren kan inte läsas.",
-  "dd38bbcbd86d51eb": "Kunde inte läsa in ärenden",
-  "6d1d1257c22978e4": "Inga matchande ärenden",
-  "ae0851d12d2bdf5d": "Ärenden från dina miljöers projekt visas här.",
   "06f372b474ad4cc7": "Miljön är offline",
-  "d499607681259951": "Anslut igen för att läsa in ärenden.",
-  "9d4dd7d1d3c2c1bf": "Ärenden är inte tillgängliga",
-  "129754340233135d": "Uppdatera miljöns TriCode-server för att bläddra bland ärenden.",
   "a20baba0c6f9c47f": "Anslut en miljö",
-  "6302509a41c43566": "Lägg till en miljö i Inställningar för att bläddra bland dess ärenden.",
-  "ee07a37a7d4fa36f": "Nästa sida misslyckades.",
-  "72676bb6ee0259c2": "Status",
-  "b41dac24853bef0c": "Inblandning",
   "bc35c6ff2b81f3f4": "Sortering",
-  "5e187b57c02408b8": "Ärenden tilldelade till mig",
   "4414a8cc89aee2a4": "Filtrera efter status",
   "f2fd6e03515d9abc": "Filtrera efter inblandning",
   "7a821793d52b4864": ["Etiketter ", ["count"]],
-  "4ca6604763ab9ec4": "Tilldelad",
-  "259ecde6f0782070": "Sortera ärenden",
-  "e680f3baa388d993": "Sök ärenden",
   "fc6d5dcb13f10325": "Den här enheten får inte ändra versionshantering i den här miljön.",
-  "e3637d4c1e914b96": "Anslut igen för att göra ändringar.",
   "255cee0e782b345c": "Ny tråd i…",
   "a98430e73239726f": "Lägg till projekt",
   "534ca1f3a56c84db": "Öppna inställningar",
@@ -2716,7 +2611,6 @@
   "23bf53d6d6f69a61": "Lägg till filter",
   "a468edf0dfec5d4a": "Körs bara när alla filter matchar. Andra begäranden loggas som filtrerade. Separera värden för ”är en av” med kommatecken; ett värde får inte innehålla kommatecken.",
   "ad3fe30b154b130f": "Trådar",
-  "d539069ef50b4453": "Versionshantering och ärenden",
   "643ce90b70e3e880": "Worktrees",
   "bc8eac5a8919c85d": "Underhåll",
   "e6535d88f90039cc": "Ärv",
@@ -2879,7 +2773,6 @@
   "e4a4479ddf39a081": "miljö",
   "49e19ccac406b144": "dator",
   "9bc8966d1eed635d": "pull request",
-  "58482cb7c4347e82": "ärenden",
   "951f03c1893551ea": "leverantör",
   "b11b50911cfd025d": "agenter",
   "517bce632fda3004": "subagenter",
@@ -2892,7 +2785,6 @@
   "caca33642c7a381d": "flikordning",
   "16527af12fd41976": "bottom tabs",
   "c7b50f76847131da": "hide tab",
-  "7ed2027465e3ed51": "issues tab",
   "009cca2f3dd7fb4d": "Chatt",
   "4089d455429d86eb": "uppföljningar",
   "b20b211e83d282ce": "köa",
@@ -2968,7 +2860,6 @@
   "fe315230bfb476ef": "Transkriberingsmodeller",
   "5dcbe777fa8e5518": "Molnleverantörer",
   "0fbd3d602ac34d33": "Leverantör",
-  "24c9086f53cbbcf3": "Ärendehanterare",
   "7fb67bd2033ffe8f": "Schemalagd uppgift",
   "91f39260b17d267c": "Licensmeddelande",
   "49cdf81a7cacba8c": "Juridiskt",
@@ -2976,7 +2867,6 @@
   "4167f1bf8f061fad": "Inställningarna kunde inte sparas.",
   "3de25d9875977472": "Leverantörer av versionshantering",
   "fafcf022ae34940d": "Sök igen",
-  "a7c420e54506ca34": "Ärendehanterare",
   "229280e12ae9023f": "Anslut den här miljön för att ändra dess inställningar.",
   "bf8f51da569244c6": "Inloggning",
   "f3c2b23c360a24a1": "En betydligt högre API-gräns än en personlig token eller CLI-inloggning.",
@@ -3030,24 +2920,6 @@
   "21ee7467133d7804": "Angivet. Spara för att behålla det",
   "0fa47bab705b125d": "Sparad. Ange ett nytt värde för att ersätta det",
   "20a26851a7d52523": "Ta bort",
-  "de1ce76602af2a2d": "Ett konto till",
-  "27bc969b35a90c51": ["Anslut en andra ", ["tracker"], "-arbetsyta eller användare."],
-  "4a2528bddfc4b083": "Begäran misslyckades.",
-  "cae1855877242c2a": "Ersätter…",
-  "2972f2817ea47c52": "Ansluter…",
-  "eeb8a7b783677172": "Ersätt",
-  "ff4857d648aecb3d": "Anslut",
-  "dfee3fb99d0ae924": "Skapa en",
-  "c692c133fd042255": "Koppla från",
-  "08cbda46f4044edb": "Inte kopplad",
-  "15c195c21d74e854": [["scope"], " i ", ["tracker"], " för ", ["project"]],
-  "0aa4351f9b03a0f4": [
-    "Välj en eller flera ",
-    ["scope"],
-    " i ",
-    ["tracker"],
-    " för varje projekt. Deras ärenden listas bredvid repots egna, och agenter skapar nya ärenden i det första om de inte ombeds välja ett annat."
-  ],
   "e6c774f715d65012": "Länkdatumet är inte tillgängligt",
   "94faa9bf76c95da8": ["Länkad ", ["date"]],
   "d72c13c30407b66f": "Hanterad tunnel",
@@ -4505,7 +4377,6 @@
     ["command"],
     "."
   ],
-  "9596ea2497ab3328": "Lägg till en Bitbucket-token i Inställningar → Versionshantering och ärenden.",
   "6af062189346cfa1": [
     "Installera Origin CLI med ",
     ["install"],
@@ -4620,25 +4491,6 @@
   "883d489d2c10e9c0": ["Godkänd för ", ["machine"]],
   "9438f05ee269d191": "Avböjd",
   "d507ee6caf81d7fd": "Stängd",
-  "cd1f04ec5213bc69": ["stängde det här som ", ["reason"]],
-  "37e7b53aa3d58048": "stängde det här",
-  "1dde5015333c008e": "öppnade det här igen",
-  "5e7879b0689aad4c": ["lade till etiketten ", ["label"]],
-  "9ab86e201b2ca9e1": "lade till en etikett",
-  "37c363ef09a08a15": ["tog bort etiketten ", ["label"]],
-  "01fbee32560fd36f": "tog bort en etikett",
-  "c014d27805c34e8e": ["tilldelade ", ["person"]],
-  "6e23c5cd99081fc7": "tilldelade någon",
-  "c07d95e14410bb8b": ["tog bort tilldelningen av ", ["person"]],
-  "007d60ba5506e8a4": "tog bort tilldelningen av någon",
-  "ed297ef8e7dfae31": ["döpte om det här till ”", ["title"], "”"],
-  "64629676edaa5096": "döpte om det här",
-  "701de6101d333379": ["refererade till det här från ", ["source"]],
-  "3a5a0fec59ad0d3d": "refererade till det här",
-  "89925bf629ed0b61": ["flyttade det här till ", ["state"]],
-  "1436d705d1050f37": "ändrade status",
-  "1076a1951e6b3b7a": "Att skriva till den här ärendehanteraren kräver skrivomfånget för versionshantering.",
-  "926484cbb3c88023": "Det här ärendet ligger utanför alla projekts eget omfång, så det är skrivskyddat här.",
   "9cc3c721b0c8d818": "Det är ännu inte känt om den är länkad",
   "e4a5c813644623b8": "Redan länkad",
   "925784e5630d12ab": "Den här appen är inte ansluten till den",
@@ -4707,7 +4559,6 @@
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " på"],
   "c3ebf54d06929c29": [["label"], " av"],
-  "b1b6544a2908aef6": "Ärenden",
   "883cb1fd1467ce6f": "Användning",
   "a4656c0da1840e7b": [
     ["names"],
@@ -5514,168 +5365,6 @@
       {
         "one": ["Försökte läsa ", ["count"], " granskningsguide"],
         "other": ["Försökte läsa ", ["count"], " granskningsguider"]
-      }
-    ]
-  ],
-  "6ae4859c99e1fee6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Listade ärenden ", ["count"], " gång"],
-        "other": ["Listade ärenden ", ["count"], " gånger"]
-      }
-    ]
-  ],
-  "9e3d155e5b7ce987": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte lista ärenden ", ["count"], " gång"],
-        "other": ["Försökte lista ärenden ", ["count"], " gånger"]
-      }
-    ]
-  ],
-  "684b8803fe7b6818": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Läste ", ["count"], " ärende"],
-        "other": ["Läste ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "fc262e20cab5e51e": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte läsa ", ["count"], " ärende"],
-        "other": ["Försökte läsa ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "f9955d07abaf893a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Skapade ", ["count"], " ärende"],
-        "other": ["Skapade ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "f375d8211721b817": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte skapa ", ["count"], " ärende"],
-        "other": ["Försökte skapa ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "3f367090db4eda5f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Kommenterade ", ["count"], " ärende"],
-        "other": ["Kommenterade ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "166b6715f3b3c17d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte kommentera ", ["count"], " ärende"],
-        "other": ["Försökte kommentera ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "fe624e918c303c7f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Ändrade status för ", ["count"], " ärende"],
-        "other": ["Ändrade status för ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "fe82450b252e9336": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte ändra status för ", ["count"], " ärende"],
-        "other": ["Försökte ändra status för ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "20f346f2c784002c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Länkade ", ["count"], " ärende"],
-        "other": ["Länkade ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "24ad1bebc3d6d26c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte länka ", ["count"], " ärende"],
-        "other": ["Försökte länka ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "7422c8df2867398d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tog bort länken till ", ["count"], " ärende"],
-        "other": ["Tog bort länkarna till ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "27a4488b496300ab": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte ta bort länken till ", ["count"], " ärende"],
-        "other": ["Försökte ta bort länkarna till ", ["count"], " ärenden"]
-      }
-    ]
-  ],
-  "6ce488aca787e6c3": "Kontrollerade länkade ärenden",
-  "85bc02790a389d5b": "Försökte kontrollera länkade ärenden",
-  "c5e8abebeb78e918": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Kontrollerade länkade ärenden ", ["count"], " gång"],
-        "other": ["Kontrollerade länkade ärenden ", ["count"], " gånger"]
-      }
-    ]
-  ],
-  "3ba884d2d1a3bf41": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte kontrollera länkade ärenden ", ["count"], " gång"],
-        "other": ["Försökte kontrollera länkade ärenden ", ["count"], " gånger"]
       }
     ]
   ],
@@ -7036,7 +6725,6 @@
   "5ddfcfbf50681002": "Gren och arbetsträd",
   "5f4b5c713e83e97f": "Körande terminaler",
   "cf8ae88059c0f90f": "Pull request",
-  "aa9d6b9fc5e5238a": "Länkade ärenden",
   "f6ee86dff72ea9ff": "Leverantör",
   "bbb06b41a032f146": "Körande subagenter",
   "62d0b7045746d0a3": "Tid och status",
@@ -7700,30 +7388,6 @@
           ["branch"],
           "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
         ]
-      }
-    ]
-  ],
-  "12ebc88b678d7a97": "Det går inte att bläddra bland ärenden för den här värden än.",
-  "bee6095ec0820dd2": "Inte ansluten. Lägg till din personliga API-nyckel för att lista dess ärenden.",
-  "6c9e9697e0097edd": "Inte ansluten. Lägg till din API-token för att lista dess ärenden.",
-  "15054a99a0bf2e22": "Den sparade autentiseringsuppgiften avvisades.",
-  "d1b3f4aa69283c36": [
-    "Ansluten som ",
-    ["account"],
-    " · inga projekt länkade än. Länka ett till ett Linear-team för att lista dess ärenden."
-  ],
-  "020ad88a80ac8aa5": [
-    "Ansluten som ",
-    ["account"],
-    " · inga projekt länkade än. Länka ett till ett Jira-projekt för att lista dess ärenden."
-  ],
-  "38eeb45ad3f80152": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Ansluten som ", ["account"], " · ", ["count"], " projekt länkat"],
-        "other": ["Ansluten som ", ["account"], " · ", ["count"], " projekt länkade"]
       }
     ]
   ],
@@ -8528,118 +8192,6 @@
         "inProgress": "Söker efter pull requests",
         "other": "Söker efter pull requests",
         "stopped": "Sökning efter pull requests stoppades"
-      }
-    ]
-  ],
-  "4a5012f148aa9326": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Listade ärenden",
-        "declined": "Avböjde att lista ärenden",
-        "failed": "Kunde inte lista ärenden",
-        "inProgress": "Listar ärenden",
-        "other": "Listar ärenden",
-        "stopped": "Slutade lista ärenden"
-      }
-    ]
-  ],
-  "0a1ce7036b8ea149": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Läste ett ärende",
-        "declined": "Avböjde att läsa ett ärende",
-        "failed": "Kunde inte läsa ett ärende",
-        "inProgress": "Läser ett ärende",
-        "other": "Läser ett ärende",
-        "stopped": "Slutade läsa ett ärende"
-      }
-    ]
-  ],
-  "9d414f1923a9d925": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Skapade ett ärende",
-        "declined": "Avböjde att skapa ett ärende",
-        "failed": "Kunde inte skapa ett ärende",
-        "inProgress": "Skapar ett ärende",
-        "other": "Skapar ett ärende",
-        "stopped": "Slutade skapa ett ärende"
-      }
-    ]
-  ],
-  "6eb1047712a33b30": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Kommenterade ett ärende",
-        "declined": "Avböjde att kommentera ett ärende",
-        "failed": "Kunde inte kommentera ett ärende",
-        "inProgress": "Kommenterar ett ärende",
-        "other": "Kommenterar ett ärende",
-        "stopped": "Slutade kommentera ett ärende"
-      }
-    ]
-  ],
-  "f9e46e77b34f2fff": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Ändrade status för ett ärende",
-        "declined": "Avböjde att ändra status för ett ärende",
-        "failed": "Kunde inte ändra status för ett ärende",
-        "inProgress": "Ändrar status för ett ärende",
-        "other": "Ändrar status för ett ärende",
-        "stopped": "Slutade ändra status för ett ärende"
-      }
-    ]
-  ],
-  "347c1830c64f4364": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Länkade ett ärende",
-        "declined": "Avböjde att länka ett ärende",
-        "failed": "Kunde inte länka ett ärende",
-        "inProgress": "Länkar ett ärende",
-        "other": "Länkar ett ärende",
-        "stopped": "Slutade länka ett ärende"
-      }
-    ]
-  ],
-  "bed9563787e512f6": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Tog bort länk till ett ärende",
-        "declined": "Avböjde att ta bort länk till ett ärende",
-        "failed": "Kunde inte ta bort länk till ett ärende",
-        "inProgress": "Tar bort länk till ett ärende",
-        "other": "Tar bort länk till ett ärende",
-        "stopped": "Slutade ta bort länk till ett ärende"
-      }
-    ]
-  ],
-  "a7e53d815b06c809": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Kontrollerade länkade ärenden",
-        "declined": "Avböjde att kontrollera länkade ärenden",
-        "failed": "Kunde inte kontrollera länkade ärenden",
-        "inProgress": "Kontrollerar länkade ärenden",
-        "other": "Kontrollerar länkade ärenden",
-        "stopped": "Slutade kontrollera länkade ärenden"
       }
     ]
   ],
@@ -10018,7 +9570,6 @@
   "69643c4709fff61e": [["hours"], " h ", ["minutes"], " min ", ["seconds"], " s"],
   "49be54dbb30869ff": [["hours"], " h ", ["seconds"], " s"],
   "a0617ef433010e57": "PR",
-  "c58b93a7d1fc5b54": "Ärende",
   "bbb46141e6b2842e": "ID eller länk",
   "b6696b946a92478c": [["name"], " (installation, när klar)"],
   "28876a1af0f91aaf": [["name"], " (installation)"],
@@ -10063,14 +9614,6 @@
   "38fde2d59c82c5f1": "Merga en pull request",
   "22f467e9b33118ac": "Läs CI-loggar",
   "19a158e0e79f75a5": "Kör om CI",
-  "c0ccdf04ac123a4d": "Lista ärenden",
-  "7ecbb6ac7c1ff728": "Läs ett ärende",
-  "751a7c7e9d81ed38": "Skapa ett ärende",
-  "73d61ab5913c6ed3": "Kommentera ett ärende",
-  "412acd7029956ab1": "Ändra status för ett ärende",
-  "565e362437d7ca22": "Länka ett ärende",
-  "05c2fd21900a554a": "Ta bort länk till ett ärende",
-  "659c3e2a86becef7": "Kontrollera länkade ärenden",
   "355f11d151598dc4": "Hämta orkestreringsfunktioner",
   "11cedd35683a1ec6": "Delegera en underuppgift",
   "0c5899baa4bdea45": "Hämta status för delegerad uppgift",
@@ -11236,58 +10779,11 @@
   "002002033d8524aa": ["”", ["title"], "” tas bort."],
   "1abf6226cbbaa6cb": "Kasta",
   "12a912f709be37d3": "Den väntande uppgiften kunde inte tas bort.",
-  "6a66deb361123960": "Publicerar kommentar",
-  "75a44bdd14d5f8f2": "Kommentera",
-  "77a81425efc4d055": "Kommentarens synlighet",
-  "39e1686dc3a77742": "Intern anteckning",
-  "bd9638c8c6126488": "Svara kunden",
-  "3ae8121f7b01bef0": "Ärendets titel",
-  "5339ba60011cc1f8": "Ärendets beskrivning",
-  "96206d46c7293cb4": ["Ärende ", ["key"]],
   "1f98096d0fadb260": ["av ", ["author"]],
   "fcaa80e9ecc2d988": "okänd författare",
   "911cf331aff7a987": "Redigera etiketter",
-  "39fa04dde0548693": "Redigera tilldelade",
-  "c8d9ad531533cb32": [["status"], " pull request ", ["number"], ", ", ["title"]],
   "ef739f0494c3851b": ["Öppna tråden ", ["title"]],
-  "ccb1bd8c7385aa66": "Läser in ärende",
-  "dd9fcfe87ea82d44": [
-    "Stängdes för",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "sedan"
-  ],
-  "a2660cb34c30e67d": [
-    "Öppnades för",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "sedan"
-  ],
-  "115e0df4e8da2704": "Tilldelade",
-  "7dd58ad67a6de5ba": "ingen",
-  "325276a3fe4e9d12": "Länkade pull requests",
-  "f7068768fdf3e96b": "Länkade trådar",
-  "0cfebee8b40cdf6e": "Arkiverad tråd",
   "ab8222ce9132da09": "Beskrivning",
-  "051acc34eaf9d1df": "Aktivitet",
-  "a315f1af55e1949b": "Kommentarerna kunde inte läsas in.",
-  "9d82ebf35bfb4043": "Inget har hänt här än.",
-  "352b007b8041ec80": "Etiketter…",
-  "57d8ca854c22553f": ["Etiketter (", ["count"], ")…"],
-  "94cfaf9b5d917194": "Tilldelad…",
-  "17aa68259c0c3649": ["Tilldelad: ", ["name"], "…"],
-  "6fe4f3dc8564a2e4": "Läser in fler ärenden",
-  "916ef61df1b2381a": "Försök läsa in fler ärenden igen",
-  "ceb3277ddbff1866": "Läs in fler ärenden",
-  "c0a2d58ea50122a3": "Ärendehanteraren nekade.",
   "f101ed3586e8039c": "Stäng kommandopaletten",
   "fc080539514cc277": "Sök kommandon, projekt och trådar",
   "dbc0288da29ce1d4": "Söker i meddelanden…",
@@ -12861,17 +12357,6 @@
   "6ca37631ec036fbf": "Öppnar utkastet i inmatningsfältet för ny uppgift. Svep åt vänster för att kasta.",
   "2e185af8a72e4ed3": "Skickas när miljön återansluter. Öppnar uppgiften för redigering. Svep åt vänster för att ta bort.",
   "acc03b4574ee55a1": "Väntar",
-  "8006e6f0f5eca085": ["Öppna ärende ", ["key"]],
-  "aa39617918698ec0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " länkat ärende"],
-        "other": [["count"], " länkade ärenden"]
-      }
-    ]
-  ],
   "44cce1ae2a0c6181": "Ordna trådar…",
   "76381aba1fa60acd": "Försök kopiera tråden igen.",
   "3f2c947ba5cd21d9": "Öppnar tråden. Svep åt vänster för att arkivera.",
@@ -13235,31 +12720,9 @@
       "v": "v"
     }
   ],
-  "f86e230035fbc5eb": "Filtrera ärenden",
   "34bb3200495d37ad": "Filtrera pull requests",
-  "51e4c77f8ed218f0": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Kunde inte tillämpa ärendevyn",
-        "pullRequest": "Kunde inte tillämpa PR-vyn"
-      }
-    ]
-  ],
   "5e04eca857412078": "Enheten kunde inte spara dina filter. Försök igen.",
-  "faa750474945192c": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Kunde inte spara ärendevyer",
-        "pullRequest": "Kunde inte spara PR-vyer"
-      }
-    ]
-  ],
   "627b14be9aa10437": "Enheten kunde inte spara dina vyer. Försök igen.",
-  "2e6d340986340a5d": [["list"], ", byt lista"],
   "90ad2e9842897efe": "Trådar",
   "f90f0350d232b28f": "Filtrera trådar",
   "f1f93588e6aae8ba": "Alternativ för trådlistan",
@@ -13294,7 +12757,6 @@
   "e476c7992bc7bd3e": "Återta databasutrymme",
   "60edca873aeab5aa": "Databaserna håller fortfarande utrymme som frigjorts av historikrensning. Kör kommandot på varje dator för att återta det. Det startar om bakgrundstjänsten. Avsluta skrivbordsappen först om den är värd för miljön.",
   "4bc26e3e2f357d11": [["size"], " GiB"],
-  "288deff2475e5b17": ["Ärendehanterare · ", ["environment"]],
   "3c6e7b02cb4c62de": "Prompt",
   "640ef61ba6165793": ["Ändra ordning på ", ["item"]],
   "cad1b4daa85f3b10": "Filtrera miljöer och projekt i inställningar",
@@ -13966,7 +13428,14 @@
     " % använt vid det här laget"
   ],
   "7a101aceb8045610": [
-    ["count", "plural", { "one": [["count"], " körs"], "other": [["count"], " körs"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " körs"],
+        "other": [["count"], " körs"]
+      }
+    ]
   ],
   "ed38905fcb789a13": ["Din session på ", ["targetName"], " kan inte skapa parkopplingskoder."],
   "1ea17acfdb86b419": "Använd en parkopplingskod i stället",
@@ -13982,5 +13451,12 @@
   "88ce790ab2ad728f": "Körs före varje schemalagd körning. Agenten startar bara om skriptet avslutas med 0.",
   "b751a2090c6d9411": "Körs före varje schemalagd körning. Agenten startar bara om skriptet avslutas med 0.",
   "41c31c6ea26aba37": "Organisera",
-  "cdba86ce40c29852": "Lämna över"
+  "cdba86ce40c29852": "Lämna över",
+  "3a96a5d9480699c9": "Byt namn på PR-vy",
+  "b7a060d12fa4adf6": "Spara PR-vy",
+  "a691adfa4d7553b6": "Sparade pull request-vyer",
+  "c03a86379dff8c3c": "Lista",
+  "1082e50815c2f808": "Lägg till en Bitbucket-token i Inställningar → Versionshantering.",
+  "c26e9cfa4e611070": "Kunde inte använda PR-vyn",
+  "16ff9de01648a2ab": "Kunde inte spara PR-vyer"
 }

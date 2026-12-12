@@ -1,9 +1,7 @@
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import {
-  type IssueRef,
   type PullRequestRef,
-  WorkflowIssueAddress,
   WorkflowPullRequestAddress,
   WorkflowReferenceKind,
   type WorkflowQuestion,
@@ -963,15 +961,7 @@ export function workflowSaidStart(said: string, limit: number): string | null {
   return kept === normalized ? null : kept;
 }
 
-const decodeIssueAddress = Schema.decodeUnknownOption(WorkflowIssueAddress);
 const decodePullRequestAddress = Schema.decodeUnknownOption(WorkflowPullRequestAddress);
-
-/** A reference's issue, when it is one and its address reads as one. */
-export function workflowReferenceIssue(reference: WorkflowRunSubject): IssueRef | null {
-  return reference.kind === WorkflowReferenceKind.issue
-    ? Option.getOrNull(decodeIssueAddress(reference.address))
-    : null;
-}
 
 /** A reference's pull request, when it is one and its address reads as one. */
 export function workflowReferencePullRequest(reference: WorkflowRunSubject): PullRequestRef | null {
@@ -989,14 +979,11 @@ export function workflowReferenceThreadId(reference: WorkflowRunSubject): string
 }
 
 /**
- * What a reference is called in a chip: `#412` for an issue or pull request on a git host, a
- * tracker's own key such as `ENG-12`, and otherwise the title, or the host of its web address.
+ * What a reference is called in a chip: `#412` for a pull request, and otherwise the title or the host of its web address.
  */
 export function workflowReferenceLabel(reference: WorkflowRunSubject): string {
   const pullRequest = workflowReferencePullRequest(reference);
   if (pullRequest !== null) return `#${pullRequest.number}`;
-  const issue = workflowReferenceIssue(reference);
-  if (issue !== null) return /^\d+$/.test(issue.key) ? `#${issue.key}` : issue.key;
   if (reference.title !== "") return reference.title;
   const url = reference.url === null ? null : parseUrl(reference.url);
   return url?.host ?? reference.kind;

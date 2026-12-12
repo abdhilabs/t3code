@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { type SavedViewIdentity, savedViewNameError } from "@t3tools/client-runtime/saved-views";
-import { msg, select } from "gt-i18n";
+import { msg } from "gt-i18n";
 import { useState } from "react";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
@@ -12,11 +12,10 @@ import type { NavigationFilter } from "../../ui/NavigationBar.tsx";
 import { alert, prompt } from "../../ui/uikit.ts";
 
 type Identity = typeof SavedViewIdentity.Type;
-export type SavedViewList = "pullRequest" | "issue";
+export type SavedViewList = "pullRequest";
 
 const KEYS = {
   pullRequest: "pullRequestSavedViews",
-  issue: "issueSavedViews",
 } as const satisfies Record<SavedViewList, keyof Preferences>;
 
 const viewsOf = (preferences: Preferences, list: SavedViewList): ReadonlyArray<Identity> =>
@@ -49,11 +48,8 @@ export function SavedViewsChip<Scope extends object>(props: {
   const modified = selectedView !== undefined && !props.matches(selectedView, props.scope);
   // apps/mobile's text prompt; an invalid name explains itself in an alert.
   const editName = async (view?: View) => {
-    const list = props.list;
     const value = await prompt({
-      title: view
-        ? m(msg`${select({ list }, { pullRequest: "Rename PR view", other: "Rename issue view" })}`)
-        : m(msg`${select({ list }, { pullRequest: "Save PR view", other: "Save issue view" })}`),
+      title: view ? m(msg("Rename PR view")) : m(msg("Save PR view")),
       initialValue: view?.name ?? props.suggestedName,
       confirmText: m(msg("Save")),
     });
@@ -98,9 +94,7 @@ export function SavedViewsChip<Scope extends object>(props: {
           : m(msg({ context: "saved filter views menu" })`Views`)
       }
       active={selectedView !== undefined}
-      accessibilityTitle={m(
-        msg`${select({ list: props.list }, { pullRequest: "Saved pull request views", other: "Saved issue views" })}`,
-      )}
+      accessibilityTitle={m(msg("Saved pull request views"))}
       items={items}
       onSelect={(id) => {
         const view = views.find((item) => `apply:${item.id}` === id);

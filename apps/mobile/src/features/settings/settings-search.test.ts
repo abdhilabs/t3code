@@ -25,7 +25,7 @@ const SECTIONS = [
     title: "Server settings",
     rows: [
       { id: "SettingsProviderAccounts", label: "Provider accounts" },
-      { id: "SettingsEnvironmentSourceControl", label: "Source control & issues" },
+      { id: "SettingsEnvironmentSourceControl", label: "Source control" },
     ],
   },
 ];
@@ -53,7 +53,7 @@ describe("filterSettingsSections", () => {
     { query: "read aloud", expected: [["Interface", ["Voice"]]] },
     {
       query: "server settings",
-      expected: [["Server settings", ["Provider accounts", "Source control & issues"]]],
+      expected: [["Server settings", ["Provider accounts", "Source control"]]],
     },
   ])("$query", ({ query, expected }) => {
     expect(visible(query)).toEqual(expected);

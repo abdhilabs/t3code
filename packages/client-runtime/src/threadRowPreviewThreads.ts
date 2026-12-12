@@ -2,7 +2,6 @@ import { presentThreadShell, type EnvironmentProject } from "./state/models.ts";
 import type { EnvironmentThreadShell } from "./state/shell.ts";
 import {
   type EnvironmentId,
-  IssueTrackerKind,
   type OrchestrationV2ThreadShell,
   ProjectId,
   type ProviderInstanceId,
@@ -34,7 +33,6 @@ interface PreviewSpec {
     readonly state: "open" | "merged" | "closed";
     readonly draft: boolean;
   } | null;
-  readonly issues: number;
   readonly minutesAgo: number;
   /** Which machine the sample runs on, when the preview shows several. */
   readonly remote: boolean;
@@ -80,7 +78,6 @@ const EXAMPLES: ReadonlyArray<PreviewSpec> = [
     project: 0,
     branch: BRANCHES[0],
     pullRequest: { number: 18642, state: "open", draft: false },
-    issues: 2,
     minutesAgo: 4,
     remote: false,
     subagents: 0,
@@ -92,7 +89,6 @@ const EXAMPLES: ReadonlyArray<PreviewSpec> = [
     project: 1,
     branch: BRANCHES[2],
     pullRequest: null,
-    issues: 0,
     minutesAgo: 12,
     remote: true,
     subagents: 0,
@@ -103,7 +99,6 @@ const EXAMPLES: ReadonlyArray<PreviewSpec> = [
     project: 0,
     branch: BRANCHES[1],
     pullRequest: { number: 18630, state: "merged", draft: false },
-    issues: 1,
     minutesAgo: 35,
     remote: false,
     subagents: 0,
@@ -114,7 +109,6 @@ const EXAMPLES: ReadonlyArray<PreviewSpec> = [
     project: 1,
     branch: BRANCHES[3],
     pullRequest: { number: 18660, state: "open", draft: true },
-    issues: 0,
     minutesAgo: 50,
     remote: true,
     subagents: 0,
@@ -125,7 +119,6 @@ const EXAMPLES: ReadonlyArray<PreviewSpec> = [
     project: 1,
     branch: null,
     pullRequest: null,
-    issues: 0,
     minutesAgo: 180,
     remote: false,
     subagents: 0,
@@ -136,7 +129,6 @@ const EXAMPLES: ReadonlyArray<PreviewSpec> = [
     project: 0,
     branch: BRANCHES[3],
     pullRequest: null,
-    issues: 3,
     minutesAgo: 9,
     remote: true,
     subagents: 2,
@@ -147,7 +139,6 @@ const EXAMPLES: ReadonlyArray<PreviewSpec> = [
     project: 0,
     branch: BRANCHES[4],
     pullRequest: { number: 18501, state: "closed", draft: false },
-    issues: 0,
     minutesAgo: 300,
     remote: false,
     subagents: 0,
@@ -158,7 +149,6 @@ const EXAMPLES: ReadonlyArray<PreviewSpec> = [
     project: 0,
     branch: null,
     pullRequest: null,
-    issues: 0,
     minutesAgo: 2880,
     remote: false,
     subagents: 0,
@@ -210,7 +200,6 @@ function randomSpecs(random: () => number): ReadonlyArray<PreviewSpec> {
               draft: random() < 0.2,
             }
           : null,
-      issues: random() < 0.4 ? 1 + Math.floor(random() * 3) : 0,
       // A run in progress started minutes ago; anything else may be days old.
       minutesAgo: running ? 1 + Math.floor(random() * 45) : Math.floor(2 + random() * 4000),
       remote: random() < 0.4,
@@ -339,18 +328,6 @@ function previewThread(
           },
         ]
       : [],
-    issues: Array.from({ length: spec.issues }, (_, issue) => ({
-      tracker: IssueTrackerKind.make("github"),
-      host: "github.com",
-      scope: "pingdotgg/t3code",
-      key: String(41 + issue),
-      projectId: project.id,
-      url: `https://github.com/pingdotgg/t3code/issues/${41 + issue}`,
-      source: "manual" as const,
-      linkedAt: iso(now, spec.minutesAgo),
-      displayKey: `#${41 + issue}`,
-      title: title,
-    })),
   };
   return {
     thread: presentThreadShell(environmentId, shell),

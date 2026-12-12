@@ -127,8 +127,6 @@ function selectedSettingsRowId(detail: SelectedSplitDetail | null): string | nul
       return "overflow-threads";
     case "OverflowPullRequests":
       return "overflow-pullRequests";
-    case "OverflowIssues":
-      return "overflow-issues";
     case "OverflowUsage":
       return "overflow-usage";
     default:
@@ -137,14 +135,10 @@ function selectedSettingsRowId(detail: SelectedSplitDetail | null): string | nul
 }
 
 const OVERFLOW_ROUTE: Readonly<
-  Record<
-    NavigationTab,
-    "OverflowChats" | "OverflowPullRequests" | "OverflowIssues" | "OverflowUsage"
-  >
+  Record<NavigationTab, "OverflowChats" | "OverflowPullRequests" | "OverflowUsage">
 > = {
   threads: "OverflowChats",
   pullRequests: "OverflowPullRequests",
-  issues: "OverflowIssues",
   usage: "OverflowUsage",
 };
 
@@ -284,7 +278,6 @@ function settingsSections(input: {
             msg({ context: "settings search keyword" })`environment`,
             msg({ context: "settings search keyword" })`machine`,
             msg({ context: "settings search keyword" })`pull request`,
-            msg({ context: "settings search keyword" })`issues`,
             msg({ context: "settings search keyword" })`provider`,
             msg({ context: "settings search keyword" })`agents`,
             msg({ context: "settings search keyword" })`subagents`,
@@ -304,7 +297,6 @@ function settingsSections(input: {
             msg({ context: "settings search keyword" })`tab order`,
             msg({ context: "settings search keyword" })`bottom tabs`,
             msg({ context: "settings search keyword" })`hide tab`,
-            msg({ context: "settings search keyword" })`issues tab`,
           ],
           open: openPage("NavigationTabs"),
         },
@@ -420,7 +412,7 @@ function settingsSections(input: {
         {
           id: "source-control",
           icon: "arrow.triangle.branch",
-          title: m(msg("Source control & issues")),
+          title: m(msg("Source control")),
           disabled: noServer,
           terms: [
             "git",

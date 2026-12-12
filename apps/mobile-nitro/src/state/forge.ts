@@ -1,10 +1,5 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import {
-  createIssueEnvironmentAtoms,
-  createMergedIssueCandidatesAtoms,
-  createMergedIssueListAtoms,
-} from "@t3tools/client-runtime/state/issues";
-import {
   createPullRequestEnvironmentAtoms,
   createPullRequestStackAtomFamily,
   editHeldPullRequestListEntries,
@@ -235,8 +230,6 @@ export function findCachedPullRequestSummary(
   return null;
 }
 
-export const issues = createIssueEnvironmentAtoms(connectionAtomRuntime);
-
 /** Components resolving this during render pass their `useMessages()` m. */
 export function formatQueryError(
   cause: Cause.Cause<unknown>,
@@ -267,22 +260,12 @@ export function commandError(
     : resolve(msg("The request failed. Try again."));
 }
 
-export const mergedIssueLists = createMergedIssueListAtoms(issues, formatQueryError);
-
-/** The labels and people of every scope an issue list filter covers. */
-export const mergedIssueCandidates = createMergedIssueCandidatesAtoms(
-  issues.candidates,
-  formatQueryError,
-);
-
 export interface ForgeEnvironment {
   readonly environmentId: EnvironmentId;
   readonly label: string;
   readonly connected: boolean;
   readonly pullRequests: boolean;
   readonly pullRequestChecks: boolean;
-  readonly issues: boolean;
-  readonly issueLinkedThreads: boolean;
 }
 
 let lastForgeEnvironments: ReadonlyArray<ForgeEnvironment> = [];
@@ -300,9 +283,7 @@ function sameForgeEnvironments(
       left.label !== right.label ||
       left.connected !== right.connected ||
       left.pullRequests !== right.pullRequests ||
-      left.pullRequestChecks !== right.pullRequestChecks ||
-      left.issues !== right.issues ||
-      left.issueLinkedThreads !== right.issueLinkedThreads
+      left.pullRequestChecks !== right.pullRequestChecks
     ) {
       return false;
     }
@@ -311,7 +292,7 @@ function sameForgeEnvironments(
 }
 
 /**
- * Each saved environment, with whether its server lists pull requests and issues. Reads persisted
+ * Each saved environment, with whether its server lists pull requests. Reads persisted
  * server configs too so cached PR queries open immediately before the live handshake finishes.
  */
 export const forgeEnvironmentsAtom = Atom.make((get): ReadonlyArray<ForgeEnvironment> => {
@@ -326,8 +307,6 @@ export const forgeEnvironmentsAtom = Atom.make((get): ReadonlyArray<ForgeEnviron
         connected: presentation.connection.phase === "connected",
         pullRequests: capabilities?.pullRequests === true,
         pullRequestChecks: capabilities?.pullRequestChecks === true,
-        issues: capabilities?.issues === true,
-        issueLinkedThreads: capabilities?.issueLinkedThreads === true,
       };
     })
     .toSorted((left, right) => left.environmentId.localeCompare(right.environmentId));

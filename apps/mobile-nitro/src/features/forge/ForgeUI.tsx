@@ -53,7 +53,7 @@ export function Badge(props: {
   );
 }
 
-/** A filled pill for a pull request or issue state. */
+/** A filled pill for a pull request state. */
 export function StatePill(props: {
   readonly icon: string;
   readonly label: string;

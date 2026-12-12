@@ -6,7 +6,6 @@ import glyph_tabler_git_merge from "./tabler-git-merge.svg";
 import glyph_tabler_git_pull_request from "./tabler-git-pull-request.svg";
 import glyph_tabler_file_diff from "./tabler-file-diff.svg";
 import glyph_tabler_git_commit from "./tabler-git-commit.svg";
-import glyph_tabler_circle_dot from "./tabler-circle-dot.svg";
 import glyph_tabler_git_pull_request_closed from "./tabler-git-pull-request-closed.svg";
 import glyph_tabler_git_pull_request_draft from "./tabler-git-pull-request-draft.svg";
 import glyph_tabler_robot from "./tabler-robot.svg";
@@ -84,7 +83,6 @@ export const glyphIcons: Record<string, ImageLoader> = {
   "arrow.triangle.pull": glyph_tabler_git_pull_request,
   "file.diff": glyph_tabler_file_diff,
   "git.commit": glyph_tabler_git_commit,
-  "git.issue": glyph_tabler_circle_dot,
   "git.pull-request.closed": glyph_tabler_git_pull_request_closed,
   "git.pull-request.draft": glyph_tabler_git_pull_request_draft,
   robot: glyph_tabler_robot,

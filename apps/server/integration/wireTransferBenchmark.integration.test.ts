@@ -118,8 +118,6 @@ import * as FeedbackStore from "../src/feedback/FeedbackStore.ts";
 import * as GitWorkflowService from "../src/git/GitWorkflowService.ts";
 import * as GuestShareService from "../src/guest/GuestShareService.ts";
 import * as ServerHttp from "../src/http.ts";
-import * as IssueService from "../src/issue/IssueService.ts";
-import * as IssueTrackerConnections from "../src/issue/IssueTrackerConnections.ts";
 import * as Keybindings from "../src/keybindings.ts";
 import * as AgentMcpServers from "../src/mcp/AgentMcpServers.ts";
 import * as McpAppRequests from "../src/mcpApps/McpAppRequests.ts";
@@ -135,7 +133,6 @@ import * as ProjectStore from "../src/orchestration-v2/ProjectStore.ts";
 import * as ProjectionStore from "../src/orchestration-v2/ProjectionStore.ts";
 import * as ProviderSessionManager from "../src/orchestration-v2/ProviderSessionManager.ts";
 import * as PullRequestSyncReactor from "../src/orchestration-v2/PullRequestSyncReactor.ts";
-import * as ThreadIssueService from "../src/orchestration-v2/ThreadIssueService.ts";
 import * as ThreadLaunchService from "../src/orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadManagementService from "../src/orchestration-v2/ThreadManagementService.ts";
 import * as ThreadSearch from "../src/orchestration-v2/ThreadSearch.ts";
@@ -1368,10 +1365,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         Layer.mock(ProviderMaintenanceRunner.ProviderMaintenanceRunner)({}),
         Layer.mock(ProviderSessionManager.ProviderSessionManagerV2)({}),
         Layer.mock(PullRequestReviewGuideService.PullRequestReviewGuideService)({}),
-        Layer.mock(IssueService.IssueService)({}),
         Layer.mock(AgentMcpServers.AgentMcpServers)({}),
-        Layer.mock(ThreadIssueService.ThreadIssueService)({}),
-        Layer.mock(IssueTrackerConnections.IssueTrackerConnections)({}),
         Layer.mock(PullRequestSyncReactor.PullRequestSyncReactor)({}),
         Layer.mock(RelayClient.RelayClient)({}),
         Layer.mock(RepositoryIdentityResolver.RepositoryIdentityResolver)({}),

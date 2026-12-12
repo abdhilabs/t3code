@@ -197,7 +197,7 @@ const ListRowLabelSlot = memo(function ListRowLabelSlot(props: {
 });
 
 /**
- * The row apps/mobile's PullRequestListRow and IssueListRow share: a status glyph, then the
+ * The row apps/mobile's PullRequestListRow uses: a status glyph, then the
  * author, scope and age, a two-line title, and labels with trailing status glyphs.
  */
 export const ForgeListRow = memo(function ForgeListRow(props: {

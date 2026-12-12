@@ -152,43 +152,6 @@ describe("resolveActiveReferenceCopyTarget", () => {
     ).toBeNull();
   });
 
-  it("copies the open issue link and returns null while an open issue is still loading", () => {
-    expect(
-      resolveActiveReferenceCopyTarget({
-        activeSurface: {
-          id: "issue:github:owner/repo#7",
-          kind: "issue",
-          projectId: "proj-1",
-          tracker: "github",
-          scope: "owner/repo",
-          key: "7",
-        },
-        issueUrl: "https://github.com/owner/repo/issues/7",
-        thread,
-      }),
-    ).toMatchObject({
-      kind: "issue",
-      value: "https://github.com/owner/repo/issues/7",
-      paletteTitle: "Copy issue link",
-      successTitle: "Issue link copied",
-    });
-
-    expect(
-      resolveActiveReferenceCopyTarget({
-        activeSurface: {
-          id: "issue:github:owner/repo#7",
-          kind: "issue",
-          projectId: "proj-1",
-          tracker: "github",
-          scope: "owner/repo",
-          key: "7",
-        },
-        issueUrl: null,
-        thread,
-      }),
-    ).toBeNull();
-  });
-
   it("copies file and folder paths for file and files surfaces", () => {
     expect(
       resolveActiveReferenceCopyTarget({

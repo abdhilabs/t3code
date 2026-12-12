@@ -115,15 +115,7 @@ vi.mock(import("../../state/use-atom-command"), async (original) => ({
     return (state.reply ?? Promise.resolve()).then(() => result);
   }) as never,
 }));
-// Doubles for the Issues and Pull requests pages' own views: no tracker is read or written.
-vi.mock("../issue/IssueDetailPanel", () => ({
-  IssueDetailPanel: ({ reference }: { readonly reference: { scope: string; key: string } }) => (
-    <div>
-      <p>{`Issue view ${reference.scope}#${reference.key}`}</p>
-      <button type="button">Close issue</button>
-    </div>
-  ),
-}));
+// Doubles for the Pull requests page' own views: no tracker is read or written.
 vi.mock("../pullRequest/PullRequestDetailPanel", () => ({
   PullRequestDetailPanel: ({
     reference,

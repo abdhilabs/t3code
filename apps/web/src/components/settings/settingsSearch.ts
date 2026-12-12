@@ -115,7 +115,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/devices": msg("Devices"),
   "/settings/scheduled-tasks": msg("Scheduled tasks"),
   "/settings/tools": msg("Tools"),
-  "/settings/source-control": msg("Source control & issues"),
+  "/settings/source-control": msg("Source control"),
   "/settings/worktrees": msg("Worktrees"),
   "/settings/connections": msg("Environments"),
   "/settings/access": msg("Sharing & access"),
@@ -130,7 +130,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
 /** Sidebar labels; an entry of its own lets a translator shorten one below its page title. */
 export const SETTINGS_NAV_LABELS: Readonly<Record<SettingsPath, string | Msg>> = {
   ...SETTINGS_SECTION_LABELS,
-  "/settings/source-control": msg({ context: "settings navigation item" })`Source control & issues`,
+  "/settings/source-control": msg({ context: "settings navigation item" })`Source control`,
   "/settings/access": msg({ context: "settings navigation item" })`Sharing & access`,
 };
 
@@ -434,7 +434,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/appearance",
     searchTerms: [
       msg(
-        "customize layout sidebar thread row card line branch worktree environment machine project pull request issues terminals agents hide move",
+        "customize layout sidebar thread row card line branch worktree environment machine project pull request terminals agents hide move",
       ),
     ],
   },
@@ -519,7 +519,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "navigation-entries",
     title: msg("Navigation entries"),
     to: "/settings/general",
-    searchTerms: [msg("hide show sidebar tabs pull requests issues usage")],
+    searchTerms: [msg("hide show sidebar tabs pull requests usage")],
   },
   {
     id: "project-order",
@@ -1393,13 +1393,6 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/source-control",
     scope: "project-defaults",
     searchTerms: [msg("pull request merge squash rebase last selected")],
-  },
-  {
-    id: "issue-trackers",
-    title: msg("Issue trackers"),
-    to: "/settings/source-control",
-    scope: "environment-defaults",
-    searchTerms: [msg("linear jira issues tracker team api key connect bind project")],
   },
   {
     id: "source-control",

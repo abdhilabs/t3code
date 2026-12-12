@@ -67,7 +67,6 @@ import {
 import { scrubFeedback } from "../../apps/server/src/feedback/scrubFeedback.ts";
 import { EnvironmentToolkit } from "../../apps/server/src/mcp/toolkits/environment/tools.ts";
 import { HtmlToolkit } from "../../apps/server/src/mcp/toolkits/html/tools.ts";
-import { IssuesToolkit } from "../../apps/server/src/mcp/toolkits/issues/tools.ts";
 import { MessageToolkit } from "../../apps/server/src/mcp/toolkits/message/tools.ts";
 import { OrchestratorToolkit } from "../../apps/server/src/mcp/toolkits/orchestrator/tools.ts";
 import { PreviewToolkit } from "../../apps/server/src/mcp/toolkits/preview/tools.ts";
@@ -528,7 +527,6 @@ const t3SourceTools: ReadonlyArray<Tool.Any> = [
   WorktreeToolkit,
   PullRequestsToolkit,
   PreviewToolkit,
-  IssuesToolkit,
   DeviceToolkit,
   HtmlToolkit,
   MessageToolkit,
@@ -590,13 +588,13 @@ const hiddenWhileFeedbackOff = enabledWhen(McpInvocationContext.hiddenWhileFeedb
 // T3 lists PR and CI tools only to a thread whose project is on a forge it reads.
 const hiddenWithoutForge = enabledWhen(McpInvocationContext.hiddenWithoutForge);
 /**
- * `tools` is T3 as shipped. `raw` takes away T3's PR, CI and issue tools and their instructions,
+ * `tools` is T3 as shipped. `raw` takes away T3's PR and CI tools and their instructions,
  * so the agent works the forge with CLIs alone, to measure what the tools save.
  */
 export const ARMS = ["tools", "raw"] as const;
 export type Arm = (typeof ARMS)[number];
 const forgeToolNames = new Set(
-  [PullRequestsToolkit, IssuesToolkit].flatMap((toolkit) =>
+  [PullRequestsToolkit].flatMap((toolkit) =>
     Object.values(toolkit.tools).map((tool: Tool.Any) => `${T3_PREFIX}${tool.name}`),
   ),
 );
@@ -3412,7 +3410,7 @@ const main = Effect.gen(function* () {
       "shell-model": { ...string, default: "claude-haiku-5-5" },
       // T3's text must work for every user, so the captured CLAUDE.md is dropped by default.
       "user-instructions": { ...string, default: "drop" },
-      // `raw` runs without T3's PR, CI and issue tools, to compare against the CLIs.
+      // `raw` runs without T3's PR and CI tools, to compare against the CLIs.
       arm: { ...string, default: "tools" },
       "dry-run": { type: "boolean", default: false },
       "stop-on-regression": { type: "boolean", default: false },

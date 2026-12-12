@@ -1,38 +1,23 @@
 import { msg, type Msg } from "gt-react-native";
 
-export const NAVIGATION_TAB_ORDER = ["threads", "pullRequests", "issues", "usage"] as const;
+export const NAVIGATION_TAB_ORDER = ["threads", "pullRequests", "usage"] as const;
 /** Built, but left out of the tab bar while workflows are a soft launch on web. */
 type UnlistedTab = "workflows";
 export type NavigationTab = (typeof NAVIGATION_TAB_ORDER)[number] | UnlistedTab;
 
-const SHARED_SLOT_TABS = ["pullRequests", "issues"] as const;
+const SHARED_SLOT_TABS = ["pullRequests"] as const;
 export type SharedSlotTab = (typeof SHARED_SLOT_TABS)[number];
 
 export function isSharedSlotTab(value: unknown): value is SharedSlotTab {
   return SHARED_SLOT_TABS.some((tab) => tab === value);
 }
 
-/**
- * Pull requests and issues share one slot in the tab bar. The open one holds it, or else the one
- * opened last; this returns the other, which the bar leaves out.
- */
-export function sharedSlotAbsentee(
-  selected: NavigationTab,
-  last: unknown,
-  hidden: readonly unknown[] = [],
-): SharedSlotTab {
-  let holder = isSharedSlotTab(selected) ? selected : last === "issues" ? last : "pullRequests";
-  if (hidden.includes(holder)) holder = holder === "issues" ? "pullRequests" : "issues";
-  return holder === "issues" ? "pullRequests" : "issues";
-}
-
 export function effectiveHiddenNavigationTabs(
   saved: readonly unknown[] | undefined,
-  selected: NavigationTab,
-  last: unknown,
+  _selected: NavigationTab,
+  _last: unknown,
 ) {
-  const hidden = resolveHiddenNavigationTabs(saved);
-  return [...hidden, sharedSlotAbsentee(selected, last, hidden)];
+  return resolveHiddenNavigationTabs(saved);
 }
 
 export function navigationCustomizationAvailable(
@@ -44,7 +29,6 @@ export function navigationCustomizationAvailable(
 export const NAVIGATION_TAB_LABELS: Readonly<Record<NavigationTab, string | Msg>> = {
   threads: msg({ context: "navigation tab, list of chat threads" })`Threads`,
   pullRequests: msg({ context: "navigation tab, pull requests" })`Pulls`,
-  issues: msg({ context: "navigation tab, issues from an issue tracker" })`Issues`,
   workflows: msg({ context: "navigation tab, durable workflow runs" })`Workflows`,
   usage: msg({ context: "navigation tab, provider usage limits" })`Usage`,
 };

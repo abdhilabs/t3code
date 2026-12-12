@@ -29,12 +29,10 @@ import { isTerminalFocused } from "../lib/terminalFocus";
 import { isModelPickerOpen } from "../modelPickerVisibility";
 import {
   planNextReopen,
-  issuesSearchForRestore,
   pullRequestsSearchForRestore,
   reopenClosedView,
 } from "../reopenClosedView";
 import {
-  ISSUES_PANEL_REF,
   PULL_REQUESTS_PANEL_REF,
   selectActiveRightPanel,
   selectSelectedRightPanelSurface,
@@ -57,7 +55,6 @@ import {
   resolveThreadRouteTarget,
 } from "../threadRoutes";
 import { toastManager } from "./ui/toast";
-import { readIssueListPreferences } from "./issue/issueListPreferences";
 import { readPullRequestListPreferences } from "./pullRequest/pullRequestListPreferences";
 import { readWorkflowEnvironmentIds } from "./workflows/useWorkflowEnvironmentIds";
 
@@ -85,8 +82,6 @@ const PREVIEW_FORWARDED_COMMANDS = [
 
 const isGlobalPullRequests = (ref: ScopedThreadRef) =>
   scopedThreadKey(ref) === scopedThreadKey(PULL_REQUESTS_PANEL_REF);
-const isGlobalIssues = (ref: ScopedThreadRef) =>
-  scopedThreadKey(ref) === scopedThreadKey(ISSUES_PANEL_REF);
 
 /** The runs the Workflows page can open, or null when the list does not arrive. */
 const readWorkflowRunIds = (environmentId: EnvironmentId) =>
@@ -180,7 +175,7 @@ export function ReopenClosedViewShortcut() {
           panel,
         };
       }
-      if (isGlobalPullRequests(ref) || isGlobalIssues(ref)) {
+      if (isGlobalPullRequests(ref)) {
         return {
           environmentKnown: true,
           catalogReady: true,
@@ -235,7 +230,6 @@ export function ReopenClosedViewShortcut() {
         const key = scopedThreadKey(ref);
         if (
           isGlobalPullRequests(ref) ||
-          isGlobalIssues(ref) ||
           ownerFamilies.has(key) ||
           readThreadShell(ref) !== null ||
           useComposerDraftStore.getState().getDraftThreadByRef(ref) !== null
@@ -256,12 +250,11 @@ export function ReopenClosedViewShortcut() {
     const drafts = useComposerDraftStore.getState();
     const ref = restore.threadRef;
     const globalPullRequests = isGlobalPullRequests(ref);
-    const globalIssues = isGlobalIssues(ref);
     const workflowRun =
       restore.kind === "panel-tab" && restore.surface.kind === "workflow-run"
         ? restore.surface
         : null;
-    const thread = globalPullRequests || globalIssues || workflowRun ? null : readThreadShell(ref);
+    const thread = globalPullRequests || workflowRun ? null : readThreadShell(ref);
     if (!workflowRun) {
       const owner = thread ?? drafts.getDraftThreadByRef(ref) ?? familyRow(ownerFamilies, ref);
       const project = owner
@@ -286,20 +279,15 @@ export function ReopenClosedViewShortcut() {
         to: "/workflows",
         search: { env: workflowRun.environmentId, run: workflowRun.runId },
       });
-    } else if (globalPullRequests || globalIssues) {
+    } else if (globalPullRequests) {
       const selected = selectSelectedRightPanelSurface(
         useRightPanelStore.getState().byThreadKey,
         ref,
       );
-      destination = globalPullRequests
-        ? linkOptions({
-            to: "/pull-requests",
-            search: pullRequestsSearchForRestore(readPullRequestListPreferences(), selected),
-          })
-        : linkOptions({
-            to: "/issues",
-            search: issuesSearchForRestore(readIssueListPreferences(), selected),
-          });
+      destination = linkOptions({
+        to: "/pull-requests",
+        search: pullRequestsSearchForRestore(readPullRequestListPreferences(), selected),
+      });
     } else {
       const draftId = thread === null ? drafts.getDraftIdByRef(ref) : null;
       destination =

@@ -11,7 +11,6 @@ import { SplitEmptyDetail } from "../../navigation/SplitEmptyDetail.tsx";
 import type { DetailRoutes, SettingsRoutes, UsageRoutes } from "../../routes.ts";
 import { NavigationBar } from "../../ui/NavigationBar.tsx";
 import { HomeScreen } from "../home/HomeScreen.tsx";
-import { IssuesScreen } from "../issues/IssuesScreen.tsx";
 import { PullRequestsScreen } from "../pull-requests/PullRequestsScreen.tsx";
 import { UsageAccountScreen } from "../usage/UsageAccountScreen.tsx";
 import { UsageScreen } from "../usage/UsageScreen.tsx";
@@ -39,7 +38,7 @@ import { ScheduledTaskBranchScreen, ScheduledTaskThreadScreen } from "./Schedule
 import { ScheduledTaskScreen, ScheduledTasksScreen } from "./ScheduledTasksScreen.tsx";
 import { SERVER_SETTINGS_TITLES, ServerSettingsScreen } from "./ServerSettingsScreen.tsx";
 import { SettingsScreen } from "./SettingsScreen.tsx";
-import { IssueTrackerScreen, SourceControlProviderScreen } from "./SourceControlScreens.tsx";
+import { SourceControlProviderScreen } from "./SourceControlScreens.tsx";
 import { ThreadRowsScreen } from "./ThreadRowsScreen.tsx";
 import {
   CloudVoiceScreen,
@@ -79,7 +78,6 @@ const StandardVoiceModelsScreen = standardSettings(VoiceModelsScreen);
 const StandardCloudVoiceScreen = standardSettings(CloudVoiceScreen);
 const StandardProvidersScreen = standardSettings(ProvidersScreen);
 const StandardSourceControlProviderScreen = standardSettings(SourceControlProviderScreen);
-const StandardIssueTrackerScreen = standardSettings(IssueTrackerScreen);
 const StandardScheduledTasksScreen = standardSettings(ScheduledTasksScreen);
 const StandardScheduledTaskScreen = standardSettings(ScheduledTaskScreen);
 const StandardProjectsScreen = standardSettings(ProjectsScreen);
@@ -213,11 +211,6 @@ export function SettingsTab() {
         })}
       />
       <SettingsStack.Screen
-        name="IssueTracker"
-        component={StandardIssueTrackerScreen}
-        options={{ title: m(msg("Issue tracker")) }}
-      />
-      <SettingsStack.Screen
         name="ScheduledTasks"
         component={StandardScheduledTasksScreen}
         getId={() => "ScheduledTasks"}
@@ -311,12 +304,6 @@ export function SettingsTab() {
         component={PullRequestsScreen}
         getId={() => "OverflowPullRequests"}
         options={{ title: m(msg("Pull requests")) }}
-      />
-      <SettingsStack.Screen
-        name="OverflowIssues"
-        component={IssuesScreen}
-        getId={() => "OverflowIssues"}
-        options={{ title: m(msg({ context: "screen title, list of issues" })`Issues`) }}
       />
       <SettingsStack.Screen
         name="OverflowUsage"

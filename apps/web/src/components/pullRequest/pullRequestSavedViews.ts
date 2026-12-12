@@ -30,7 +30,6 @@ export const PULL_REQUEST_SAVED_VIEWS = {
     Schema.Struct({ ...SavedViewIdentity.fields, preferences: PullRequestListPreferencesSchema }),
   ),
   empty: [],
-  list: "pullRequest",
   placeholder: msg("PRs Requesting My Review"),
   suggestedName: (preferences) =>
     preferences.involvement === "reviewing" ? msg("PRs Requesting My Review") : "",

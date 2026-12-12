@@ -37,7 +37,7 @@ import { canSnooze, type SnoozePreset } from "@t3tools/client-runtime/state/thre
 import { shouldRecedeThreadListRow } from "@t3tools/client-runtime/state/thread-status";
 import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
 import type { MenuAction } from "@react-native-menu/menu";
-import { StackActions, useNavigation } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react-native";
 import { memo, useCallback, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import {
@@ -1246,20 +1246,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   const { snoozeWakeLabelText } = props;
   const liveHostPressure = useThreadHostPressureNote(thread.environmentId, thread.id);
   const hostPressure = props.preview ? null : liveHostPressure;
-  const firstIssue = thread.issues?.[0];
-  const issueCount = thread.issues?.length ?? 0;
-  const issueBadgeLabel =
-    issueCount === 1 && firstIssue
-      ? gt`Open issue ${{ key: firstIssue.displayKey }}`
-      : issueCount > 1
-        ? gt`${plural(
-            { count: issueCount },
-            {
-              one: part`${{ count: issueCount }} linked issue`,
-              other: part`${{ count: issueCount }} linked issues`,
-            },
-          )}`
-        : null;
   const baseAccessibilityLabel = threadListV2RowAccessibilityLabel(
     {
       title: thread.title,
@@ -1302,15 +1288,12 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
       ...(prBadgeLabel && !props.preview
         ? [{ name: "openPullRequests", label: prBadgeLabel }]
         : []),
-      ...(issueBadgeLabel && !props.preview
-        ? [{ name: "openIssues", label: issueBadgeLabel }]
-        : []),
       ...(showsWoke && !pendingSync && !props.preview
         ? [{ name: "dismissWoke", label: gt`Dismiss Woke notification` }]
         : []),
       ...(hostPressure ? [{ name: "hostPressure", label: hostPressure.title }] : []),
     ],
-    [gt, hostPressure, issueBadgeLabel, pendingSync, prBadgeLabel, props.preview, showsWoke],
+    [gt, hostPressure, pendingSync, prBadgeLabel, props.preview, showsWoke],
   );
 
   const handleDelete = useCallback(() => onDeleteThread(thread), [onDeleteThread, thread]);
@@ -1323,22 +1306,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     threadCanStartHandoff(thread.handoff) &&
     thread.archivedAt === null;
   const navigation = useNavigation();
-  const handleOpenIssues = useCallback(() => {
-    if (issueCount === 1 && firstIssue) {
-      navigation.dispatch(
-        StackActions.push("Issue", {
-          environmentId: String(thread.environmentId),
-          projectId: String(firstIssue.projectId),
-          tracker: firstIssue.tracker,
-          host: firstIssue.host,
-          scope: firstIssue.scope,
-          issueKey: firstIssue.key,
-        }),
-      );
-      return;
-    }
-    onSelectThread(thread);
-  }, [firstIssue, issueCount, navigation, onSelectThread, thread]);
   const handleRegenerateTitle = useCallback(
     () => onRegenerateThreadTitle(thread),
     [onRegenerateThreadTitle, thread],
@@ -1848,11 +1815,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     projectIconFallbacks,
     branch: thread.branch,
     isWorktree: Boolean(thread.worktreePath?.trim()),
-    issues: thread.issues,
-    issueAction:
-      !props.preview && !selectionMode && issueBadgeLabel
-        ? { label: issueBadgeLabel, onPress: handleOpenIssues }
-        : null,
     pr,
     pullRequestAction:
       !props.preview && !selectionMode && prBadgeLabel
@@ -2048,28 +2010,14 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     fadedCardContent
   );
 
-  const showsSlimIssues =
-    Boolean(firstIssue) && !rowLayout.hidden.some((token) => token.id === "issues");
   const slimAccessibilityActions = useMemo(
     () => [
-      ...(showsSlimIssues && issueBadgeLabel && !props.preview
-        ? [{ name: "openIssues", label: issueBadgeLabel }]
-        : []),
       ...(inFolder && showsWoke && !pendingSync && !props.preview
         ? [{ name: "dismissWoke", label: gt`Dismiss Woke notification` }]
         : []),
       ...(hostPressure ? [{ name: "hostPressure", label: hostPressure.title }] : []),
     ],
-    [
-      gt,
-      hostPressure,
-      inFolder,
-      issueBadgeLabel,
-      pendingSync,
-      props.preview,
-      showsSlimIssues,
-      showsWoke,
-    ],
+    [gt, hostPressure, inFolder, pendingSync, props.preview, showsWoke],
   );
 
   const selectionHint = multiSelected ? gt`Deselects this thread.` : gt`Selects this thread.`;
@@ -2102,7 +2050,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
             ? undefined
             : (event) => {
                 if (event.nativeEvent.actionName === "openPullRequests") handleOpenPullRequests();
-                if (event.nativeEvent.actionName === "openIssues") handleOpenIssues();
                 if (event.nativeEvent.actionName === "dismissWoke") handleAcknowledgeWoke();
                 if (event.nativeEvent.actionName === "hostPressure" && hostPressure) {
                   showThreadHostPressureNote(hostPressure);
@@ -2143,7 +2090,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
           selectionMode
             ? undefined
             : (event) => {
-                if (event.nativeEvent.actionName === "openIssues") handleOpenIssues();
                 if (event.nativeEvent.actionName === "dismissWoke") handleAcknowledgeWoke();
                 if (event.nativeEvent.actionName === "hostPressure" && hostPressure) {
                   showThreadHostPressureNote(hostPressure);
@@ -2249,9 +2195,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
               }
             />
           ) : null}
-          {showsSlimIssues
-            ? threadRowItemNode({ id: "issues", form: null, key: "issues" }, rowItemContent)
-            : null}
           {props.hasQueuedMessages ? <QueuedMessageIcon selected={selected} /> : null}
           {inFolder && statusNode ? (
             fadeCard ? (
@@ -2389,9 +2332,6 @@ export interface ThreadRowItemContent {
   readonly projectIconFallbacks?: ComponentProps<typeof ProjectFavicon>["fallbackProjects"];
   readonly branch: string | null;
   readonly isWorktree?: boolean;
-  readonly issues: ReadonlyArray<{ readonly displayKey: string }> | undefined;
-  /** Makes the linked issue badge a button; the settings preview leaves it inert. */
-  readonly issueAction?: { readonly label: string; readonly onPress: () => void } | null;
   readonly pr: ThreadPrPresentation | null;
   /** Makes the pull request badge a button; the settings preview leaves it inert. */
   readonly pullRequestAction?: { readonly label: string; readonly onPress: () => void } | null;
@@ -2531,33 +2471,6 @@ export function threadRowItemNode(
           )}
         </View>
       ) : null;
-    case "issues": {
-      if (!content.issues?.[0]) return null;
-      const badge = (
-        <>
-          <SymbolView name="git.issue" size={12} tintColorClassName={tone.icon} />
-          <Text className={cn("font-mono text-xs", tone.text)}>
-            {content.issues.length === 1
-              ? content.issues[0].displayKey.replace(/^#/, "")
-              : `+${content.issues.length}`}
-          </Text>
-        </>
-      );
-      return content.issueAction ? (
-        <Pressable
-          className="-m-2.5 flex-row items-center gap-1 p-2.5"
-          accessibilityRole="button"
-          accessibilityLabel={content.issueAction.label}
-          onPress={content.issueAction.onPress}
-          onLongPress={() => undefined}
-          style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
-        >
-          {badge}
-        </Pressable>
-      ) : (
-        <View className="flex-row items-center gap-1">{badge}</View>
-      );
-    }
     case "pullRequest": {
       if (!pr) return null;
       const badge = (

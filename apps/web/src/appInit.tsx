@@ -188,7 +188,6 @@ function startDocumentTitle(router: AppRouter): void {
           threadStatus: windowTitleThreadStatus(thread),
         },
       }),
-      desktop: isElectron,
     });
     // Projects change whenever any project does; most changes leave the title alone.
     if (document.title !== title) document.title = title;

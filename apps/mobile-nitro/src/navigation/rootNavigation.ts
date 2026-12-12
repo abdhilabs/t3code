@@ -533,33 +533,6 @@ export function openAppLink(link: AppLink): void {
       );
       return;
     }
-    case "issue": {
-      const params = {
-        environmentId: EnvironmentId.make(link.environmentId),
-        projectId: ProjectId.make(link.projectId),
-        tracker: link.tracker,
-        ...(link.host ? { host: link.host } : {}),
-        scope: link.scope,
-        issueKey: link.issueKey,
-        title: `#${link.issueKey}`,
-      };
-      const targetTab: keyof TabRoutes = hasTab("IssuesTab")
-        ? "IssuesTab"
-        : hasTab("PullRequests")
-          ? "PullRequests"
-          : "SettingsTab";
-      showDetailInTab(
-        targetTab,
-        { name: "Issue", params },
-        [],
-        (route) =>
-          route.name === "Issue" &&
-          routeParams(route).environmentId === link.environmentId &&
-          routeParams(route).scope === link.scope &&
-          routeParams(route).issueKey === link.issueKey,
-      );
-      return;
-    }
     case "settings": {
       if (link.screen.name === "ScheduledTaskNew") {
         const environmentId = resolveScheduledTaskEnvironmentId(link.screen.environmentId);

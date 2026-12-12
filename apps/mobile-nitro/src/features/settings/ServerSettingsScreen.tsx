@@ -53,7 +53,7 @@ import { SourceControlSections } from "./SourceControlScreens.tsx";
 
 export const SERVER_SETTINGS_TITLES: Record<ServerSettingsPage, string | Msg> = {
   threads: msg({ context: "settings page title" })`Threads`,
-  "source-control": msg("Source control & issues"),
+  "source-control": msg("Source control"),
   worktrees: msg("Worktrees"),
   maintenance: msg("Maintenance"),
 };

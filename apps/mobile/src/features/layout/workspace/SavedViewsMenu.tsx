@@ -3,7 +3,7 @@ import {
   type SavedViewIdentity as SavedViewIdentitySchema,
   savedViewNameError,
 } from "@t3tools/client-runtime/saved-views";
-import { useGT, useMessages, select } from "gt-react-native";
+import { useGT, useMessages } from "gt-react-native";
 import { AsyncResult } from "effect/reactivity";
 import { useState } from "react";
 import { Alert } from "react-native";
@@ -22,7 +22,6 @@ const EMPTY_SAVED_VIEWS: ReadonlyArray<never> = [];
 export function SavedViewsMenu<Scope extends object>({
   read,
   write,
-  list,
   suggestedName,
   scope,
   matches,
@@ -31,7 +30,7 @@ export function SavedViewsMenu<Scope extends object>({
   read: (preferences: Preferences) => ReadonlyArray<Scope & SavedViewIdentity> | undefined;
   write: (views: ReadonlyArray<Scope & SavedViewIdentity>) => Partial<Preferences>;
   /** Picks whole translated sentences for this list; never inject it into copy. */
-  list: "pullRequest" | "issue";
+  list: "pullRequest";
   suggestedName: string;
   scope: Scope;
   matches: (view: Scope, scope: Scope) => boolean;
@@ -61,13 +60,7 @@ export function SavedViewsMenu<Scope extends object>({
       setSelectedId(view.id);
     } catch {
       Alert.alert(
-        gt`${select(
-          { list },
-          {
-            pullRequest: "Could not apply PR view",
-            other: "Could not apply issue view",
-          },
-        )}`,
+        gt`Could not apply PR view`,
         gt`The device could not save your filters. Try again.`,
       );
     }
@@ -84,13 +77,7 @@ export function SavedViewsMenu<Scope extends object>({
       )._tag === "Success";
     if (!saved) {
       Alert.alert(
-        gt`${select(
-          { list },
-          {
-            pullRequest: "Could not save PR views",
-            other: "Could not save issue views",
-          },
-        )}`,
+        gt`Could not save PR views`,
         gt`The device could not save your views. Try again.`,
       );
     }
@@ -100,21 +87,7 @@ export function SavedViewsMenu<Scope extends object>({
 
   function editName(view?: View) {
     showTextInputDialog({
-      title: view
-        ? gt`${select(
-            { list },
-            {
-              pullRequest: "Rename PR view",
-              other: "Rename issue view",
-            },
-          )}`
-        : gt`${select(
-            { list },
-            {
-              pullRequest: "Save PR view",
-              other: "Save issue view",
-            },
-          )}`,
+      title: view ? gt`Rename PR view` : gt`Save PR view`,
       initialValue: view?.name ?? suggestedName,
       confirmText: gt`Save`,
       onConfirm: (value) => {
@@ -160,13 +133,7 @@ export function SavedViewsMenu<Scope extends object>({
           : gt({ context: "saved filter views menu" })`Views`
       }
       active={selectedView !== undefined}
-      accessibilityLabel={gt`${select(
-        { list },
-        {
-          pullRequest: "Saved pull request views",
-          other: "Saved issue views",
-        },
-      )}`}
+      accessibilityLabel={gt`Saved pull request views`}
       actions={actions.map((action) => ({
         ...action,
         attributes: { ...action.attributes, disabled: !ready || busy },

@@ -519,10 +519,9 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     }
   });
 
-  it("ranks threads linked to the pull request or issue a query names first", () => {
+  it("ranks threads linked to the pull request a query names first", () => {
     const busy = { activityAt: NOW, pinned: true };
     const url = "https://github.com/pingdotgg/t3code/pull/22889";
-    const issueUrl = "https://github.com/pingdotgg/t3code/issues/22889";
     const pullRequest = (repository: string, number: number, link = "") => ({
       number,
       references: [
@@ -530,24 +529,14 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
         link || `https://github.com/${repository}/pull/${number}`,
       ],
     });
-    const issue = (displayKey: string, url: string) => ({
-      displayKey,
-      title: "Crash on start",
-      scope: "pingdotgg/t3code",
-      url,
-    });
     const linked = [
       thread("Shipped it", {
         pullRequests: [pullRequest("pingdotgg/t3code", 22889, `${url}/files`)],
       }),
-      thread("Crash report", { issues: [issue("#22889", `${issueUrl}#top`)] }),
     ];
     const others = [
       thread("Longer number", { ...busy, pullRequests: [pullRequest("pingdotgg/t3code", 228890)] }),
       thread("Repo named issues", { pullRequests: [pullRequest("acme/issues", 7)] }),
-      thread("Linear work", {
-        issues: [issue("ENG-41", "https://linear.app/acme/issue/ENG-41/x")],
-      }),
     ];
     const rankWith = (query: string) => {
       // A pinned thread titled with the query, and one picked for it, both rank below.
@@ -564,17 +553,12 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
       ]);
     };
     for (const query of ["22889", "#22889", "pingdotgg/t3code#22889"]) {
-      expect(rankWith(query).slice(0, 2), query).toEqual(["Shipped it", "Crash report"]);
+      expect(rankWith(query).slice(0, 1), query).toEqual(["Shipped it"]);
     }
     for (const query of ["pr 22889", url, `${url}/files?w=1`]) {
       expect(rankWith(query)[0], query).toBe("Shipped it");
       expect(rankWith(query)[1], query).not.toBe("Crash report");
     }
-    for (const query of ["issue 22889", issueUrl]) {
-      expect(rankWith(query)[0], query).toBe("Crash report");
-      expect(rankWith(query)[1], query).not.toBe("Shipped it");
-    }
-    expect(rankWith("eng-41")[0]).toBe("Linear work");
     // Malformed references, shorter numbers, and other items in a repo named "issues" name nothing.
     const unlinked = ["Shipped it", "Crash report", "Repo named issues"];
     for (const query of [
@@ -585,12 +569,6 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     ]) {
       expect(unlinked, query).not.toContain(rankWith(query)[0]);
     }
-    expect(scoreThreadSearch("#22889", linked[1]!, NOW)?.explain?.()).toEqual({
-      field: "issue",
-      label: "Issue",
-      text: "#22889 Crash on start",
-      ranges: [{ start: 0, end: 6 }],
-    });
   });
 });
 

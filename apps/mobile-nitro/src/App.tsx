@@ -12,7 +12,6 @@ import {
 import pullRequestIcon from "./assets/pull-request.png";
 import { ConnectDeviceApprovalCoordinator } from "./features/connection/ConnectDeviceApprovalCoordinator.tsx";
 import { HomeScreen } from "./features/home/HomeScreen.tsx";
-import { IssuesScreen } from "./features/issues/IssuesScreen.tsx";
 import { HardwareKeyboardCommandProvider } from "./features/keyboard/HardwareKeyboardCommandProvider.tsx";
 import { ForgeListScreen } from "./features/forge/forgeList.tsx";
 import { SettingsTab } from "./features/settings/SettingsTab.tsx";
@@ -103,25 +102,6 @@ function PullRequestsTab() {
   );
 }
 
-function IssuesTab() {
-  const m = useMessages();
-  return (
-    <TabStack.Navigator
-      tabName="IssuesTab"
-      initialRouteName="IssueList"
-      screenOptions={routePresentation}
-      placeholder={<SplitEmptyDetail kind="issues" />}
-    >
-      <TabStack.Screen
-        name="IssueList"
-        component={IssuesScreen}
-        options={{ title: m(msg({ context: "screen title, list of issues" })`Issues`) }}
-      />
-      {detailScreens(m)}
-    </TabStack.Navigator>
-  );
-}
-
 function UsageTab() {
   const m = useMessages();
   return (
@@ -143,7 +123,6 @@ function UsageTab() {
 const ROUTE_FOR_TAB: Readonly<Record<NavigationTab, keyof TabRoutes>> = {
   threads: "Chats",
   pullRequests: "PullRequests",
-  issues: "IssuesTab",
   usage: "UsageTab",
 };
 
@@ -281,21 +260,6 @@ function TabsScreen() {
                   options={{
                     title: m(NAVIGATION_TAB_LABELS.pullRequests),
                     tabBarIcon: pullRequestIcon,
-                  }}
-                />
-              );
-            case "issues":
-              return (
-                <Tabs.Screen
-                  key="IssuesTab"
-                  name="IssuesTab"
-                  component={IssuesTab}
-                  options={{
-                    title: m(NAVIGATION_TAB_LABELS.issues),
-                    tabBarIcon: Platform.select({
-                      ios: { sfSymbol: "smallcircle.filled.circle" },
-                      android: androidSymbolIcons["smallcircle.filled.circle"],
-                    }),
                   }}
                 />
               );

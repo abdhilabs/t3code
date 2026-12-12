@@ -39,11 +39,6 @@ import { PullRequestReviewersScreen } from "./features/pull-requests/PullRequest
 import { PullRequestLabelsScreen } from "./features/pull-requests/PullRequestLabelsScreen";
 import { PullRequestEditScreen } from "./features/pull-requests/PullRequestEditScreen";
 import { PullRequestFilterSearchScreen } from "./features/pull-requests/PullRequestFilterSearchScreen";
-import { IssueAssigneesScreen } from "./features/issues/IssueAssigneesScreen";
-import { IssueEditScreen } from "./features/issues/IssueEditScreen";
-import { IssueLabelsScreen } from "./features/issues/IssueLabelsScreen";
-import { IssueFilterSearchScreen } from "./features/issues/IssueFilterSearchScreen";
-import { IssueRouteScreen } from "./features/issues/IssueRouteScreen";
 import {
   RenderErrorBoundary,
   RenderFailureView,
@@ -111,10 +106,7 @@ import { SettingsDiagnosticsRouteScreen } from "./features/diagnostics/SettingsD
 import { SettingsProviderAccountsRouteScreen } from "./features/settings/SettingsProviderAccountsRouteScreen";
 import { SettingsAuthRouteScreen } from "./features/settings/SettingsAuthRouteScreen";
 import { SettingsEnvironmentDetailRouteScreen } from "./features/settings/SettingsEnvironmentDetailRouteScreen";
-import {
-  SettingsIssueTrackerRouteScreen,
-  SettingsSourceControlProviderRouteScreen,
-} from "./features/settings/SettingsSourceControlDetailRouteScreens";
+import { SettingsSourceControlProviderRouteScreen } from "./features/settings/SettingsSourceControlDetailRouteScreens";
 import { SettingsEnvironmentsRouteScreen } from "./features/settings/SettingsEnvironmentsRouteScreen";
 import { SettingsFollowUpRouteScreen } from "./features/settings/SettingsFollowUpRouteScreen";
 import { SettingsLanguageRouteScreen } from "./features/settings/SettingsLanguageRouteScreen";
@@ -180,11 +172,10 @@ const ROUTE_TITLES: Readonly<Record<string, string | Msg>> = {
   SettingsEnvironments: msg("Environments"),
   SettingsEnvironmentDetail: msg("Environment"),
   SettingsEnvironmentNewThreads: msg("Threads"),
-  SettingsEnvironmentSourceControl: msg("Source control & issues"),
+  SettingsEnvironmentSourceControl: msg("Source control"),
   SettingsSourceControlProvider: msg({
     context: "settings page of one source control provider",
   })`Provider`,
-  SettingsIssueTracker: msg("Issue tracker"),
   SettingsEnvironmentAgentBehavior: msg("Threads"),
   SettingsWorktrees: msg("Worktrees"),
   SettingsLabs: msg("Labs"),
@@ -276,10 +267,6 @@ const SETTINGS_SCREENS = {
   }),
   SettingsSourceControlProvider: createNativeStackScreen({
     screen: SettingsSourceControlProviderRouteScreen,
-    options: settingsPage(),
-  }),
-  SettingsIssueTracker: createNativeStackScreen({
-    screen: SettingsIssueTrackerRouteScreen,
     options: settingsPage(),
   }),
   SettingsEnvironmentAgentBehavior: createNativeStackScreen({
@@ -654,27 +641,6 @@ const RootStackConfig = createWorkspaceStackNavigator({
     PullRequestEdit: createNativeStackScreen({
       screen: PullRequestEditScreen,
       options: sheetRoute({ detent: 0.75, androidFit: true }),
-    }),
-    Issue: createNativeStackScreen({
-      screen: IssueRouteScreen,
-      linking: "issues/:environmentId/:projectId/:tracker/:scope/:issueKey",
-      options: pageRoute({ duoMinimize: "never" }),
-    }),
-    IssueEdit: createNativeStackScreen({
-      screen: IssueEditScreen,
-      options: sheetRoute({ detent: 0.75, androidFit: true }),
-    }),
-    IssueLabels: createNativeStackScreen({
-      screen: IssueLabelsScreen,
-      options: SEARCH_SHEET_ROUTE,
-    }),
-    IssueAssignees: createNativeStackScreen({
-      screen: IssueAssigneesScreen,
-      options: SEARCH_SHEET_ROUTE,
-    }),
-    IssueFilterSearch: createNativeStackScreen({
-      screen: IssueFilterSearchScreen,
-      options: SEARCH_SHEET_ROUTE,
     }),
     Thread: createNativeStackScreen({
       screen: ThreadRouteScreen,

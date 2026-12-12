@@ -3,7 +3,6 @@
   "ff043b6f11a3c75e": "Ten plik jest za duży, aby wyświetlić podgląd.",
   "1cddd78588e82fc5": "Czaty",
   "b6bcd5a674924f68": "Pull requesty",
-  "fa6d4078ba835d1f": "Zgłoszenia",
   "3230b4dad06dff84": "Użycie",
   "1d27750e85c2b8dc": "Konto",
   "a959d634705a5dc5": "Nowy czat",
@@ -27,8 +26,6 @@
   "73c0b71886204b98": "Wybierz pull request z paska bocznego, aby go przejrzeć.",
   "8ec215d16420c7ad": "Wybierz ustawienie",
   "8ab0b82371b72126": "Wybierz stronę z paska bocznego.",
-  "cb0dfc74bf4b1a47": "Wybierz zgłoszenie",
-  "df7afcdf1b878813": "Wybierz zgłoszenie z paska bocznego, aby je przeczytać.",
   "419f0d628cf40808": "Gałąź",
   "0311ad49db915a1c": "Repozytoria",
   "727ca118d2b4c130": "Wybierz projekt",
@@ -68,13 +65,9 @@
   "84b2622c626d0b01": "Praca subagenta",
   "b66171431b1948db": "Uporządkuj wątki",
   "39727ba5f67a4a40": ["Wątek na ", ["label"]],
-  "92e0c20d16914811": "Etykiety",
-  "d37430d49c7b81e2": "Przydzieleni",
   "2ed828f101ee52bf": "Filtruj według etykiety",
-  "c73d016420bae71c": "Filtruj według przydzielonego",
   "b7593803ebac3aeb": "Filtruj według autora",
   "d203713c8ff65b1e": "PR-y",
-  "307416b42698c471": "Zgłoszenia",
   "9549028c19657d3b": "Workflow",
   "875130258f1dc96e": [
     "Nie udało się przesłać „",
@@ -563,26 +556,6 @@
   "d87189f4efe88d9a": "Spróbuj ponownie za chwilę.",
   "4a0fe16bbac8d9cf": "Dodaj reakcję",
   "68d280547b03eb64": "Reactions",
-  "9970a739c4907e43": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Zmień nazwę widoku zgłoszeń",
-        "pullRequest": "Zmień nazwę widoku PR"
-      }
-    ]
-  ],
-  "3ddb2a7139c59fb9": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Zapisz widok zgłoszeń",
-        "pullRequest": "Zapisz widok PR"
-      }
-    ]
-  ],
   "ab72d114d0d156a9": "Zapisz",
   "23597fffacbcda41": "Nie udało się zapisać widoku",
   "d56ee365797fccd0": "Widoki",
@@ -590,17 +563,6 @@
   "42fe44dc8844d5bd": "Zaktualizuj zapisany widok",
   "ed59284b7fcf8dbc": "Zmień nazwę widoku…",
   "3961708dd5257576": "Usuń widok",
-  "cf0a17d6b4b901cd": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Zapisane widoki zgłoszeń",
-        "pullRequest": "Zapisane widoki pull requestów"
-      }
-    ]
-  ],
-  "1c4e9b198e796a3b": "List",
   "ec7b0cdfbad3781b": "Ostatnie wyszukiwania",
   "864ca44018ff0359": "Wyczyść historię wyszukiwania",
   "9b5fb6b0463a9e37": "Środowisko",
@@ -874,100 +836,31 @@
   "01d4c303ea0528cd": "Wątek odpięty",
   "c9d86f68f5e2e61f": "Cofnij",
   "dd633616606eb095": "Szukaj etykiet",
-  "fc859072a76ba3d6": "Szukaj osób",
   "07c70cd83e3aa30c": "Nie udało się wczytać etykiet",
-  "219c131ec25608b9": "Nie udało się wczytać osób",
   "f63b3f39ee494c80": "Brak pasujących etykiet",
-  "c8b3f1804f03d3a6": "Brak pasujących osób",
-  "9730c3539cdb49ab": "Ten tracker nie ma etykiet",
-  "eb46001dcc19a82b": "Nikt nie może być tu przydzielony",
   "2804d8a3ef971826": "Spróbuj innej nazwy.",
-  "80b18b870e99f87f": "Dodaj ich na trackerze, aby użyć ich tutaj.",
-  "d195950285932ca0": "Istnieje więcej etykiet, niż jest tu wymienionych.",
-  "f68c98020a1dcb99": "Istnieje więcej osób, niż jest tu wymienionych.",
-  "a08dc15d5a75f0af": "Tytuł",
   "9c14882e16c9eef8": "Pisz w Markdown…",
-  "08e6731c7e71f01a": "Nie możesz edytować tego zgłoszenia.",
   "3d7f0127e2fee356": "Zapisywanie…",
-  "f014b8c4f111a8d0": "Nie udało się zmienić etykiet",
-  "ceb04aa7bec4922a": "Zmiana etykiet wymaga dostępu do triage na tym trackerze.",
-  "bc34dd4771eb7472": "Nie udało się zmienić przydzielonych",
-  "6c153c606975ca7d": "Zmiana przydzielonych wymaga dostępu do triage na tym trackerze.",
-  "49e9fd60a80f16b4": ["Stan zgłoszenia, ", ["state"]],
-  "10970e64555d9978": "Stan zgłoszenia",
   "dba9c00ab2c89e1a": "Nieznany autor",
-  "1f2a1a01291a134d": ["Closed ", ["time"], " ago"],
-  "e6b4b5bdcd6e1fdd": ["Opened ", ["time"], " ago"],
-  "da726a0e478a93bd": "Edytuj",
   "c250e7baa84197cf": "Dodaj etykiety",
-  "f44329dc97a47c84": "brak",
-  "71ed66a05a706942": "Edytuj",
-  "816aa5221d68ebab": "Przydziel",
   "43fd78982dfdb01f": "Opis",
   "3a02a2fef4bc8115": "Aktywność",
   "5c71760552564704": "Nie podano opisu.",
-  "29a923a7d62653b4": "zamyka",
-  "7f77eca3a806c5db": "Powiązane wątki",
   "d35e15e79ab8b8eb": "Wątek bez tytułu",
   "8000324897b0612e": "Wątek zarchiwizowany",
   "ade9e61c4ba82bd0": "Projekt",
-  "ba3fa151a0d1cbad": "Wczytaj starsze komentarze",
-  "0973e04154d07e98": "Nic się tu jeszcze nie wydarzyło.",
-  "76a4114404a71d1e": "Ktoś",
-  "8766d8fd086c8040": "Szczegóły zgłoszenia",
-  "57ef2ee5f9ac77d8": "Nie udało się odczytać starszych komentarzy.",
-  "b1be806dc7b23b2f": "Nie udało się wczytać tego zgłoszenia",
-  "aebdcc0ed8a1d53c": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Aktywność · ", ["count"], " komentarze"],
-        "many": ["Aktywność · ", ["count"], " komentarzy"],
-        "one": ["Aktywność · ", ["count"], " komentarz"],
-        "other": ["Aktywność · ", ["count"], " komentarzy"]
-      }
-    ]
-  ],
-  "7bab2b82defa0500": "Nie możesz tu komentować.",
-  "c3df902b7fb471d4": "Otwórz na trackerze",
   "3e8600bbd366d3b6": "Skopiuj link",
   "ca8e4f30a27fbf0a": "Udostępnij…",
-  "6be8c19493f7e7de": [["scope"], " · Offline"],
-  "643abdf3e75bfc11": "Akcje zgłoszenia",
-  "c28af7f82321f337": "Zostaw komentarz",
-  "0b5fd614f5e2d41c": "Otwarte",
-  "aafd11c2573b140b": "Zamknięte",
   "840e673a677949cd": "Wszystkie stany",
-  "c2e2e420465925fb": "Wszyscy",
-  "e90eb1e1e6dc6210": "Przydzielone do Ciebie",
-  "f95f9a35dff7eaa4": "Otwarte przez Ciebie",
-  "c16b049429b1d52c": "Wspominające Ciebie",
   "29d8b88c443dab1f": "Ostatnio zaktualizowane",
   "b09ad1ea73a1d76c": "Najnowsze",
-  "a02c7f95c854e2ce": "Nie można odczytać tego trackera.",
-  "dd38bbcbd86d51eb": "Nie udało się wczytać zgłoszeń",
-  "6d1d1257c22978e4": "Brak pasujących zgłoszeń",
-  "ae0851d12d2bdf5d": "Zgłoszenia z projektów Twoich środowisk pojawiają się tutaj.",
   "06f372b474ad4cc7": "Środowisko offline",
-  "d499607681259951": "Połącz ponownie, aby wczytać zgłoszenia.",
-  "9d4dd7d1d3c2c1bf": "Zgłoszenia niedostępne",
-  "129754340233135d": "Zaktualizuj serwer TriCode środowiska, aby przeglądać zgłoszenia.",
   "a20baba0c6f9c47f": "Połącz środowisko",
-  "6302509a41c43566": "Dodaj środowisko w Ustawieniach, aby przeglądać jego zgłoszenia.",
-  "ee07a37a7d4fa36f": "Pobranie następnej strony nie powiodło się.",
-  "72676bb6ee0259c2": "Stan",
-  "b41dac24853bef0c": "Udział",
   "bc35c6ff2b81f3f4": "Sortuj",
-  "5e187b57c02408b8": "Zgłoszenia przydzielone do mnie",
   "4414a8cc89aee2a4": "Filtruj według stanu",
   "f2fd6e03515d9abc": "Filtruj według udziału",
   "7a821793d52b4864": ["Etykiety ", ["count"]],
-  "4ca6604763ab9ec4": "Przydzielony",
-  "259ecde6f0782070": "Sortuj zgłoszenia",
-  "e680f3baa388d993": "Szukaj zgłoszeń",
   "fc6d5dcb13f10325": "To urządzenie nie może zmieniać kontroli wersji na tym środowisku.",
-  "e3637d4c1e914b96": "Połącz ponownie, aby wprowadzić zmiany.",
   "255cee0e782b345c": "Nowy wątek w…",
   "a98430e73239726f": "Dodaj projekt",
   "534ca1f3a56c84db": "Otwórz ustawienia",
@@ -2833,7 +2726,6 @@
   "23bf53d6d6f69a61": "Dodaj filtr",
   "a468edf0dfec5d4a": "Uruchamia się tylko, gdy każdy filtr pasuje. Inne żądania są zapisywane jako odfiltrowane. Oddzielaj wartości “jest jednym z” przecinkami; wartość nie może zawierać przecinka.",
   "ad3fe30b154b130f": "Wątki",
-  "d539069ef50b4453": "Kontrola wersji i zgłoszenia",
   "643ce90b70e3e880": "Worktree'y",
   "bc8eac5a8919c85d": "Konserwacja",
   "e6535d88f90039cc": "Dziedzicz",
@@ -2996,7 +2888,6 @@
   "e4a4479ddf39a081": "środowisko",
   "49e19ccac406b144": "komputer",
   "9bc8966d1eed635d": "pull request",
-  "58482cb7c4347e82": "zgłoszenia",
   "951f03c1893551ea": "dostawca",
   "b11b50911cfd025d": "agenci",
   "517bce632fda3004": "subagenci",
@@ -3009,7 +2900,6 @@
   "caca33642c7a381d": "kolejność kart",
   "16527af12fd41976": "bottom tabs",
   "c7b50f76847131da": "hide tab",
-  "7ed2027465e3ed51": "issues tab",
   "009cca2f3dd7fb4d": "Czat",
   "4089d455429d86eb": "kontynuacje",
   "b20b211e83d282ce": "kolejka",
@@ -3085,7 +2975,6 @@
   "fe315230bfb476ef": "Modele transkrypcji",
   "5dcbe777fa8e5518": "Dostawcy chmury",
   "0fbd3d602ac34d33": "Dostawca",
-  "24c9086f53cbbcf3": "Tracker zgłoszeń",
   "7fb67bd2033ffe8f": "Zaplanowane zadanie",
   "91f39260b17d267c": "Nota licencyjna",
   "49cdf81a7cacba8c": "Informacje prawne",
@@ -3093,7 +2982,6 @@
   "4167f1bf8f061fad": "Nie udało się zapisać ustawień.",
   "3de25d9875977472": "Dostawcy kontroli wersji",
   "fafcf022ae34940d": "Skanuj ponownie",
-  "a7c420e54506ca34": "Trackery zgłoszeń",
   "229280e12ae9023f": "Połącz to środowisko, aby zmienić jego ustawienia.",
   "bf8f51da569244c6": "Zaloguj się",
   "f3c2b23c360a24a1": "Znacznie wyższy limit zapytań API niż token osobisty albo logowanie CLI.",
@@ -3147,24 +3035,6 @@
   "21ee7467133d7804": "Entered. Save to keep it",
   "0fa47bab705b125d": "Zapisano. Wpisz nową wartość, aby ją zastąpić",
   "20a26851a7d52523": "Usuń",
-  "de1ce76602af2a2d": "Inne konto",
-  "27bc969b35a90c51": ["Połącz drugi obszar roboczy lub użytkownika ", ["tracker"], "."],
-  "4a2528bddfc4b083": "Żądanie nie powiodło się.",
-  "cae1855877242c2a": "Replacing…",
-  "2972f2817ea47c52": "Łączenie…",
-  "eeb8a7b783677172": "Zastąp",
-  "ff4857d648aecb3d": "Połącz",
-  "dfee3fb99d0ae924": "Utwórz go",
-  "c692c133fd042255": "Rozłącz",
-  "08cbda46f4044edb": "Niepowiązane",
-  "15c195c21d74e854": [["tracker"], " ", ["scope"], " dla ", ["project"]],
-  "0aa4351f9b03a0f4": [
-    "Wybierz jeden lub więcej ",
-    ["scope"],
-    "s ",
-    ["tracker"],
-    " dla każdego projektu. Ich zgłoszenia wyświetlają się obok zgłoszeń samego repozytorium, a agenci zakładają nowe zgłoszenia w pierwszym z nich, chyba że poprosisz o inny."
-  ],
   "e6c774f715d65012": "Data połączenia niedostępna",
   "94faa9bf76c95da8": ["Połączono ", ["date"]],
   "d72c13c30407b66f": "Zarządzany tunel",
@@ -4662,7 +4532,6 @@
     ["command"],
     "."
   ],
-  "9596ea2497ab3328": "Dodaj token Bitbucketa w Ustawienia → Kontrola wersji i zgłoszenia.",
   "6af062189346cfa1": [
     "Zainstaluj Origin CLI poleceniem ",
     ["install"],
@@ -4785,25 +4654,6 @@
   "883d489d2c10e9c0": ["Zaakceptowano dla ", ["machine"]],
   "9438f05ee269d191": "Odrzucono",
   "d507ee6caf81d7fd": "Zamknięto",
-  "cd1f04ec5213bc69": ["zamknął to jako ", ["reason"]],
-  "37e7b53aa3d58048": "zamknął to",
-  "1dde5015333c008e": "otworzył to ponownie",
-  "5e7879b0689aad4c": ["dodał etykietę ", ["label"]],
-  "9ab86e201b2ca9e1": "dodał etykietę",
-  "37c363ef09a08a15": ["usunął etykietę ", ["label"]],
-  "01fbee32560fd36f": "usunął etykietę",
-  "c014d27805c34e8e": ["przypisał ", ["person"]],
-  "6e23c5cd99081fc7": "przypisał osobę",
-  "c07d95e14410bb8b": ["cofnął przypisanie ", ["person"]],
-  "007d60ba5506e8a4": "cofnął przypisanie",
-  "ed297ef8e7dfae31": ["zmienił nazwę na „", ["title"], "”"],
-  "64629676edaa5096": "zmienił nazwę",
-  "701de6101d333379": ["odwołał się do tego z ", ["source"]],
-  "3a5a0fec59ad0d3d": "odwołał się do tego",
-  "89925bf629ed0b61": ["przeniósł to do ", ["state"]],
-  "1436d705d1050f37": "zmienił stan",
-  "1076a1951e6b3b7a": "Zapis do tego trackera wymaga zakresu zapisu kontroli wersji.",
-  "926484cbb3c88023": "To zgłoszenie jest poza zakresem każdego projektu, więc tutaj jest tylko do odczytu.",
   "9cc3c721b0c8d818": "Nie wiadomo jeszcze, czy jest powiązane",
   "e4a5c813644623b8": "Już powiązane",
   "925784e5630d12ab": "Ta aplikacja nie jest z tym połączona",
@@ -4878,7 +4728,6 @@
   "ecc6d3027eee509d": "Zwykły",
   "4d4fa2e9cff279f9": [["label"], " wł."],
   "c3ebf54d06929c29": [["label"], " wył."],
-  "b1b6544a2908aef6": "Zgłoszenia",
   "883cb1fd1467ce6f": "Użycie",
   "a4656c0da1840e7b": [
     "Używanie ",
@@ -5818,200 +5667,6 @@
         "many": ["Próbowano przeczytać ", ["count"], " przewodników przeglądu"],
         "one": ["Próbowano przeczytać ", ["count"], " przewodnik przeglądu"],
         "other": ["Próbowano przeczytać ", ["count"], " przewodników przeglądu"]
-      }
-    ]
-  ],
-  "6ae4859c99e1fee6": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Wypisano zgłoszenia ", ["count"], " razy"],
-        "many": ["Wypisano zgłoszenia ", ["count"], " razy"],
-        "one": ["Wypisano zgłoszenia ", ["count"], " raz"],
-        "other": ["Wypisano zgłoszenia ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "9e3d155e5b7ce987": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano wypisać zgłoszenia ", ["count"], " razy"],
-        "many": ["Próbowano wypisać zgłoszenia ", ["count"], " razy"],
-        "one": ["Próbowano wypisać zgłoszenia ", ["count"], " raz"],
-        "other": ["Próbowano wypisać zgłoszenia ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "684b8803fe7b6818": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Przeczytano ", ["count"], " zgłoszenia"],
-        "many": ["Przeczytano ", ["count"], " zgłoszeń"],
-        "one": ["Przeczytano ", ["count"], " zgłoszenie"],
-        "other": ["Przeczytano ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "fc262e20cab5e51e": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano przeczytać ", ["count"], " zgłoszenia"],
-        "many": ["Próbowano przeczytać ", ["count"], " zgłoszeń"],
-        "one": ["Próbowano przeczytać ", ["count"], " zgłoszenie"],
-        "other": ["Próbowano przeczytać ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "f9955d07abaf893a": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Utworzono ", ["count"], " zgłoszenia"],
-        "many": ["Utworzono ", ["count"], " zgłoszeń"],
-        "one": ["Utworzono ", ["count"], " zgłoszenie"],
-        "other": ["Utworzono ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "f375d8211721b817": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano utworzyć ", ["count"], " zgłoszenia"],
-        "many": ["Próbowano utworzyć ", ["count"], " zgłoszeń"],
-        "one": ["Próbowano utworzyć ", ["count"], " zgłoszenie"],
-        "other": ["Próbowano utworzyć ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "3f367090db4eda5f": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Skomentowano ", ["count"], " zgłoszenia"],
-        "many": ["Skomentowano ", ["count"], " zgłoszeń"],
-        "one": ["Skomentowano ", ["count"], " zgłoszenie"],
-        "other": ["Skomentowano ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "166b6715f3b3c17d": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano skomentować ", ["count"], " zgłoszenia"],
-        "many": ["Próbowano skomentować ", ["count"], " zgłoszeń"],
-        "one": ["Próbowano skomentować ", ["count"], " zgłoszenie"],
-        "other": ["Próbowano skomentować ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "fe624e918c303c7f": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Zmieniono stan ", ["count"], " zgłoszeń"],
-        "many": ["Zmieniono stan ", ["count"], " zgłoszeń"],
-        "one": ["Zmieniono stan ", ["count"], " zgłoszenia"],
-        "other": ["Zmieniono stan ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "fe82450b252e9336": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano zmienić stan ", ["count"], " zgłoszeń"],
-        "many": ["Próbowano zmienić stan ", ["count"], " zgłoszeń"],
-        "one": ["Próbowano zmienić stan ", ["count"], " zgłoszenia"],
-        "other": ["Próbowano zmienić stan ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "20f346f2c784002c": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Powiązano ", ["count"], " zgłoszenia"],
-        "many": ["Powiązano ", ["count"], " zgłoszeń"],
-        "one": ["Powiązano ", ["count"], " zgłoszenie"],
-        "other": ["Powiązano ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "24ad1bebc3d6d26c": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano powiązać ", ["count"], " zgłoszenia"],
-        "many": ["Próbowano powiązać ", ["count"], " zgłoszeń"],
-        "one": ["Próbowano powiązać ", ["count"], " zgłoszenie"],
-        "other": ["Próbowano powiązać ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "7422c8df2867398d": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Odpięto ", ["count"], " zgłoszenia"],
-        "many": ["Odpięto ", ["count"], " zgłoszeń"],
-        "one": ["Odpięto ", ["count"], " zgłoszenie"],
-        "other": ["Odpięto ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "27a4488b496300ab": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano odpiąć ", ["count"], " zgłoszenia"],
-        "many": ["Próbowano odpiąć ", ["count"], " zgłoszeń"],
-        "one": ["Próbowano odpiąć ", ["count"], " zgłoszenie"],
-        "other": ["Próbowano odpiąć ", ["count"], " zgłoszeń"]
-      }
-    ]
-  ],
-  "6ce488aca787e6c3": "Sprawdzono powiązane zgłoszenia",
-  "85bc02790a389d5b": "Próbowano sprawdzić powiązane zgłoszenia",
-  "c5e8abebeb78e918": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Sprawdzono powiązane zgłoszenia ", ["count"], " razy"],
-        "many": ["Sprawdzono powiązane zgłoszenia ", ["count"], " razy"],
-        "one": ["Sprawdzono powiązane zgłoszenia ", ["count"], " raz"],
-        "other": ["Sprawdzono powiązane zgłoszenia ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "3ba884d2d1a3bf41": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano sprawdzić powiązane zgłoszenia ", ["count"], " razy"],
-        "many": ["Próbowano sprawdzić powiązane zgłoszenia ", ["count"], " razy"],
-        "one": ["Próbowano sprawdzić powiązane zgłoszenia ", ["count"], " raz"],
-        "other": ["Próbowano sprawdzić powiązane zgłoszenia ", ["count"], " razy"]
       }
     ]
   ],
@@ -7783,7 +7438,6 @@
   "5ddfcfbf50681002": "Gałąź i worktree",
   "5f4b5c713e83e97f": "Uruchomione terminale",
   "cf8ae88059c0f90f": "Pull request",
-  "aa9d6b9fc5e5238a": "Powiązane zgłoszenia",
   "f6ee86dff72ea9ff": "Dostawca",
   "bbb06b41a032f146": "Działające podagenty",
   "62d0b7045746d0a3": "Czas i status",
@@ -8476,32 +8130,6 @@
           ["branch"],
           "”. Możesz kontynuować na tej gałęzi albo utworzyć gałąź funkcji i wykonać tę samą akcję tam."
         ]
-      }
-    ]
-  ],
-  "12ebc88b678d7a97": "Zgłoszeń nie można jeszcze przeglądać dla tego hosta.",
-  "bee6095ec0820dd2": "Nie połączono. Dodaj swój osobisty klucz API, aby wyświetlić jego zgłoszenia.",
-  "6c9e9697e0097edd": "Nie połączono. Dodaj swój token API, aby wyświetlić jego zgłoszenia.",
-  "15054a99a0bf2e22": "Zapisane poświadczenie zostało odrzucone.",
-  "d1b3f4aa69283c36": [
-    "Połączono jako ",
-    ["account"],
-    " · brak jeszcze podłączonych projektów. Powiąż jeden z zespołem Linear, aby wyświetlić jego zgłoszenia."
-  ],
-  "020ad88a80ac8aa5": [
-    "Połączono jako ",
-    ["account"],
-    " · brak jeszcze podłączonych projektów. Powiąż jeden z projektem Jira, aby wyświetlić jego zgłoszenia."
-  ],
-  "38eeb45ad3f80152": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Połączono jako ", ["account"], " · ", ["count"], " podłączone projekty"],
-        "many": ["Połączono jako ", ["account"], " · ", ["count"], " podłączonych projektów"],
-        "one": ["Połączono jako ", ["account"], " · ", ["count"], " podłączony projekt"],
-        "other": ["Połączono jako ", ["account"], " · ", ["count"], " podłączonych projektów"]
       }
     ]
   ],
@@ -9358,118 +8986,6 @@
         "inProgress": "Wyszukiwanie pull requestów",
         "other": "Wyszukiwanie pull requestów",
         "stopped": "Przerwano wyszukiwanie pull requestów"
-      }
-    ]
-  ],
-  "4a5012f148aa9326": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Wyświetlono listę zgłoszeń",
-        "declined": "Odmówiono wyświetlenia listy zgłoszeń",
-        "failed": "Nie udało się wyświetlić listy zgłoszeń",
-        "inProgress": "Wyświetlanie listy zgłoszeń",
-        "other": "Wyświetlanie listy zgłoszeń",
-        "stopped": "Zatrzymano wyświetlanie listy zgłoszeń"
-      }
-    ]
-  ],
-  "0a1ce7036b8ea149": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Przeczytano zgłoszenie",
-        "declined": "Odmówiono przeczytania zgłoszenia",
-        "failed": "Nie udało się przeczytać zgłoszenia",
-        "inProgress": "Czytanie zgłoszenia",
-        "other": "Czytanie zgłoszenia",
-        "stopped": "Zatrzymano czytanie zgłoszenia"
-      }
-    ]
-  ],
-  "9d414f1923a9d925": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Utworzono zgłoszenie",
-        "declined": "Odmówiono utworzenia zgłoszenia",
-        "failed": "Nie udało się utworzyć zgłoszenia",
-        "inProgress": "Tworzenie zgłoszenia",
-        "other": "Tworzenie zgłoszenia",
-        "stopped": "Zatrzymano tworzenie zgłoszenia"
-      }
-    ]
-  ],
-  "6eb1047712a33b30": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Skomentowano zgłoszenie",
-        "declined": "Odmówiono skomentowania zgłoszenia",
-        "failed": "Nie udało się skomentować zgłoszenia",
-        "inProgress": "Komentowanie zgłoszenia",
-        "other": "Komentowanie zgłoszenia",
-        "stopped": "Zatrzymano komentowanie zgłoszenia"
-      }
-    ]
-  ],
-  "f9e46e77b34f2fff": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Zmieniono stan zgłoszenia",
-        "declined": "Odmówiono zmiany stanu zgłoszenia",
-        "failed": "Nie udało się zmienić stanu zgłoszenia",
-        "inProgress": "Zmienianie stanu zgłoszenia",
-        "other": "Zmienianie stanu zgłoszenia",
-        "stopped": "Zatrzymano zmienianie stanu zgłoszenia"
-      }
-    ]
-  ],
-  "347c1830c64f4364": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Podłączono zgłoszenie",
-        "declined": "Odmówiono podłączenia zgłoszenia",
-        "failed": "Nie udało się podłączyć zgłoszenia",
-        "inProgress": "Podłączanie zgłoszenia",
-        "other": "Podłączanie zgłoszenia",
-        "stopped": "Zatrzymano podłączanie zgłoszenia"
-      }
-    ]
-  ],
-  "bed9563787e512f6": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Odłączono zgłoszenie",
-        "declined": "Odmówiono odłączenia zgłoszenia",
-        "failed": "Nie udało się odłączyć zgłoszenia",
-        "inProgress": "Odłączanie zgłoszenia",
-        "other": "Odłączanie zgłoszenia",
-        "stopped": "Zatrzymano odłączanie zgłoszenia"
-      }
-    ]
-  ],
-  "a7e53d815b06c809": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Sprawdzono podłączone zgłoszenia",
-        "declined": "Odmówiono sprawdzenia podłączonych zgłoszeń",
-        "failed": "Nie udało się sprawdzić podłączonych zgłoszeń",
-        "inProgress": "Sprawdzanie podłączonych zgłoszeń",
-        "other": "Sprawdzanie podłączonych zgłoszeń",
-        "stopped": "Zatrzymano sprawdzanie podłączonych zgłoszeń"
       }
     ]
   ],
@@ -10848,7 +10364,6 @@
   "69643c4709fff61e": [["hours"], " godz. ", ["minutes"], " min ", ["seconds"], " s"],
   "49be54dbb30869ff": [["hours"], " godz. ", ["seconds"], " s"],
   "a0617ef433010e57": "PR",
-  "c58b93a7d1fc5b54": "Zgłoszenie",
   "bbb46141e6b2842e": "ID lub link",
   "b6696b946a92478c": [["name"], " (konfiguracja, przy dokończeniu)"],
   "28876a1af0f91aaf": [["name"], " (konfiguracja)"],
@@ -10893,14 +10408,6 @@
   "38fde2d59c82c5f1": "Scal pull requesta",
   "22f467e9b33118ac": "Przeczytaj logi CI",
   "19a158e0e79f75a5": "Uruchom CI ponownie",
-  "c0ccdf04ac123a4d": "Wyświetl listę zgłoszeń",
-  "7ecbb6ac7c1ff728": "Przeczytaj zgłoszenie",
-  "751a7c7e9d81ed38": "Utwórz zgłoszenie",
-  "73d61ab5913c6ed3": "Skomentuj zgłoszenie",
-  "412acd7029956ab1": "Zmień stan zgłoszenia",
-  "565e362437d7ca22": "Podłącz zgłoszenie",
-  "05c2fd21900a554a": "Odłącz zgłoszenie",
-  "659c3e2a86becef7": "Sprawdź podłączone zgłoszenia",
   "355f11d151598dc4": "Pobierz możliwości orkiestracji",
   "11cedd35683a1ec6": "Deleguj zadanie potomne",
   "0c5899baa4bdea45": "Pobierz status delegowanego zadania",
@@ -12287,58 +11794,11 @@
   "002002033d8524aa": ["“", ["title"], "” zostanie usunięty."],
   "1abf6226cbbaa6cb": "Odrzuć",
   "12a912f709be37d3": "Nie udało się usunąć oczekującego zadania.",
-  "6a66deb361123960": "Wysyłanie komentarza",
-  "75a44bdd14d5f8f2": "Komentarz",
-  "77a81425efc4d055": "Odbiorcy komentarza",
-  "39e1686dc3a77742": "Notatka wewnętrzna",
-  "bd9638c8c6126488": "Odpowiedz klientowi",
-  "3ae8121f7b01bef0": "Tytuł zgłoszenia",
-  "5339ba60011cc1f8": "Opis zgłoszenia",
-  "96206d46c7293cb4": ["Zgłoszenie ", ["key"]],
   "1f98096d0fadb260": ["od ", ["author"]],
   "fcaa80e9ecc2d988": "nieznany autor",
   "911cf331aff7a987": "Edytuj etykiety",
-  "39fa04dde0548693": "Edytuj przydzielonych",
-  "c8d9ad531533cb32": [["status"], " pull request ", ["number"], ", ", ["title"]],
   "ef739f0494c3851b": ["Otwórz wątek ", ["title"]],
-  "ccb1bd8c7385aa66": "Wczytywanie zgłoszenia",
-  "dd9fcfe87ea82d44": [
-    "Zamknięte",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "temu"
-  ],
-  "a2660cb34c30e67d": [
-    "Otwarte",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "temu"
-  ],
-  "115e0df4e8da2704": "Przydzieleni",
-  "7dd58ad67a6de5ba": "brak",
-  "325276a3fe4e9d12": "Powiązane pull requesty",
-  "f7068768fdf3e96b": "Powiązane wątki",
-  "0cfebee8b40cdf6e": "Wątek zarchiwizowany",
   "ab8222ce9132da09": "Opis",
-  "051acc34eaf9d1df": "Aktywność",
-  "a315f1af55e1949b": "Nie udało się wczytać komentarzy.",
-  "9d82ebf35bfb4043": "Nic się tu jeszcze nie wydarzyło.",
-  "352b007b8041ec80": "Etykiety…",
-  "57d8ca854c22553f": ["Etykiety (", ["count"], ")…"],
-  "94cfaf9b5d917194": "Przydzielony…",
-  "17aa68259c0c3649": ["Przydzielony: ", ["name"], "…"],
-  "6fe4f3dc8564a2e4": "Wczytywanie kolejnych zgłoszeń",
-  "916ef61df1b2381a": "Ponów wczytywanie kolejnych zgłoszeń",
-  "ceb3277ddbff1866": "Wczytaj więcej zgłoszeń",
-  "c0a2d58ea50122a3": "Tracker to odrzucił.",
   "f101ed3586e8039c": "Zamknij paletę poleceń",
   "fc080539514cc277": "Szukaj poleceń, projektów i wątków",
   "dbc0288da29ce1d4": "Przeszukiwanie wiadomości…",
@@ -14010,19 +13470,6 @@
   "6ca37631ec036fbf": "Otwiera szkic w composerze nowego zadania. Przesuń w lewo, aby porzucić.",
   "2e185af8a72e4ed3": "Wyśle po ponownym połączeniu środowiska. Otwiera zadanie do edycji. Przesuń w lewo, aby usunąć.",
   "acc03b4574ee55a1": "Oczekujące",
-  "8006e6f0f5eca085": ["Otwórz zgłoszenie ", ["key"]],
-  "aa39617918698ec0": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " powiązane zgłoszenia"],
-        "many": [["count"], " powiązanych zgłoszeń"],
-        "one": [["count"], " powiązane zgłoszenie"],
-        "other": [["count"], " powiązanych zgłoszeń"]
-      }
-    ]
-  ],
   "44cce1ae2a0c6181": "Uporządkuj wątki…",
   "76381aba1fa60acd": "Spróbuj skopiować ten wątek ponownie.",
   "3f2c947ba5cd21d9": "Otwiera wątek. Przesuń w lewo, aby zarchiwizować.",
@@ -14424,31 +13871,9 @@
       "v": "v"
     }
   ],
-  "f86e230035fbc5eb": "Filtruj zgłoszenia",
   "34bb3200495d37ad": "Filtruj pull requesty",
-  "51e4c77f8ed218f0": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Nie udało się zastosować widoku zgłoszeń",
-        "pullRequest": "Nie udało się zastosować widoku PR"
-      }
-    ]
-  ],
   "5e04eca857412078": "Urządzenie nie mogło zapisać Twoich filtrów. Spróbuj ponownie.",
-  "faa750474945192c": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Nie udało się zapisać widoków zgłoszeń",
-        "pullRequest": "Nie udało się zapisać widoków PR"
-      }
-    ]
-  ],
   "627b14be9aa10437": "Urządzenie nie mogło zapisać Twoich widoków. Spróbuj ponownie.",
-  "2e6d340986340a5d": [["list"], ", przełącz listę"],
   "90ad2e9842897efe": "Wątki",
   "f90f0350d232b28f": "Filtruj wątki",
   "f1f93588e6aae8ba": "Opcje listy wątków",
@@ -14483,7 +13908,6 @@
   "e476c7992bc7bd3e": "Odzyskaj miejsce w bazie danych",
   "60edca873aeab5aa": "Te bazy danych wciąż zajmują miejsce zwolnione przez czyszczenie historii. Uruchom polecenie na każdej maszynie, aby je odzyskać. Uruchamia ono ponownie usługę w tle. Najpierw zamknij aplikację desktopową, jeśli to ona hostuje to środowisko.",
   "4bc26e3e2f357d11": [["size"], " GiB"],
-  "288deff2475e5b17": ["Trackery zgłoszeń · ", ["environment"]],
   "3c6e7b02cb4c62de": "Prompt",
   "640ef61ba6165793": ["Zmień kolejność ", ["item"]],
   "cad1b4daa85f3b10": "Filtruj środowiska i projekty ustawień",
@@ -15232,5 +14656,12 @@
   "88ce790ab2ad728f": "Uruchamia się przed każdym zaplanowanym uruchomieniem. Agent startuje tylko, gdy skrypt zakończy się kodem 0.",
   "b751a2090c6d9411": "Uruchamia się przed każdym zaplanowanym uruchomieniem. Agent startuje tylko, gdy skrypt zakończy się kodem 0.",
   "41c31c6ea26aba37": "Organizuj",
-  "cdba86ce40c29852": "Przekaż"
+  "cdba86ce40c29852": "Przekaż",
+  "3a96a5d9480699c9": "Zmień nazwę widoku PR",
+  "b7a060d12fa4adf6": "Zapisz widok PR",
+  "a691adfa4d7553b6": "Zapisane widoki pull requestów",
+  "c03a86379dff8c3c": "Lista",
+  "1082e50815c2f808": "Dodaj token Bitbucket w Ustawienia → Kontrola wersji.",
+  "c26e9cfa4e611070": "Nie udało się zastosować widoku PR",
+  "16ff9de01648a2ab": "Nie udało się zapisać widoków PR"
 }

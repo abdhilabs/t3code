@@ -16,7 +16,7 @@ import { useTheme } from "../ui/theme.ts";
 import { openNewChatWithDraft } from "./rootNavigation.ts";
 import { useOptionalSplitView } from "./splitView.ts";
 
-export type SplitEmptyDetailKind = "chats" | "forge" | "issues" | "settings";
+export type SplitEmptyDetailKind = "chats" | "forge" | "settings";
 
 /**
  * Empty detail column shown beside a split sidebar when no item is selected, matching
@@ -28,7 +28,7 @@ export function SplitEmptyDetail(props: { readonly kind: SplitEmptyDetailKind })
   if (split === null || split.isCollapsed) return null;
   if (props.kind === "chats") return <ChatsEmptyDetail />;
   if (props.kind === "forge") return <ForgeEmptyDetail />;
-  return <SimpleEmptyDetail kind={props.kind} />;
+  return <SettingsEmptyDetail />;
 }
 
 function ChatsEmptyDetail() {
@@ -71,9 +71,6 @@ function ForgeEmptyDetail() {
       />
     );
   }
-  if (list === "issues") {
-    return <SimpleEmptyDetail kind="issues" />;
-  }
   return (
     <EmptyDetailFrame
       headerTitle={m(msg("Pull requests"))}
@@ -84,24 +81,14 @@ function ForgeEmptyDetail() {
   );
 }
 
-function SimpleEmptyDetail(props: { readonly kind: "issues" | "settings" }) {
+function SettingsEmptyDetail() {
   const m = useMessages();
-  if (props.kind === "settings") {
-    return (
-      <EmptyDetailFrame
-        headerTitle={m(msg("Settings"))}
-        icon="sidebar.left"
-        title={m(msg("Select a setting"))}
-        detail={m(msg("Choose a page from the sidebar."))}
-      />
-    );
-  }
   return (
     <EmptyDetailFrame
-      headerTitle={m(msg({ context: "screen title, list of issues" })`Issues`)}
+      headerTitle={m(msg("Settings"))}
       icon="sidebar.left"
-      title={m(msg("Select an issue"))}
-      detail={m(msg("Choose an issue from the sidebar to read it."))}
+      title={m(msg("Select a setting"))}
+      detail={m(msg("Choose a page from the sidebar."))}
     />
   );
 }

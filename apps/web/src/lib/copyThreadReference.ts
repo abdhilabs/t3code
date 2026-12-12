@@ -39,7 +39,6 @@ export interface CopyReferenceOptions {
 export type ActiveReferenceCopyKind =
   | "browser-url"
   | "pull-request"
-  | "issue"
   | "file"
   | "folder"
   | "commit"
@@ -61,7 +60,6 @@ export interface ResolveActiveReferenceCopyTargetInput {
   readonly activeSurface: RightPanelSurface | null;
   readonly browserUrl?: string | null | undefined;
   readonly pullRequestUrl?: string | null | undefined;
-  readonly issueUrl?: string | null | undefined;
   readonly workspaceRoot?: string | null | undefined;
   readonly diffSelection?: DiffPanelSelection | null | undefined;
   readonly sideThreadTitle?: string | null | undefined;
@@ -219,25 +217,6 @@ export function resolveActiveReferenceCopyTarget(
         const url = input.pullRequestUrl?.trim() ?? "";
         // Wait while an open PR pane is still loading rather than copying another PR or the thread.
         return url.length > 0 ? pullRequestCopyTarget(url, resolve) : null;
-      }
-      case "issue": {
-        const url = input.issueUrl?.trim() ?? "";
-        // Wait while an open issue pane is still loading rather than copying the thread.
-        if (url.length === 0) return null;
-        return {
-          kind: "issue",
-          value: url,
-          description: url,
-          clipboardTarget: {
-            target: "issue link",
-            unavailableMessage: msg("Clipboard API is unavailable while copying issue link."),
-            failureMessage: msg("Failed to copy issue link to the clipboard."),
-          },
-          paletteTitle: resolve(msg("Copy issue link")),
-          paletteSearchTerms: ["copy", "issue", "link", "url", "reference"],
-          successTitle: resolve(msg("Issue link copied")),
-          failureTitle: resolve(msg("Failed to copy issue link")),
-        };
       }
       case "file": {
         if (

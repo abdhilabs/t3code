@@ -30,7 +30,6 @@ import { part, plural, T, useGT, Var } from "gt-react";
 import {
   ArrowLeftIcon,
   CheckIcon,
-  CircleDotIcon,
   ExternalLinkIcon,
   Maximize2Icon,
   PanelsTopLeftIcon,
@@ -1420,8 +1419,7 @@ export function WorkflowInbox({
 }
 
 function ItemGlyph({ item }: { readonly item: WorkflowInboxRow["item"] }) {
-  const Icon =
-    item === "pr" ? PullRequestGlyph.pullRequest : item === "issue" ? CircleDotIcon : WorkflowIcon;
+  const Icon = item === "pr" ? PullRequestGlyph.pullRequest : WorkflowIcon;
   return <Icon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />;
 }
 
@@ -1963,7 +1961,7 @@ function RunLayer({
 }
 
 /**
- * A linked item in the Issues, Pull requests or chat view's own panel, over the question it
+ * A linked item in the Pull requests or chat view's own panel, over the question it
  * belongs to, with the way back above it.
  */
 function LinkedViewer({

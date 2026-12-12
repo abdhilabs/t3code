@@ -118,7 +118,6 @@ import {
 } from "../Sidebar.logic";
 import { resolveLocalCheckoutBranchMismatch } from "../BranchToolbar.logic";
 import {
-  ThreadLinkedIssueBadgeControl,
   ThreadPullRequestBadgeControl,
   ThreadPullRequestsMiniList,
   ThreadWorktreeIndicator,
@@ -1329,28 +1328,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         side="right"
       />
     ) : null;
-  // The line folds on rows with no issues, so the badge must stay null outside the component.
-  const issueBadge =
-    (thread.issues?.length ?? 0) > 0 ? (
-      <ThreadLinkedIssueBadgeControl
-        render={
-          <InlineButton
-            // Starts from the old capped width (icon and 4rem of key) and grows only into room the
-            // line's text (grow-[100]) leaves over, so a long key never squeezes a label.
-            className="min-w-0 max-w-max shrink basis-[4.875rem] grow"
-          />
-        }
-        environmentId={thread.environmentId}
-        threadRef={threadRef}
-        issues={thread.issues ?? []}
-        liveStatus={leaseLiveStatus}
-        onOpenList={openLinkedItems}
-        side="right"
-        onActivate={() => {
-          if (!props.isRouteThread) onThreadActivate(threadRef);
-        }}
-      />
-    ) : null;
   const terminalStatusIcon = (
     <ThreadTerminalStatusButton
       threadRef={threadRef}
@@ -1612,8 +1589,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         return subagentsBadge;
       case "pullRequest":
         return prBadge;
-      case "issues":
-        return issueBadge;
       case "agents":
         return (
           <span aria-hidden className="pointer-events-none inline-flex shrink-0 items-center gap-1">
@@ -1886,7 +1861,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             {pinIndicator}
             {hostPressureIcon}
             {multiline || !shows("terminals") ? null : terminalStatusIcon}
-            {multiline || !shows("issues") ? null : issueBadge}
             {isRegeneratingTitle ? (
               <span role="status" className="sr-only">
                 <T>Regenerating title</T>

@@ -3,13 +3,9 @@ import {
   PullRequestListControls,
   PullRequestSavedView,
 } from "@t3tools/client-runtime/pull-request-list";
-import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
 import { readSearchQueryHistory } from "@t3tools/client-runtime/search-query-history";
 import {
   EnvironmentId,
-  IssueInvolvement,
-  IssueListSort,
-  IssueListState,
   PullRequestMergeMethod,
   SidebarProjectGroupingMode,
 } from "@t3tools/contracts";
@@ -206,20 +202,6 @@ const PullRequestListPreferences = Schema.Struct({
   controls: Schema.Record(Schema.String, PullRequestListControls),
 });
 
-/** A saved issue list view, as apps/mobile stores it. */
-export const IssueSavedView = Schema.Struct({
-  ...SavedViewIdentity.fields,
-  query: Schema.String,
-  state: IssueListState,
-  involvement: IssueInvolvement,
-  sort: IssueListSort,
-  labels: Schema.Array(Schema.String),
-  assignee: Schema.NullOr(
-    Schema.Struct({ login: Schema.String, name: Schema.NullOr(Schema.String) }),
-  ),
-});
-export type IssueSavedView = typeof IssueSavedView.Type;
-
 /** The Chats list's environment and project filters, as apps/mobile saves them. */
 const ThreadListFilters = Schema.Struct({
   environmentId: Schema.NullOr(EnvironmentId),
@@ -263,7 +245,6 @@ const Preferences = Schema.Struct({
   pullRequestListFilters: PullRequestListPreferences,
   pullRequestMergeMethod: Schema.NullOr(PullRequestMergeMethod),
   pullRequestSavedViews: Schema.Array(PullRequestSavedView),
-  issueSavedViews: Schema.Array(IssueSavedView),
   workingShelfEnabled: Schema.Boolean,
   boringSidebarEnabled: Schema.Boolean,
   useLastProjectForNewThreads: Schema.Boolean,
@@ -317,7 +298,6 @@ export const DEFAULT_PREFERENCES: Preferences = {
   pullRequestListFilters: { environmentId: null, controls: {} },
   pullRequestMergeMethod: null,
   pullRequestSavedViews: [],
-  issueSavedViews: [],
   workingShelfEnabled: true,
   boringSidebarEnabled: false,
   useLastProjectForNewThreads: true,
@@ -435,9 +415,6 @@ export function decodePreferences(raw: string | undefined): Preferences {
     pullRequestSavedViews: Array.isArray(record.pullRequestSavedViews)
       ? record.pullRequestSavedViews.filter(Schema.is(PullRequestSavedView))
       : DEFAULT_PREFERENCES.pullRequestSavedViews,
-    issueSavedViews: Array.isArray(record.issueSavedViews)
-      ? record.issueSavedViews.filter(Schema.is(IssueSavedView))
-      : DEFAULT_PREFERENCES.issueSavedViews,
     workingShelfEnabled: fieldOr(
       Schema.Boolean,
       record.workingShelfEnabled,

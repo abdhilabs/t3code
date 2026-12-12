@@ -99,7 +99,6 @@
     ["command"],
     "."
   ],
-  "9596ea2497ab3328": "Füge unter Einstellungen → Versionskontrolle & Issues ein Bitbucket-Token hinzu.",
   "6af062189346cfa1": [
     "Installiere die Origin CLI mit ",
     ["install"],
@@ -216,25 +215,6 @@
   "883d489d2c10e9c0": ["Für ", ["machine"], " angenommen"],
   "9438f05ee269d191": "Abgelehnt",
   "d507ee6caf81d7fd": "Geschlossen",
-  "cd1f04ec5213bc69": ["hat dies als ", ["reason"], " geschlossen"],
-  "37e7b53aa3d58048": "hat dies geschlossen",
-  "1dde5015333c008e": "hat dies wieder geöffnet",
-  "5e7879b0689aad4c": ["hat das Label ", ["label"], " hinzugefügt"],
-  "9ab86e201b2ca9e1": "hat ein Label hinzugefügt",
-  "37c363ef09a08a15": ["hat das Label ", ["label"], " entfernt"],
-  "01fbee32560fd36f": "hat ein Label entfernt",
-  "c014d27805c34e8e": ["hat ", ["person"], " zugewiesen"],
-  "6e23c5cd99081fc7": "hat jemanden zugewiesen",
-  "c07d95e14410bb8b": ["hat die Zuweisung von ", ["person"], " aufgehoben"],
-  "007d60ba5506e8a4": "hat eine Zuweisung aufgehoben",
-  "ed297ef8e7dfae31": ["hat dies in „", ["title"], "“ umbenannt"],
-  "64629676edaa5096": "hat dies umbenannt",
-  "701de6101d333379": ["hat hierauf aus ", ["source"], " verwiesen"],
-  "3a5a0fec59ad0d3d": "hat hierauf verwiesen",
-  "89925bf629ed0b61": ["hat dies nach ", ["state"], " verschoben"],
-  "1436d705d1050f37": "hat den Status geändert",
-  "1076a1951e6b3b7a": "Zum Schreiben in diesen Tracker ist die Schreibberechtigung für die Versionskontrolle nötig.",
-  "926484cbb3c88023": "Dieses Issue liegt außerhalb des Bereichs aller Projekte und ist hier daher schreibgeschützt.",
   "9cc3c721b0c8d818": "Noch nicht bekannt, ob er verknüpft ist",
   "e4a5c813644623b8": "Bereits verknüpft",
   "925784e5630d12ab": "Diese App ist nicht damit verbunden",
@@ -310,7 +290,6 @@
   "4d4fa2e9cff279f9": [["label"], " an"],
   "c3ebf54d06929c29": [["label"], " aus"],
   "b6bcd5a674924f68": "Pull Requests",
-  "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Nutzung",
   "a4656c0da1840e7b": [
     ["names"],
@@ -1127,168 +1106,6 @@
       {
         "one": ["Versucht, ", ["count"], " Review-Leitfaden zu lesen"],
         "other": ["Versucht, ", ["count"], " Review-Leitfäden zu lesen"]
-      }
-    ]
-  ],
-  "6ae4859c99e1fee6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Issues ", ["count"], "-mal aufgelistet"],
-        "other": ["Issues ", ["count"], "-mal aufgelistet"]
-      }
-    ]
-  ],
-  "9e3d155e5b7ce987": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], "-mal versucht, Issues aufzulisten"],
-        "other": [["count"], "-mal versucht, Issues aufzulisten"]
-      }
-    ]
-  ],
-  "684b8803fe7b6818": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Issue gelesen"],
-        "other": [["count"], " Issues gelesen"]
-      }
-    ]
-  ],
-  "fc262e20cab5e51e": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ", ["count"], " Issue zu lesen"],
-        "other": ["Versucht, ", ["count"], " Issues zu lesen"]
-      }
-    ]
-  ],
-  "f9955d07abaf893a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Issue erstellt"],
-        "other": [["count"], " Issues erstellt"]
-      }
-    ]
-  ],
-  "f375d8211721b817": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ", ["count"], " Issue zu erstellen"],
-        "other": ["Versucht, ", ["count"], " Issues zu erstellen"]
-      }
-    ]
-  ],
-  "3f367090db4eda5f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Issue kommentiert"],
-        "other": [["count"], " Issues kommentiert"]
-      }
-    ]
-  ],
-  "166b6715f3b3c17d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ", ["count"], " Issue zu kommentieren"],
-        "other": ["Versucht, ", ["count"], " Issues zu kommentieren"]
-      }
-    ]
-  ],
-  "fe624e918c303c7f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Status von ", ["count"], " Issue geändert"],
-        "other": ["Status von ", ["count"], " Issues geändert"]
-      }
-    ]
-  ],
-  "fe82450b252e9336": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, den Status von ", ["count"], " Issue zu ändern"],
-        "other": ["Versucht, den Status von ", ["count"], " Issues zu ändern"]
-      }
-    ]
-  ],
-  "20f346f2c784002c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Issue verknüpft"],
-        "other": [["count"], " Issues verknüpft"]
-      }
-    ]
-  ],
-  "24ad1bebc3d6d26c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ", ["count"], " Issue zu verknüpfen"],
-        "other": ["Versucht, ", ["count"], " Issues zu verknüpfen"]
-      }
-    ]
-  ],
-  "7422c8df2867398d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Verknüpfung von ", ["count"], " Issue aufgehoben"],
-        "other": ["Verknüpfung von ", ["count"], " Issues aufgehoben"]
-      }
-    ]
-  ],
-  "27a4488b496300ab": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, die Verknüpfung von ", ["count"], " Issue aufzuheben"],
-        "other": ["Versucht, die Verknüpfung von ", ["count"], " Issues aufzuheben"]
-      }
-    ]
-  ],
-  "6ce488aca787e6c3": "Verknüpfte Issues geprüft",
-  "85bc02790a389d5b": "Versucht, verknüpfte Issues zu prüfen",
-  "c5e8abebeb78e918": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Verknüpfte Issues ", ["count"], "-mal geprüft"],
-        "other": ["Verknüpfte Issues ", ["count"], "-mal geprüft"]
-      }
-    ]
-  ],
-  "3ba884d2d1a3bf41": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], "-mal versucht, verknüpfte Issues zu prüfen"],
-        "other": [["count"], "-mal versucht, verknüpfte Issues zu prüfen"]
       }
     ]
   ],
@@ -2656,7 +2473,6 @@
   "5ddfcfbf50681002": "Branch und Worktree",
   "5f4b5c713e83e97f": "Laufende Terminals",
   "cf8ae88059c0f90f": "Pull Request",
-  "aa9d6b9fc5e5238a": "Verknüpfte Issues",
   "f6ee86dff72ea9ff": "Anbieter",
   "bbb06b41a032f146": "Laufende Subagenten",
   "62d0b7045746d0a3": "Zeit und Status",
@@ -3380,30 +3196,6 @@
           ["branch"],
           "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
         ]
-      }
-    ]
-  ],
-  "12ebc88b678d7a97": "Issues dieses Hosts können noch nicht angezeigt werden.",
-  "bee6095ec0820dd2": "Nicht verbunden. Füge deinen persönlichen API-Schlüssel hinzu, um die Issues aufzulisten.",
-  "6c9e9697e0097edd": "Nicht verbunden. Füge dein API-Token hinzu, um die Issues aufzulisten.",
-  "15054a99a0bf2e22": "Die gespeicherten Anmeldedaten wurden abgelehnt.",
-  "d1b3f4aa69283c36": [
-    "Verbunden als ",
-    ["account"],
-    " · noch keine Projekte verknüpft. Verknüpfe eines mit einem Linear-Team, um seine Issues aufzulisten."
-  ],
-  "020ad88a80ac8aa5": [
-    "Verbunden als ",
-    ["account"],
-    " · noch keine Projekte verknüpft. Verknüpfe eines mit einem Jira-Projekt, um seine Issues aufzulisten."
-  ],
-  "38eeb45ad3f80152": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Verbunden als ", ["account"], " · ", ["count"], " Projekt verknüpft"],
-        "other": ["Verbunden als ", ["account"], " · ", ["count"], " Projekte verknüpft"]
       }
     ]
   ],
@@ -4263,118 +4055,6 @@
         "inProgress": "Pull Requests werden gesucht",
         "other": "Pull Requests werden gesucht",
         "stopped": "Suche nach Pull Requests beendet"
-      }
-    ]
-  ],
-  "4a5012f148aa9326": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Issues aufgelistet",
-        "declined": "Auflisten von Issues abgelehnt",
-        "failed": "Issues konnten nicht aufgelistet werden",
-        "inProgress": "Issues werden aufgelistet",
-        "other": "Issues werden aufgelistet",
-        "stopped": "Auflisten von Issues abgebrochen"
-      }
-    ]
-  ],
-  "0a1ce7036b8ea149": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Issue gelesen",
-        "declined": "Lesen eines Issues abgelehnt",
-        "failed": "Issue konnte nicht gelesen werden",
-        "inProgress": "Issue wird gelesen",
-        "other": "Issue wird gelesen",
-        "stopped": "Lesen eines Issues abgebrochen"
-      }
-    ]
-  ],
-  "9d414f1923a9d925": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Issue erstellt",
-        "declined": "Erstellen eines Issues abgelehnt",
-        "failed": "Issue konnte nicht erstellt werden",
-        "inProgress": "Issue wird erstellt",
-        "other": "Issue wird erstellt",
-        "stopped": "Erstellen eines Issues abgebrochen"
-      }
-    ]
-  ],
-  "6eb1047712a33b30": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Issue kommentiert",
-        "declined": "Kommentieren eines Issues abgelehnt",
-        "failed": "Issue konnte nicht kommentiert werden",
-        "inProgress": "Issue wird kommentiert",
-        "other": "Issue wird kommentiert",
-        "stopped": "Kommentieren eines Issues abgebrochen"
-      }
-    ]
-  ],
-  "f9e46e77b34f2fff": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Status eines Issues geändert",
-        "declined": "Ändern des Status eines Issues abgelehnt",
-        "failed": "Status eines Issues konnte nicht geändert werden",
-        "inProgress": "Status eines Issues wird geändert",
-        "other": "Status eines Issues wird geändert",
-        "stopped": "Ändern des Status eines Issues abgebrochen"
-      }
-    ]
-  ],
-  "347c1830c64f4364": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Issue verknüpft",
-        "declined": "Verknüpfen eines Issues abgelehnt",
-        "failed": "Issue konnte nicht verknüpft werden",
-        "inProgress": "Issue wird verknüpft",
-        "other": "Issue wird verknüpft",
-        "stopped": "Verknüpfen eines Issues abgebrochen"
-      }
-    ]
-  ],
-  "bed9563787e512f6": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Verknüpfung eines Issues aufgehoben",
-        "declined": "Aufheben der Verknüpfung eines Issues abgelehnt",
-        "failed": "Verknüpfung eines Issues konnte nicht aufgehoben werden",
-        "inProgress": "Verknüpfung eines Issues wird aufgehoben",
-        "other": "Verknüpfung eines Issues wird aufgehoben",
-        "stopped": "Aufheben der Verknüpfung eines Issues abgebrochen"
-      }
-    ]
-  ],
-  "a7e53d815b06c809": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Verknüpfte Issues geprüft",
-        "declined": "Prüfen verknüpfter Issues abgelehnt",
-        "failed": "Verknüpfte Issues konnten nicht geprüft werden",
-        "inProgress": "Verknüpfte Issues werden geprüft",
-        "other": "Verknüpfte Issues werden geprüft",
-        "stopped": "Prüfen verknüpfter Issues abgebrochen"
       }
     ]
   ],
@@ -5772,7 +5452,6 @@
   "a0617ef433010e57": "PR",
   "419f0d628cf40808": "Branch",
   "ade9e61c4ba82bd0": "Projekt",
-  "c58b93a7d1fc5b54": "Issue",
   "bbb46141e6b2842e": "ID oder Link",
   "b6696b946a92478c": [["name"], " (Setup, beim Erledigen)"],
   "28876a1af0f91aaf": [["name"], " (Setup)"],
@@ -5817,14 +5496,6 @@
   "38fde2d59c82c5f1": "Pull Request mergen",
   "22f467e9b33118ac": "CI-Logs lesen",
   "19a158e0e79f75a5": "CI erneut ausführen",
-  "c0ccdf04ac123a4d": "Issues auflisten",
-  "7ecbb6ac7c1ff728": "Ein Issue lesen",
-  "751a7c7e9d81ed38": "Ein Issue erstellen",
-  "73d61ab5913c6ed3": "Ein Issue kommentieren",
-  "412acd7029956ab1": "Status eines Issues ändern",
-  "565e362437d7ca22": "Ein Issue verknüpfen",
-  "05c2fd21900a554a": "Verknüpfung eines Issues aufheben",
-  "659c3e2a86becef7": "Verknüpfte Issues prüfen",
   "355f11d151598dc4": "Orchestrierungsfunktionen abrufen",
   "11cedd35683a1ec6": "Unteraufgabe delegieren",
   "0c5899baa4bdea45": "Status einer delegierten Aufgabe abrufen",
@@ -6722,7 +6393,6 @@
   "51ad61d5f3c5a30e": [["source"], "-Repository"],
   "50202720d8a9c7b6": "Von einer Remote-URL klonen",
   "65c0e1f3e7dcdb5e": [["source"], " klonen ", ["hint"]],
-  "7de91e99c8908488": "Öffne Einstellungen -> Versionskontrolle & Issues, um diesen Anbieter zu konfigurieren.",
   "98192642bb3e48bc": "Quellen",
   "caa7eab3d2b45bf3": [["environment"], " ist nicht verbunden."],
   "8f9283941fb0dbdb": "Die ausgewählte Umgebung ist nicht verbunden.",
@@ -6749,7 +6419,6 @@
   "a98430e73239726f": "Projekt hinzufügen",
   "5e80a98bcdfca4b7": "WSL-Ordner öffnen",
   "62b66356b58cb841": "Pull Requests öffnen",
-  "6e63446be265174c": "Issues öffnen",
   "c239ef746faef305": "TriCode in einer anderen App verwenden (MCP)",
   "c4a57796810f295b": "Workflows öffnen",
   "cb786d50180baabf": "Nutzung öffnen",
@@ -7278,11 +6947,6 @@
     ["branch"],
     " weiter."
   ],
-  "78506b3d25672be9": "Anbieterstatus nicht verfügbar. Öffne Einstellungen -> Versionskontrolle & Issues und suche erneut.",
-  "3dba95e1ca31e303": [
-    ["provider"],
-    " ist nicht authentifiziert. Öffne Einstellungen -> Versionskontrolle & Issues für eine Einrichtungsanleitung."
-  ],
   "3166aac59e03e6b1": "Änderungen committen",
   "0d2abe793e7a4c71": "Prüfe und bestätige deinen Commit. Lass die Nachricht leer, um eine automatisch zu erzeugen.",
   "c1899370994a56c8": "Anbieter",
@@ -7797,51 +7461,15 @@
   "f8eb9982a2ef2897": "Eine Ansicht öffnen",
   "15c3625e1fb38d6f": "Tabs nach links scrollen",
   "9d797b98df95cd23": "Tabs nach rechts scrollen",
-  "cf0a17d6b4b901cd": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Gespeicherte Issue-Ansichten",
-        "pullRequest": "Gespeicherte Pull-Request-Ansichten"
-      }
-    ]
-  ],
-  "faa750474945192c": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Issue-Ansichten konnten nicht gespeichert werden",
-        "pullRequest": "PR-Ansichten konnten nicht gespeichert werden"
-      }
-    ]
-  ],
+  "a691adfa4d7553b6": "Gespeicherte Pull-Request-Ansichten",
+  "16ff9de01648a2ab": "PR-Ansichten konnten nicht gespeichert werden",
   "6cf8e3fc407b9cd7": "Der lokale Speicher ist nicht verfügbar oder voll. Versuche es erneut, nachdem du Platz freigegeben oder Speicher erlaubt hast.",
   "58c9fc072b6ec7bd": "Diese gespeicherte Ansicht wurde entfernt",
   "014ce9d78c4cf59d": "Dein Name wurde beibehalten. Speichere ihn als neue Ansicht oder brich ab.",
   "d56ee365797fccd0": "Ansichten",
   "05ab80fdd16c028c": "Geänderte Ansicht",
-  "9970a739c4907e43": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Issue-Ansicht umbenennen",
-        "pullRequest": "PR-Ansicht umbenennen"
-      }
-    ]
-  ],
-  "3ddb2a7139c59fb9": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Issue-Ansicht speichern",
-        "pullRequest": "PR-Ansicht speichern"
-      }
-    ]
-  ],
+  "3a96a5d9480699c9": "PR-Ansicht umbenennen",
+  "b7a060d12fa4adf6": "PR-Ansicht speichern",
   "3392a38671707f35": "Aktuelle Ansicht speichern…",
   "7f83c202ed65ec81": "Gespeicherte Ansicht aktualisieren",
   "312bd60d71430ff8": "Ansicht umbenennen…",
@@ -10446,8 +10074,6 @@
   "7635dd64bbbe10ec": "Automatisierung öffnen",
   "6f0e108a57a89d78": "Pull Requests nicht verfügbar",
   "41a63028636d3638": "Aktualisiere den T3-Code-Server dieser Umgebung, um Pull Requests zu durchsuchen.",
-  "9d4dd7d1d3c2c1bf": "Issues nicht verfügbar",
-  "c9036646186708d6": "Aktualisiere den T3-Code-Server dieser Umgebung, um Issues zu durchsuchen.",
   "d11234c744676a1e": [["label"], " anzeigen"],
   "993dcd04611f9571": "Sicher speichern",
   "c4e024a0269050de": ["Nebenchat „", ["title"], "“ löschen?"],
@@ -10589,7 +10215,6 @@
     },
     " weitere anzeigen"
   ],
-  "35e3215e8ad8e268": ["Issue ", ["key"], ": ", ["title"]],
   "0d98ad687ea383e8": [
     [
       "count",
@@ -10600,7 +10225,6 @@
       }
     ]
   ],
-  "0d10fae8b000d03a": ["Zugewiesene Personen: ", ["names"]],
   "42f634397f3960aa": "In Thread-Details anzeigen",
   "e3738ef0423ddfe7": "Auf Standard zurücksetzen",
   "6db1a671fe0d556c": "Rechnerauslastung",
@@ -12806,16 +12430,7 @@
   "c82c2e3732669c2f": "Angehängte Dateien dürfen insgesamt bis zu 10 MB pro Nachricht groß sein.",
   "b8fa79bd3694a4d5": "Diese Datei kann nicht angehängt werden. Bilder müssen PNG, JPEG, GIF oder WebP sein.",
   "4ac4425e9c5460e8": "Dieses Element konnte nicht geladen werden.",
-  "bbb158c9f8808458": "Der Kommentar konnte nicht gepostet werden",
-  "c0a2d58ea50122a3": "Der Tracker hat es abgelehnt.",
-  "687d9e0b04e5d23e": "Kommentar hinzufügen",
   "c28af7f82321f337": "Kommentar hinterlassen",
-  "39e1686dc3a77742": "Interne Notiz",
-  "bd9638c8c6126488": "Dem Kunden antworten",
-  "6a66deb361123960": "Kommentar wird gepostet",
-  "75a44bdd14d5f8f2": "Kommentieren",
-  "ccb1bd8c7385aa66": "Issue wird geladen",
-  "30eb15110eddb5cc": ["Auf ", ["provider"], " öffnen"],
   "97881b6cf193fcf7": [
     "eröffnet ",
     {
@@ -12823,86 +12438,21 @@
       "v": "v"
     }
   ],
-  "9c72f7f55c53e29b": [
-    "geschlossen ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "166e4903e8ae7b37": "Labels",
-  "cdac45c7efe1cfcc": "keine",
-  "115e0df4e8da2704": "Zugewiesene Personen",
-  "7dd58ad67a6de5ba": "niemand",
-  "e82721605094f507": "Labels konnten nicht geändert werden",
-  "4fcbe53002c54c39": "Zugewiesene Personen konnten nicht geändert werden",
-  "320bac1830ec4217": "Ältere Kommentare konnten nicht gelesen werden",
-  "f0f60d747f7bcd07": "Das Issue konnte nicht aktualisiert werden",
-  "2e281fa90f45f417": "Der Status konnte nicht geändert werden",
   "62f63229f663a83d": "Labels ändern",
   "dd633616606eb095": "Labels durchsuchen",
-  "ae9c59703747ef5b": "Dieser Tracker hat keine Labels.",
   "dc0bf5383edd3960": "Kein Label passt dazu.",
   "e772edf928e3cf7f": "Die Labels konnten nicht gelesen werden.",
-  "d195950285932ca0": "Es gibt mehr Labels, als hier aufgeführt sind.",
-  "7824baff79b90504": "Angewendet",
-  "9018947918c188ee": "Zugewiesene Personen ändern",
-  "fc859072a76ba3d6": "Personen suchen",
-  "8dabcdb67e306bd5": "Hier kann niemand zugewiesen werden.",
-  "863056f6e3edfd60": "Niemand passt dazu.",
-  "07e4b3fa9dab4118": "Die Personen konnten nicht gelesen werden.",
-  "f68c98020a1dcb99": "Es gibt mehr Personen, als hier aufgeführt sind.",
-  "44f66a3d0b227aa6": "Zugewiesen",
-  "483ba9a20f8226cc": "Dieses Issue konnte nicht geladen werden",
-  "49e9fd60a80f16b4": ["Issue-Status, ", ["state"]],
-  "03d3f7ee253e43a3": [["issue"], " auf ", ["provider"], " öffnen"],
-  "a246ca71ed45239b": "Issue aktualisieren",
-  "920a5aff23fb3601": "Dieses Issue konnte nicht aktualisiert werden",
-  "3ae8121f7b01bef0": "Issue-Titel",
   "133d7c7d7e275e56": "Titel bearbeiten",
   "92e0c20d16914811": "Labels",
-  "ceb04aa7bec4922a": "Zum Ändern von Labels ist Triage-Zugriff auf diesen Tracker nötig.",
-  "d37430d49c7b81e2": "Zugewiesene Personen",
-  "6c153c606975ca7d": "Zum Ändern zugewiesener Personen ist Triage-Zugriff auf diesen Tracker nötig.",
   "43fd78982dfdb01f": "Beschreibung",
   "5409427d66947407": "Beschreibung bearbeiten",
   "0b1272e86761a7d9": "_Keine Beschreibung angegeben._",
-  "7a35b2050efbd057": ["Aktivität (", ["count"], ")"],
-  "7bab2b82defa0500": "Du kannst hier nicht kommentieren.",
-  "516def6f5a881e00": "Schließt dieses Issue",
   "fd93f4720ff70aaf": "Keine",
-  "b6a29fff7c7c0808": "Niemand",
-  "54420465784bb1bd": "Ältere Kommentare laden",
-  "a315f1af55e1949b": "Kommentare konnten nicht geladen werden.",
-  "9d82ebf35bfb4043": "Hier ist noch nichts passiert.",
-  "72676bb6ee0259c2": "Status",
   "b41dac24853bef0c": "Beteiligung",
-  "5bcb1854d06fdb27": [["hidden"], " ausgeblendet"],
   "e339f34bb2e4ad66": "Beliebig",
-  "2b234896c0ffea22": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Label"],
-        "other": [["count"], " Labels"]
-      }
-    ]
-  ],
-  "c6cd4fa0f73cfbee": "Beliebig",
   "74f2a3cac928b01b": "Alle anzeigen",
-  "012b7628608bc604": "Keine passenden Projekte.",
   "af7eb4f9c7f0f575": "Filter",
-  "08247dd39b0c85ff": "Zugewiesene Person",
-  "5cad5a7879c8d38c": "Keine Labels gefunden",
-  "74452d03a978e159": "Die Labels konnten nicht gelesen werden",
-  "d5f1d840bc1cacf6": "Es gibt mehr Labels, als hier aufgeführt sind.",
-  "309a68dc21af399d": "Beliebig",
-  "4dc86e84bb5ece63": "Die Personen konnten nicht gelesen werden",
-  "4103b6b8e0ff3f46": "Es gibt mehr Personen, als hier aufgeführt sind.",
-  "85da5e5141fa2893": "Die Verknüpfung des Issues konnte nicht aufgehoben werden",
-  "8b025c5face1b204": "Das Issue konnte nicht verknüpft werden",
-  "6d96e652810e6b8d": "Der Server hat es abgelehnt.",
   "ce21db997b2c55f4": [
     [
       "count",
@@ -12915,52 +12465,7 @@
   ],
   "7f77eca3a806c5db": "Verknüpfte Threads",
   "06c4e05725e70fdf": [["label"], ". In der Befehlspalette suchen."],
-  "1d1268c1a332a292": "Verknüpfung mit diesem Thread aufheben",
-  "882a7614e3caa566": "Mit diesem Thread verknüpfen",
-  "bdb2f1444e74c895": "Issue mit einem Thread verknüpfen",
-  "0b5fd614f5e2d41c": "Offen",
-  "aafd11c2573b140b": "Geschlossen",
-  "80934a4c6acdae70": "Alle",
-  "c2e2e420465925fb": "Alle Personen",
-  "f73cafb0c66c7b0e": "Mir zugewiesen",
-  "ad695bcabf50c396": "Von mir eröffnet",
-  "8da8a448c6efc2b2": "Erwähnt mich",
   "29d8b88c443dab1f": "Kürzlich aktualisiert",
-  "b09ad1ea73a1d76c": "Neueste",
-  "ee07a37a7d4fa36f": "Die nächste Seite konnte nicht geladen werden.",
-  "2efc3a752cd1f1d3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Projekt"],
-        "other": [["count"], " Projekte"]
-      }
-    ]
-  ],
-  "66f919cd9fe92841": "Dieser Tracker kann gerade nicht gelesen werden.",
-  "487e4bdd845ad99f": "Issue-Pfad",
-  "d1e2a4e443e39c86": "Wähle zuerst ein Issue aus",
-  "e680f3baa388d993": "Issues durchsuchen",
-  "259ecde6f0782070": "Issues sortieren",
-  "690ededdfdb226e2": "Sortieren",
-  "05853523f71247da": "Nach Tracker filtern",
-  "bae60e3f04d27020": "Issues aktualisieren",
-  "df23678c28c56593": "Alle Projekte sind ausgeblendet",
-  "2ccf231996dc89c2": "Keine Tracker zum Lesen",
-  "ffdb63a22901a1fa": "Füge ein Projekt hinzu, dessen Remote bei einem unterstützten Tracker liegt.",
-  "bde6b3c04b760b43": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Die geladenen Issues werden angezeigt."
-  ],
-  "952ef13679903db1": "Nichts passt dazu.",
-  "50d0eefcbc70f840": "Keine Issues mit diesen Filtern.",
-  "c9cae7bac5f42342": "Mehr laden",
-  "54f59582f641cbaf": "Issues",
-  "5e187b57c02408b8": "Mir zugewiesene Issues",
   "d10b9053652c352a": "App",
   "e97ae06dbdd1bb66": "Zugriff",
   "11940688ec3a7047": "Verbinden",
@@ -14486,7 +13991,6 @@
   ],
   "17d60a07476eb42f": "Reviewer",
   "ab8222ce9132da09": "Beschreibung",
-  "6c14b6f2efbf820c": "Prüfe das Modell für den Review-Leitfaden unter Einstellungen → Versionskontrolle & Issues.",
   "0ca61af04ea4ec60": "Die Änderung wird gelesen...",
   "8ef41b4800721c82": "Review-Leitfaden wird geschrieben",
   "0c73e4c861a65a24": "Noch kein Review-Leitfaden",
@@ -15315,7 +14819,6 @@
   "15a560968264b0ed": "Öffnen",
   "a4e0e1e0bad3dcd8": "Keine verknüpften Pull Requests",
   "973b668999e33451": "Pull Requests, die der Agent aus diesem Thread öffnet, landen hier. Verknüpfe selbst einen über URL oder Nummer.",
-  "24303a7d08e18647": "Issues",
   "c90f05b0ffda7189": [
     "synchronisiert",
     " ",
@@ -15993,7 +15496,16 @@
   "e05df18a60c4310e": "Gemeinsame Richtlinie",
   "1a242d5421628927": "Steuert, ob Hintergrundarbeit laufen darf, nachdem ein abonniertes Intervall ausgelöst wurde.",
   "77fdf9a4e5c0285d": "Status der Remote-Branches im Hintergrund aktualisieren.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "Sekunde", "other": "Sekunden" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Sekunde",
+        "other": "Sekunden"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall für Anbieterzustand",
   "bae66b38e31db722": "Verfügbarkeit, Versionen und Anmeldestatus der Anbieter aktualisieren. Aktualisierungen des Modellkatalogs folgen den Update-Prüfungen der Anbieter.",
   "4105164e21ea3baf": "Energiemonitor des Hosts",
@@ -17374,27 +16886,6 @@
   ],
   "e913ae62f3907911": "Du wirst von den zugehörigen Websites abgemeldet. Server-Browser-Tabs in diesem Profil werden sofort geschlossen.",
   "7a4464dfc6c856e5": "Daten löschen",
-  "a7c420e54506ca34": "Issue-Tracker",
-  "6098c24bf1ab71d1": "Issue-Tracker konnten nicht geladen werden",
-  "81166a3a6d78cf1e": ["Gib zuerst ", ["field"], " ein."],
-  "0d38cd39d91bbb34": ["Details zu ", ["tracker"], " ein-/ausblenden"],
-  "97b38194c60f3fc7": [["tracker"], " trennen"],
-  "0aa4351f9b03a0f4": [
-    "Wähle für jedes Projekt ein oder mehrere ",
-    ["scope"],
-    "s in ",
-    ["tracker"],
-    ". Ihre Issues erscheinen neben denen des Repositorys, und Agenten legen neue Issues im ersten an, sofern kein anderes verlangt wird."
-  ],
-  "15c195c21d74e854": [["tracker"], " ", ["scope"], " für ", ["project"]],
-  "08cbda46f4044edb": "Nicht zugeordnet",
-  "de1ce76602af2a2d": "Weiteres Konto",
-  "27bc969b35a90c51": ["Verbinde einen zweiten ", ["tracker"], "-Workspace oder -Nutzer."],
-  "88800e359e197493": ["Für das neue ", ["tracker"], "-Konto."],
-  "a2d95d39d3398bda": "Anmeldedaten abgelehnt",
-  "9eae463720500113": "Auf dem Server gespeichert.",
-  "b6e27ab2537ef874": "Erstellen",
-  "6d8e4ebc889bace9": "Konto hinzufügen",
   "efcff280a5c896b4": "Alle Bedingungen löschen",
   "f9acaf4dcbd2ad74": "Bedingung entfernen",
   "5e4f65d543e41b85": "Gruppe und ihre Bedingungen entfernen",
@@ -21127,14 +20618,12 @@
   "6cc80e231e32f6d3": "Tastenkürzel",
   "c1d65ff684515b18": "Geplante Aufgaben",
   "6d094f19f872ffda": "Tools",
-  "d539069ef50b4453": "Versionskontrolle & Issues",
   "e3c934558953f8ae": "Freigabe & Zugriff",
   "cb42df13dee0dc91": "Geheimnisse",
   "bc8eac5a8919c85d": "Wartung",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "Info",
   "c9fdb65e43b1029c": "Spracheingabe",
-  "b9bb3d505fb6423f": "Versionskontrolle & Issues",
   "b5833e5aa46f8faa": "Freigabe & Zugriff",
   "aba29d437ae25c42": "Präferenzen",
   "6eefc4a4a2fea182": "Code",
@@ -21165,7 +20654,6 @@
   "a85e5014889a9732": "breit volle breite spalte layout nachrichten eingabefeld monitor",
   "43641551d79f7e37": "breit volle breite inline seite rendern diagramm dashboard artefakt zentriert",
   "817c75fd131771b6": "anpassen anzeigen ausblenden panel karte umgebung editor skripte branch pull request git änderungen server automatisierungen herkunft nutzung limits 5 stunden wöchentlich kontingent tokens kontextfenster",
-  "b5c67211f1634ede": "anpassen layout seitenleiste thread zeile karte branch worktree umgebung rechner projekt pull request issues terminals agenten ausblenden verschieben",
   "a9c3ac6e1ee4a822": "reasoning aufwand denken balken grafik wort bezeichnung stufe eingabefeld",
   "d588ba32a73e7116": "latex tex katex gleichungen formeln markdown",
   "083607c9731cf2e5": "dev nightly latest kanal artwork badge bezeichnung ausblenden keine",
@@ -21177,7 +20665,6 @@
   "a21b972592cbd8b3": "typografie text graustufen kantenglättung macos dünn",
   "11d55d2e33a6a8b3": "lange zeilen codeblöcke diffs dateivorschauen umbruch",
   "c545435b9a68df44": "gleiche repositorys zusammenfassen umgebungen seitenleiste",
-  "39194bef4bf64ce3": "ausblenden anzeigen Seitenleiste Tabs Pull Requests Issues Nutzung",
   "097214df6550b5b2": "projekte sortieren seitenleiste manuell erstellt zuletzt",
   "f1057208d1899124": "zurückstellen vorlagen zeiten später heute abend morgen nächste woche erinnern",
   "79cc709a153be9b7": "nutzung kontingent rate limit zurücksetzen aufwecken wiederherstellen fortsetzen",
@@ -21301,7 +20788,6 @@
   "c20dc0afc7217fec": "automatisch pullen standard-branch aktueller checkout fast forward upstream",
   "28245cf117e2dba3": "Standard-Merge-Methode",
   "05687ad16a38bd2d": "pull request merge squash rebase zuletzt gewählt",
-  "8741aa00df2aae1a": "linear jira issues tracker team api-schlüssel verbinden zuordnen projekt",
   "c3b53d05717c10dd": "Versionskontrolle",
   "21eb8942d936fa12": "Git-Fetch-Intervall",
   "ae890328c0aa7f00": "automatisch remote branch aktualisieren hintergrund zugangsdaten sicherheitsschlüssel sekunden aus",
@@ -21529,17 +21015,6 @@
   "615d2fdc0a93bb24": "Aufgeweckt",
   "3289313a9cc92802": "Fertig",
   "915c92ecde05b381": "Ausstehend",
-  "231c9f85d96ddef0": ["Issue ", ["key"], ": ", ["title"], ", ", ["state"]],
-  "aa39617918698ec0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " verknüpftes Issue"],
-        "other": [["count"], " verknüpfte Issues"]
-      }
-    ]
-  ],
   "5d951bbad16901a1": "Angeheftet",
   "c44f94c59e5d5430": [
     [
@@ -23364,11 +22839,6 @@
   "59cd571af059f811": "Browser-URL kopieren",
   "c0f31b9d40b4aa85": "Browser-URL kopiert",
   "d5b4e63a37c269b0": "Browser-URL konnte nicht kopiert werden",
-  "b05ae817465ddd3d": "Die Zwischenablage-API ist beim Kopieren des Issue-Links nicht verfügbar.",
-  "8b6b2e00da0850df": "Issue-Link konnte nicht in die Zwischenablage kopiert werden.",
-  "00db45070352eb0e": "Issue-Link kopieren",
-  "c1239f4991e5cfc4": "Issue-Link kopiert",
-  "6e4585dde54a2de5": "Issue-Link konnte nicht kopiert werden",
   "05194d9cc16021dc": "Die Zwischenablage-API ist beim Kopieren des Ordnerpfads nicht verfügbar.",
   "d5e3da8fe4351191": "Ordnerpfad konnte nicht in die Zwischenablage kopiert werden.",
   "bffc0568e5a8a02f": "Ordnerpfad kopieren",
@@ -23491,5 +22961,16 @@
   "55c6d7d31f776df7": ["commit ", ["revision"], " · ", ["age"]],
   "f04cb1c987261e88": "Nicht committet",
   "5b31cd902bf73922": "Projektdokumente konnten nicht aktualisiert werden. Prüfe die Verbindung und versuche es erneut.",
-  "1c3d35c9cd41161c": ["Projektdokumente für ", ["project"]]
+  "1c3d35c9cd41161c": ["Projektdokumente für ", ["project"]],
+  "1082e50815c2f808": "Füge unter Einstellungen → Quellcodeverwaltung ein Bitbucket-Token hinzu.",
+  "53f4d20c14f27f14": "Öffne Einstellungen -> Quellcodeverwaltung, um diesen Anbieter zu konfigurieren.",
+  "1c4306870b6588af": "Anbieterstatus nicht verfügbar. Öffne Einstellungen -> Quellcodeverwaltung und suche erneut.",
+  "a081a662e44f0b88": [
+    ["provider"],
+    " ist nicht authentifiziert. Öffne Einstellungen -> Quellcodeverwaltung für Einrichtungshinweise."
+  ],
+  "8c37cb9ddd549481": "Prüfe das Modell für den Review-Leitfaden unter Einstellungen → Quellcodeverwaltung.",
+  "1ff24ae651d26956": "Quellcodeverwaltung",
+  "c99cb2f031511147": "customize layout sidebar thread row card line branch worktree environment machine project pull request terminals agents hide move",
+  "6c143d2c8b198cf2": "hide show sidebar tabs pull requests usage"
 }

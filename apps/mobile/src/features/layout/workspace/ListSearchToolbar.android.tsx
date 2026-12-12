@@ -12,7 +12,7 @@ import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "./WorkspaceTa
 import type { PullRequestFilterMenu } from "../../pull-requests/PullRequestListFilters";
 import { openSettings } from "../../settings/settings-navigation";
 
-/** Pull request and issue search share the thread list's Android header. */
+/** Pull request search shares the thread list's Android header. */
 export function ListSearchToolbar(props: {
   readonly tab: SharedSlotTab;
   readonly filters?: PullRequestFilterMenu | null;
@@ -70,7 +70,7 @@ export function ListSearchToolbar(props: {
       search={{
         value: tab.query,
         onChangeText: (query) => dispatch({ type: "query", tab: section, query }),
-        placeholder: section === "issues" ? gt`Search issues` : gt`Search pull requests`,
+        placeholder: gt`Search pull requests`,
         active: searching,
         onOpen: openSearch,
         onClose: closeSearch,
@@ -79,7 +79,7 @@ export function ListSearchToolbar(props: {
         filters
           ? [
               {
-                title: section === "issues" ? gt`Filter issues` : gt`Filter pull requests`,
+                title: gt`Filter pull requests`,
                 icon: filters.customized
                   ? "line.3.horizontal.decrease.circle.fill"
                   : "line.3.horizontal.decrease.circle",

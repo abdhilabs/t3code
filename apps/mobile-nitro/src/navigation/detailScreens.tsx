@@ -9,10 +9,6 @@ import { ThreadAttachmentScreen } from "../features/files/AttachmentScreen.tsx";
 import { ImagePreviewScreen } from "../features/files/FilePreviews.tsx";
 import { ThreadFileScreen } from "../features/files/FileScreen.tsx";
 import { ThreadFilesScreen } from "../features/files/FilesScreen.tsx";
-import { IssueEditScreen } from "../features/issues/IssueEditScreen.tsx";
-import { IssueFilterSearchScreen } from "../features/issues/IssueFilterSearchScreen.tsx";
-import { IssueAssigneesScreen, IssueLabelsScreen } from "../features/issues/IssuePickerScreens.tsx";
-import { IssueScreen } from "../features/issues/IssueScreen.tsx";
 import { NewChatBranchScreen } from "../features/newChat/NewChatBranchScreen.tsx";
 import { NewChatEnvironmentScreen } from "../features/newChat/NewChatEnvironmentScreen.tsx";
 import { NewChatProjectScreen } from "../features/newChat/NewChatProjectScreen.tsx";
@@ -64,7 +60,7 @@ function StandaloneWorkflowsScreen() {
 }
 const DetailStack = createStackNavigator<DetailRoutes>();
 
-/** Shared detail screens pushed onto any tab stack (Chats, PRs, Issues, and Settings overflow). */
+/** Shared detail screens pushed onto any tab stack (Chats, PRs, and Settings overflow). */
 export function detailScreens(m: MessageResolver) {
   return (
     <>
@@ -334,41 +330,6 @@ export function detailScreens(m: MessageResolver) {
         component={LinkedThreadScreen}
         options={({ route }) => ({
           title: route.params.title ?? m(msg`Thread on ${{ label: route.params.label }}`),
-        })}
-      />
-      <DetailStack.Screen
-        name="Issue"
-        component={IssueScreen}
-        getId={({ params }) =>
-          `${params.environmentId}:${params.projectId}:${params.tracker}:${params.host ?? ""}:${params.scope}:${params.issueKey}`
-        }
-        options={({ route }) => ({ title: route.params.title })}
-      />
-      <DetailStack.Screen
-        name="IssueEdit"
-        component={IssueEditScreen}
-        options={({ route }) => ({
-          title: route.params.field === "title" ? m(msg("Edit title")) : m(msg("Edit description")),
-        })}
-      />
-      <DetailStack.Screen
-        name="IssueLabels"
-        component={IssueLabelsScreen}
-        options={{ title: m(msg("Labels")) }}
-      />
-      <DetailStack.Screen
-        name="IssueAssignees"
-        component={IssueAssigneesScreen}
-        options={{ title: m(msg("Assignees")) }}
-      />
-      <DetailStack.Screen
-        name="IssueFilterSearch"
-        component={IssueFilterSearchScreen}
-        options={({ route }) => ({
-          title:
-            route.params.kind === "labels"
-              ? m(msg("Filter by label"))
-              : m(msg("Filter by assignee")),
         })}
       />
       <DetailStack.Screen

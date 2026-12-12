@@ -60,7 +60,6 @@ import {
 
 import { cn } from "~/lib/utils";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
-import { IssueGlyph } from "../issue/issuePresentation";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import {
   DEFAULT_SIDEBAR_ROW_LAYOUT,
@@ -852,7 +851,6 @@ const ITEM_ICONS: Record<Exclude<SidebarRowItemId, "spacer">, typeof TypeIcon> =
   terminals: TerminalIcon,
   subagents: BotIcon,
   pullRequest: PullRequestGlyph.pullRequest,
-  issues: IssueGlyph.issue,
   agents: CpuIcon,
   time: ClockIcon,
 };

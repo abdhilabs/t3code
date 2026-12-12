@@ -1,5 +1,4 @@
 import {
-  workflowReferenceIssue,
   workflowReferenceLabel,
   workflowReferencePullRequest,
   workflowReferenceThreadId,
@@ -46,19 +45,6 @@ export function useWorkflowSubjectOpener(environmentId: EnvironmentId) {
   const threadTarget = useWorkflowThreadTarget(environmentId);
   return (subject: WorkflowRunSubject): (() => void) | null => {
     const title = subject.title === "" ? workflowReferenceLabel(subject) : subject.title;
-    const issue = workflowReferenceIssue(subject);
-    if (issue !== null) {
-      return () =>
-        navigation.push("Issue", {
-          environmentId,
-          projectId: issue.projectId,
-          tracker: issue.tracker,
-          ...(issue.host === undefined ? {} : { host: issue.host }),
-          scope: issue.scope,
-          issueKey: issue.key,
-          title,
-        });
-    }
     const pullRequest = workflowReferencePullRequest(subject);
     if (pullRequest !== null) {
       return () =>

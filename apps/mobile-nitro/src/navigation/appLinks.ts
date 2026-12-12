@@ -3,7 +3,7 @@ import type { ServerSettingsPage, SettingsRoutes } from "../routes.ts";
 
 /**
  * Where a link opens. apps/mobile's paths (Stack.tsx), mapped onto Nitro's tabs: threads and
- * workflow runs in Chats, pull requests and issues in PRs, settings pages in Settings.
+ * workflow runs in Chats, pull requests in PRs, settings pages in Settings.
  */
 export type AppLink =
   | { readonly kind: "chats" }
@@ -71,15 +71,6 @@ export type AppLink =
       readonly number: number;
       readonly host?: string;
     }
-  | {
-      readonly kind: "issue";
-      readonly environmentId: string;
-      readonly projectId: string;
-      readonly tracker: string;
-      readonly scope: string;
-      readonly issueKey: string;
-      readonly host?: string;
-    }
   | { readonly kind: "settings"; readonly screen: SettingsLinkScreen };
 
 export type SettingsLinkScreen =
@@ -104,7 +95,6 @@ export type SettingsLinkScreen =
         | "LicenseDetail"
         | "OverflowChats"
         | "OverflowPullRequests"
-        | "OverflowIssues"
         | "OverflowUsage"
       >;
     };
@@ -292,14 +282,6 @@ export function parseAppLink(href: string): AppLink | null {
         return null;
       return withHost(
         { kind: "pull-request" as const, environmentId, projectId, repository, number },
-        host,
-      );
-    }
-    case "issues": {
-      const [environmentId, projectId, tracker, scope, issueKey] = segments.slice(1, 6).map(decode);
-      if (!environmentId || !projectId || !tracker || !scope || !issueKey) return null;
-      return withHost(
-        { kind: "issue" as const, environmentId, projectId, tracker, scope, issueKey },
         host,
       );
     }

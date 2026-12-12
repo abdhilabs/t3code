@@ -1,6 +1,5 @@
 import * as Schema from "effect/Schema";
 
-import { IssueRef } from "./issue.ts";
 import { PullRequestRef } from "./pullRequest.ts";
 
 export const WorkflowRunStatus = Schema.Literals([
@@ -16,7 +15,7 @@ export const WorkflowRunStatus = Schema.Literals([
 export type WorkflowRunStatus = typeof WorkflowRunStatus.Type;
 
 /**
- * The one thing a run is about, as the workflow declared it: an issue, a pull request, a thread
+ * The one thing a run is about, as the workflow declared it: a pull request, a thread
  * or a web address. Its `kind`, `key` and `address` read as a `WorkflowRunReference`'s.
  */
 export const WorkflowRunSubject = Schema.Struct({
@@ -309,12 +308,11 @@ export const WorkflowRunsSubscribeInput = Schema.Struct({
 export const WorkflowRunGetInput = Schema.Struct({ runId: Schema.String });
 
 /**
- * Runs whose subject is at the web address `subject`, or is the `issue` or `pullRequest` given:
+ * Runs whose subject is at the web address `subject`, or is the `pullRequest` given:
  * a listing and an item's own view do not always write one item's address the same way.
  */
 export const WorkflowRunsAboutInput = Schema.Struct({
   subject: Schema.String,
-  issue: Schema.optionalKey(IssueRef),
   pullRequest: Schema.optionalKey(PullRequestRef),
 });
 export type WorkflowRunsAboutInput = typeof WorkflowRunsAboutInput.Type;
@@ -326,7 +324,7 @@ export const WorkflowRunsAbout = Schema.Struct({
 export type WorkflowRunsAbout = typeof WorkflowRunsAbout.Type;
 
 /**
- * Something a run touched: an issue, a pull request, or a kind added later. `kind` is open, so a
+ * Something a run touched: a pull request or a kind added later. `kind` is open, so a
  * client shows a kind it does not know by its title and `url`. `key` is the thing's identity in
  * its kind; `address` is whatever that kind needs to open it.
  */
@@ -341,16 +339,14 @@ export const WorkflowRunReference = Schema.Struct({
 export type WorkflowRunReference = typeof WorkflowRunReference.Type;
 
 /**
- * The kinds of reference runs record today. `address` is an `IssueRef`, a `PullRequestRef`,
+ * The kinds of reference runs record today. `address` is a `PullRequestRef`,
  * `{ threadId }` or `{ url }`.
  */
 export const WorkflowReferenceKind = {
-  issue: "issue",
   pullRequest: "pullRequest",
   thread: "thread",
   url: "url",
 } as const;
-export const WorkflowIssueAddress = IssueRef;
 export const WorkflowPullRequestAddress = PullRequestRef;
 
 /** One run with its steps, in the order they started, and what it touched. */

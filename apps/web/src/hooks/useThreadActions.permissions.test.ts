@@ -473,9 +473,9 @@ describe("thread action permissions", () => {
       },
     ]);
     const sideChatRef = scopeThreadRef(secondary, sideChatId);
-    setThreadDetailsExpanded(sideChatRef, "issues", true);
+    setThreadDetailsExpanded(sideChatRef, "pullRequests", true);
     await expectWorktreeDelete("removed");
-    expect(readThreadDetailsExpanded(sideChatRef, "issues")).toBe(false);
+    expect(readThreadDetailsExpanded(sideChatRef, "pullRequests")).toBe(false);
   });
 
   it("offers to delete the worktree when idle subagents are omitted from the shell, and keeps it if family lookup fails", async () => {

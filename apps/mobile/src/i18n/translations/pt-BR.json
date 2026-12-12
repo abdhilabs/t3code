@@ -3,7 +3,6 @@
   "ff043b6f11a3c75e": "Este arquivo é grande demais para a prévia.",
   "1cddd78588e82fc5": "Chats",
   "b6bcd5a674924f68": "Pull requests",
-  "fa6d4078ba835d1f": "Issues",
   "3230b4dad06dff84": "Uso",
   "1d27750e85c2b8dc": "Conta",
   "a959d634705a5dc5": "Novo chat",
@@ -27,8 +26,6 @@
   "73c0b71886204b98": "Escolha um pull request na barra lateral para revisá-lo.",
   "8ec215d16420c7ad": "Selecione uma configuração",
   "8ab0b82371b72126": "Escolha uma página na barra lateral.",
-  "cb0dfc74bf4b1a47": "Selecione uma issue",
-  "df7afcdf1b878813": "Escolha uma issue na barra lateral para lê-la.",
   "419f0d628cf40808": "Branch",
   "0311ad49db915a1c": "Repositórios",
   "727ca118d2b4c130": "Escolher projeto",
@@ -68,13 +65,9 @@
   "84b2622c626d0b01": "Trabalho de subagentes",
   "b66171431b1948db": "Organizar threads",
   "39727ba5f67a4a40": ["Thread em ", ["label"]],
-  "92e0c20d16914811": "Rótulos",
-  "d37430d49c7b81e2": "Responsáveis",
   "2ed828f101ee52bf": "Filtrar por rótulo",
-  "c73d016420bae71c": "Filtrar por responsável",
   "b7593803ebac3aeb": "Filtrar por autor",
   "d203713c8ff65b1e": "PRs",
-  "307416b42698c471": "Issues",
   "9549028c19657d3b": "Workflow",
   "875130258f1dc96e": [
     "Não foi possível enviar '",
@@ -537,26 +530,6 @@
   "d87189f4efe88d9a": "Tente novamente em instantes.",
   "4a0fe16bbac8d9cf": "Adicionar uma reação",
   "68d280547b03eb64": "Reações",
-  "9970a739c4907e43": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Renomear visualização de issues",
-        "pullRequest": "Renomear visualização de PR"
-      }
-    ]
-  ],
-  "3ddb2a7139c59fb9": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Salvar visualização de issues",
-        "pullRequest": "Salvar visualização de PR"
-      }
-    ]
-  ],
   "ab72d114d0d156a9": "Salvar",
   "23597fffacbcda41": "Não foi possível salvar a visualização",
   "d56ee365797fccd0": "Visualizações",
@@ -564,17 +537,6 @@
   "42fe44dc8844d5bd": "Atualizar visualização salva",
   "ed59284b7fcf8dbc": "Renomear visualização…",
   "3961708dd5257576": "Excluir visualização",
-  "cf0a17d6b4b901cd": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Visualizações de issues salvas",
-        "pullRequest": "Visualizações de pull requests salvas"
-      }
-    ]
-  ],
-  "1c4e9b198e796a3b": "Lista",
   "ec7b0cdfbad3781b": "Pesquisas recentes",
   "864ca44018ff0359": "Limpar histórico de pesquisa",
   "9b5fb6b0463a9e37": "Ambiente",
@@ -800,98 +762,31 @@
   "01d4c303ea0528cd": "Thread desafixada",
   "c9d86f68f5e2e61f": "Desfazer",
   "dd633616606eb095": "Pesquisar rótulos",
-  "fc859072a76ba3d6": "Pesquisar pessoas",
   "07c70cd83e3aa30c": "Não foi possível carregar os rótulos",
-  "219c131ec25608b9": "Não foi possível carregar as pessoas",
   "f63b3f39ee494c80": "Nenhum rótulo correspondente",
-  "c8b3f1804f03d3a6": "Nenhuma pessoa correspondente",
-  "9730c3539cdb49ab": "Este rastreador não tem rótulos",
-  "eb46001dcc19a82b": "Ninguém pode ser atribuído aqui",
   "2804d8a3ef971826": "Tente outro nome.",
-  "80b18b870e99f87f": "Adicione-os no rastreador para usá-los aqui.",
-  "d195950285932ca0": "Há mais rótulos do que os listados aqui.",
-  "f68c98020a1dcb99": "Há mais pessoas do que as listadas aqui.",
-  "a08dc15d5a75f0af": "Título",
   "9c14882e16c9eef8": "Escreva em Markdown…",
-  "08e6731c7e71f01a": "Você não pode editar esta issue.",
   "3d7f0127e2fee356": "Salvando…",
-  "f014b8c4f111a8d0": "Não foi possível alterar os rótulos",
-  "ceb04aa7bec4922a": "Alterar rótulos exige acesso de triagem neste rastreador.",
-  "bc34dd4771eb7472": "Não foi possível alterar os responsáveis",
-  "6c153c606975ca7d": "Alterar responsáveis exige acesso de triagem neste rastreador.",
-  "49e9fd60a80f16b4": ["Estado da issue, ", ["state"]],
-  "10970e64555d9978": "Estado da issue",
   "dba9c00ab2c89e1a": "Autor desconhecido",
-  "1f2a1a01291a134d": ["Fechada há ", ["time"]],
-  "e6b4b5bdcd6e1fdd": ["Aberta há ", ["time"]],
-  "da726a0e478a93bd": "Editar",
   "c250e7baa84197cf": "Adicionar rótulos",
-  "f44329dc97a47c84": "nenhuma",
-  "71ed66a05a706942": "Editar",
-  "816aa5221d68ebab": "Atribuir",
   "43fd78982dfdb01f": "Descrição",
   "3a02a2fef4bc8115": "Atividade",
   "5c71760552564704": "Nenhuma descrição fornecida.",
-  "29a923a7d62653b4": "fecha",
-  "7f77eca3a806c5db": "Threads vinculadas",
   "d35e15e79ab8b8eb": "Thread sem título",
   "8000324897b0612e": "Thread arquivada",
   "ade9e61c4ba82bd0": "Projeto",
-  "ba3fa151a0d1cbad": "Carregar comentários mais antigos",
-  "0973e04154d07e98": "Nada aconteceu aqui ainda.",
-  "76a4114404a71d1e": "Alguém",
-  "8766d8fd086c8040": "Detalhes da issue",
-  "57ef2ee5f9ac77d8": "Não foi possível ler os comentários mais antigos.",
-  "b1be806dc7b23b2f": "Não foi possível carregar esta issue",
-  "aebdcc0ed8a1d53c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Atividade · ", ["count"], " comentário"],
-        "other": ["Atividade · ", ["count"], " comentários"]
-      }
-    ]
-  ],
-  "7bab2b82defa0500": "Você não pode comentar aqui.",
-  "c3df902b7fb471d4": "Abrir no rastreador",
   "3e8600bbd366d3b6": "Copiar link",
   "ca8e4f30a27fbf0a": "Compartilhar…",
-  "6be8c19493f7e7de": [["scope"], " · Offline"],
-  "643abdf3e75bfc11": "Ações da issue",
-  "c28af7f82321f337": "Deixe um comentário",
-  "0b5fd614f5e2d41c": "Aberta",
-  "aafd11c2573b140b": "Fechada",
   "840e673a677949cd": "Todos os estados",
-  "c2e2e420465925fb": "Todos",
-  "e90eb1e1e6dc6210": "Atribuídas a você",
-  "f95f9a35dff7eaa4": "Abertas por você",
-  "c16b049429b1d52c": "Que mencionam você",
   "29d8b88c443dab1f": "Atualizados recentemente",
   "b09ad1ea73a1d76c": "Mais recentes",
-  "a02c7f95c854e2ce": "Não é possível ler este rastreador.",
-  "dd38bbcbd86d51eb": "Não foi possível carregar as issues",
-  "6d1d1257c22978e4": "Nenhuma issue correspondente",
-  "ae0851d12d2bdf5d": "As issues dos projetos dos seus ambientes aparecem aqui.",
   "06f372b474ad4cc7": "Ambiente offline",
-  "d499607681259951": "Reconecte para carregar as issues.",
-  "9d4dd7d1d3c2c1bf": "Issues indisponíveis",
-  "129754340233135d": "Atualize o servidor do TriCode do ambiente para navegar pelas issues.",
   "a20baba0c6f9c47f": "Conectar um ambiente",
-  "6302509a41c43566": "Adicione um ambiente em Configurações para navegar pelas issues dele.",
-  "ee07a37a7d4fa36f": "Falha ao carregar a próxima página.",
-  "72676bb6ee0259c2": "Estado",
-  "b41dac24853bef0c": "Envolvimento",
   "bc35c6ff2b81f3f4": "Ordenação",
-  "5e187b57c02408b8": "Issues atribuídas a mim",
   "4414a8cc89aee2a4": "Filtrar por estado",
   "f2fd6e03515d9abc": "Filtrar por envolvimento",
   "7a821793d52b4864": ["Rótulos ", ["count"]],
-  "4ca6604763ab9ec4": "Responsável",
-  "259ecde6f0782070": "Ordenar issues",
-  "e680f3baa388d993": "Pesquisar issues",
   "fc6d5dcb13f10325": "Este dispositivo não tem permissão para alterar o controle de versão neste ambiente.",
-  "e3637d4c1e914b96": "Reconecte para fazer alterações.",
   "255cee0e782b345c": "Nova thread em…",
   "a98430e73239726f": "Adicionar projeto",
   "534ca1f3a56c84db": "Abrir configurações",
@@ -2735,7 +2630,6 @@
   "23bf53d6d6f69a61": "Adicionar filtro",
   "a468edf0dfec5d4a": "Executa só quando todos os filtros correspondem. As outras requisições são registradas como filtradas. Separe os valores de “é um de” com vírgulas; um valor não pode conter vírgula.",
   "ad3fe30b154b130f": "Threads",
-  "d539069ef50b4453": "Controle de versão e issues",
   "643ce90b70e3e880": "Worktrees",
   "bc8eac5a8919c85d": "Manutenção",
   "e6535d88f90039cc": "Herdar",
@@ -2898,7 +2792,6 @@
   "e4a4479ddf39a081": "ambiente",
   "49e19ccac406b144": "máquina",
   "9bc8966d1eed635d": "pull request",
-  "58482cb7c4347e82": "issues",
   "951f03c1893551ea": "provedor",
   "b11b50911cfd025d": "agentes",
   "517bce632fda3004": "subagentes",
@@ -2911,7 +2804,6 @@
   "caca33642c7a381d": "ordem das abas",
   "16527af12fd41976": "bottom tabs",
   "c7b50f76847131da": "hide tab",
-  "7ed2027465e3ed51": "issues tab",
   "009cca2f3dd7fb4d": "Chat",
   "4089d455429d86eb": "mensagens de acompanhamento",
   "b20b211e83d282ce": "fila",
@@ -2987,7 +2879,6 @@
   "fe315230bfb476ef": "Modelos de transcrição",
   "5dcbe777fa8e5518": "Provedores na nuvem",
   "0fbd3d602ac34d33": "Provedor",
-  "24c9086f53cbbcf3": "Rastreador de issues",
   "7fb67bd2033ffe8f": "Tarefa agendada",
   "91f39260b17d267c": "Aviso de licença",
   "49cdf81a7cacba8c": "Jurídico",
@@ -2995,7 +2886,6 @@
   "4167f1bf8f061fad": "Não foi possível salvar as configurações.",
   "3de25d9875977472": "Provedores de controle de versão",
   "fafcf022ae34940d": "Verificar novamente",
-  "a7c420e54506ca34": "Rastreadores de issues",
   "229280e12ae9023f": "Conecte este ambiente para alterar as configurações dele.",
   "bf8f51da569244c6": "Entrar",
   "f3c2b23c360a24a1": "Um limite de requisições da API bem maior que o de um token pessoal ou de um login pela CLI.",
@@ -3049,24 +2939,6 @@
   "21ee7467133d7804": "Inserido. Salve para mantê-lo",
   "0fa47bab705b125d": "Salvo. Digite um novo valor para substituí-lo",
   "20a26851a7d52523": "Remover",
-  "de1ce76602af2a2d": "Outra conta",
-  "27bc969b35a90c51": ["Conecte um segundo espaço de trabalho ou usuário do ", ["tracker"], "."],
-  "4a2528bddfc4b083": "A solicitação falhou.",
-  "cae1855877242c2a": "Substituindo…",
-  "2972f2817ea47c52": "Conectando…",
-  "eeb8a7b783677172": "Substituir",
-  "ff4857d648aecb3d": "Conectar",
-  "dfee3fb99d0ae924": "Criar um",
-  "c692c133fd042255": "Desconectar",
-  "08cbda46f4044edb": "Não vinculado",
-  "15c195c21d74e854": [["scope"], " do ", ["tracker"], " para ", ["project"]],
-  "0aa4351f9b03a0f4": [
-    "Escolha um ou mais ",
-    ["scope"],
-    "s do ",
-    ["tracker"],
-    " para cada projeto. As issues deles aparecem ao lado das do repositório, e os agentes criam novas issues no primeiro, a menos que outro seja pedido."
-  ],
   "e6c774f715d65012": "Data do vínculo indisponível",
   "94faa9bf76c95da8": ["Vinculado em ", ["date"]],
   "d72c13c30407b66f": "Túnel gerenciado",
@@ -4532,7 +4404,6 @@
     ["command"],
     "."
   ],
-  "9596ea2497ab3328": "Adicione um token do Bitbucket em Configurações → Controle de versão e issues.",
   "6af062189346cfa1": ["Instale a CLI do Origin com ", ["install"], " e execute ", ["login"], "."],
   "795d518c8f085157": [
     "Instale o ",
@@ -4641,25 +4512,6 @@
   "883d489d2c10e9c0": ["Aceito para ", ["machine"]],
   "9438f05ee269d191": "Recusado",
   "d507ee6caf81d7fd": "Fechado",
-  "cd1f04ec5213bc69": ["fechou esta issue como ", ["reason"]],
-  "37e7b53aa3d58048": "fechou esta issue",
-  "1dde5015333c008e": "reabriu esta issue",
-  "5e7879b0689aad4c": ["adicionou o rótulo ", ["label"]],
-  "9ab86e201b2ca9e1": "adicionou um rótulo",
-  "37c363ef09a08a15": ["removeu o rótulo ", ["label"]],
-  "01fbee32560fd36f": "removeu um rótulo",
-  "c014d27805c34e8e": ["atribuiu a ", ["person"]],
-  "6e23c5cd99081fc7": "atribuiu a alguém",
-  "c07d95e14410bb8b": ["removeu a atribuição de ", ["person"]],
-  "007d60ba5506e8a4": "removeu a atribuição de alguém",
-  "ed297ef8e7dfae31": ["renomeou para “", ["title"], "”"],
-  "64629676edaa5096": "renomeou esta issue",
-  "701de6101d333379": ["referenciou esta issue em ", ["source"]],
-  "3a5a0fec59ad0d3d": "referenciou esta issue",
-  "89925bf629ed0b61": ["moveu esta issue para ", ["state"]],
-  "1436d705d1050f37": "alterou o estado",
-  "1076a1951e6b3b7a": "Escrever neste rastreador exige a permissão de escrita no controle de versão.",
-  "926484cbb3c88023": "Esta issue está fora do escopo de todos os projetos, então aqui ela é somente leitura.",
   "9cc3c721b0c8d818": "Ainda não se sabe se está vinculada",
   "e4a5c813644623b8": "Já vinculada",
   "925784e5630d12ab": "Este app não está conectado a ela",
@@ -4735,7 +4587,6 @@
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " ativado"],
   "c3ebf54d06929c29": [["label"], " desativado"],
-  "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Uso",
   "a4656c0da1840e7b": [
     "Usar ",
@@ -5545,168 +5396,6 @@
       {
         "one": ["Tentou ler ", ["count"], " guia de revisão"],
         "other": ["Tentou ler ", ["count"], " guias de revisão"]
-      }
-    ]
-  ],
-  "6ae4859c99e1fee6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Listou issues ", ["count"], " vez"],
-        "other": ["Listou issues ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "9e3d155e5b7ce987": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou listar issues ", ["count"], " vez"],
-        "other": ["Tentou listar issues ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "684b8803fe7b6818": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Leu ", ["count"], " issue"],
-        "other": ["Leu ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "fc262e20cab5e51e": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou ler ", ["count"], " issue"],
-        "other": ["Tentou ler ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "f9955d07abaf893a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Abriu ", ["count"], " issue"],
-        "other": ["Abriu ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "f375d8211721b817": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou abrir ", ["count"], " issue"],
-        "other": ["Tentou abrir ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "3f367090db4eda5f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Comentou em ", ["count"], " issue"],
-        "other": ["Comentou em ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "166b6715f3b3c17d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou comentar em ", ["count"], " issue"],
-        "other": ["Tentou comentar em ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "fe624e918c303c7f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Alterou o estado de ", ["count"], " issue"],
-        "other": ["Alterou o estado de ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "fe82450b252e9336": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou alterar o estado de ", ["count"], " issue"],
-        "other": ["Tentou alterar o estado de ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "20f346f2c784002c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Vinculou ", ["count"], " issue"],
-        "other": ["Vinculou ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "24ad1bebc3d6d26c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou vincular ", ["count"], " issue"],
-        "other": ["Tentou vincular ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "7422c8df2867398d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Desvinculou ", ["count"], " issue"],
-        "other": ["Desvinculou ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "27a4488b496300ab": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou desvincular ", ["count"], " issue"],
-        "other": ["Tentou desvincular ", ["count"], " issues"]
-      }
-    ]
-  ],
-  "6ce488aca787e6c3": "Verificou as issues vinculadas",
-  "85bc02790a389d5b": "Tentou verificar as issues vinculadas",
-  "c5e8abebeb78e918": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Verificou as issues vinculadas ", ["count"], " vez"],
-        "other": ["Verificou as issues vinculadas ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "3ba884d2d1a3bf41": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou verificar as issues vinculadas ", ["count"], " vez"],
-        "other": ["Tentou verificar as issues vinculadas ", ["count"], " vezes"]
       }
     ]
   ],
@@ -7055,7 +6744,6 @@
   "5ddfcfbf50681002": "Branch e worktree",
   "5f4b5c713e83e97f": "Terminais em execução",
   "cf8ae88059c0f90f": "Pull request",
-  "aa9d6b9fc5e5238a": "Issues vinculadas",
   "f6ee86dff72ea9ff": "Provedor",
   "bbb06b41a032f146": "Subagentes em execução",
   "62d0b7045746d0a3": "Tempo e status",
@@ -7745,30 +7433,6 @@
           ["branch"],
           "\". Você pode continuar neste branch ou criar um branch de feature e executar a mesma ação nele."
         ]
-      }
-    ]
-  ],
-  "12ebc88b678d7a97": "Ainda não é possível navegar pelas issues deste host.",
-  "bee6095ec0820dd2": "Não conectado. Adicione sua chave de API pessoal para listar as issues.",
-  "6c9e9697e0097edd": "Não conectado. Adicione seu token de API para listar as issues.",
-  "15054a99a0bf2e22": "A credencial salva foi recusada.",
-  "d1b3f4aa69283c36": [
-    "Conectado como ",
-    ["account"],
-    " · nenhum projeto vinculado ainda. Vincule um a uma equipe do Linear para listar as issues dele."
-  ],
-  "020ad88a80ac8aa5": [
-    "Conectado como ",
-    ["account"],
-    " · nenhum projeto vinculado ainda. Vincule um a um projeto do Jira para listar as issues dele."
-  ],
-  "38eeb45ad3f80152": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Conectado como ", ["account"], " · ", ["count"], " projeto vinculado"],
-        "other": ["Conectado como ", ["account"], " · ", ["count"], " projetos vinculados"]
       }
     ]
   ],
@@ -8589,118 +8253,6 @@
         "inProgress": "Buscando pull requests",
         "other": "Buscando pull requests",
         "stopped": "Busca de pull requests interrompida"
-      }
-    ]
-  ],
-  "4a5012f148aa9326": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Listou issues",
-        "declined": "Recusou-se a listar issues",
-        "failed": "Falha ao listar issues",
-        "inProgress": "Listando issues",
-        "other": "Listando issues",
-        "stopped": "Parou de listar issues"
-      }
-    ]
-  ],
-  "0a1ce7036b8ea149": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Leu uma issue",
-        "declined": "Recusou-se a ler uma issue",
-        "failed": "Falha ao ler uma issue",
-        "inProgress": "Lendo uma issue",
-        "other": "Lendo uma issue",
-        "stopped": "Parou de ler uma issue"
-      }
-    ]
-  ],
-  "9d414f1923a9d925": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Abriu uma issue",
-        "declined": "Recusou-se a abrir uma issue",
-        "failed": "Falha ao abrir uma issue",
-        "inProgress": "Abrindo uma issue",
-        "other": "Abrindo uma issue",
-        "stopped": "Parou de abrir uma issue"
-      }
-    ]
-  ],
-  "6eb1047712a33b30": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Comentou em uma issue",
-        "declined": "Recusou-se a comentar em uma issue",
-        "failed": "Falha ao comentar em uma issue",
-        "inProgress": "Comentando em uma issue",
-        "other": "Comentando em uma issue",
-        "stopped": "Parou de comentar em uma issue"
-      }
-    ]
-  ],
-  "f9e46e77b34f2fff": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Alterou o estado de uma issue",
-        "declined": "Recusou-se a alterar o estado de uma issue",
-        "failed": "Falha ao alterar o estado de uma issue",
-        "inProgress": "Alterando o estado de uma issue",
-        "other": "Alterando o estado de uma issue",
-        "stopped": "Parou de alterar o estado de uma issue"
-      }
-    ]
-  ],
-  "347c1830c64f4364": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Vinculou uma issue",
-        "declined": "Recusou-se a vincular uma issue",
-        "failed": "Falha ao vincular uma issue",
-        "inProgress": "Vinculando uma issue",
-        "other": "Vinculando uma issue",
-        "stopped": "Parou de vincular uma issue"
-      }
-    ]
-  ],
-  "bed9563787e512f6": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Desvinculou uma issue",
-        "declined": "Recusou-se a desvincular uma issue",
-        "failed": "Falha ao desvincular uma issue",
-        "inProgress": "Desvinculando uma issue",
-        "other": "Desvinculando uma issue",
-        "stopped": "Parou de desvincular uma issue"
-      }
-    ]
-  ],
-  "a7e53d815b06c809": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Verificou as issues vinculadas",
-        "declined": "Recusou-se a verificar as issues vinculadas",
-        "failed": "Falha ao verificar as issues vinculadas",
-        "inProgress": "Verificando as issues vinculadas",
-        "other": "Verificando as issues vinculadas",
-        "stopped": "Parou de verificar as issues vinculadas"
       }
     ]
   ],
@@ -10079,7 +9631,6 @@
   "69643c4709fff61e": [["hours"], "h ", ["minutes"], "min ", ["seconds"], "s"],
   "49be54dbb30869ff": [["hours"], "h ", ["seconds"], "s"],
   "a0617ef433010e57": "PR",
-  "c58b93a7d1fc5b54": "Issue",
   "bbb46141e6b2842e": "ID ou link",
   "b6696b946a92478c": [["name"], " (setup, ao concluir)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
@@ -10124,14 +9675,6 @@
   "38fde2d59c82c5f1": "Mesclar um pull request",
   "22f467e9b33118ac": "Ler logs de CI",
   "19a158e0e79f75a5": "Executar CI novamente",
-  "c0ccdf04ac123a4d": "Listar issues",
-  "7ecbb6ac7c1ff728": "Ler uma issue",
-  "751a7c7e9d81ed38": "Abrir uma issue",
-  "73d61ab5913c6ed3": "Comentar em uma issue",
-  "412acd7029956ab1": "Alterar o estado de uma issue",
-  "565e362437d7ca22": "Vincular uma issue",
-  "05c2fd21900a554a": "Desvincular uma issue",
-  "659c3e2a86becef7": "Verificar as issues vinculadas",
   "355f11d151598dc4": "Obter os recursos de orquestração",
   "11cedd35683a1ec6": "Delegar uma tarefa filha",
   "0c5899baa4bdea45": "Obter o status da tarefa delegada",
@@ -11304,54 +10847,11 @@
   "002002033d8524aa": ["“", ["title"], "” será removido."],
   "1abf6226cbbaa6cb": "Descartar",
   "12a912f709be37d3": "Não foi possível remover a tarefa pendente.",
-  "6a66deb361123960": "Publicando comentário",
-  "75a44bdd14d5f8f2": "Comentar",
-  "77a81425efc4d055": "Visibilidade do comentário",
-  "39e1686dc3a77742": "Nota interna",
-  "bd9638c8c6126488": "Responder ao cliente",
-  "3ae8121f7b01bef0": "Título da issue",
-  "5339ba60011cc1f8": "Descrição da issue",
-  "96206d46c7293cb4": ["Issue ", ["key"]],
   "1f98096d0fadb260": ["por ", ["author"]],
   "fcaa80e9ecc2d988": "autor desconhecido",
   "911cf331aff7a987": "Editar rótulos",
-  "39fa04dde0548693": "Editar responsáveis",
-  "c8d9ad531533cb32": ["Pull request ", ["number"], " ", ["status"], ", ", ["title"]],
   "ef739f0494c3851b": ["Abrir a thread ", ["title"]],
-  "ccb1bd8c7385aa66": "Carregando issue",
-  "dd9fcfe87ea82d44": [
-    "Fechada há",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "a2660cb34c30e67d": [
-    "Aberta há",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "115e0df4e8da2704": "Responsáveis",
-  "7dd58ad67a6de5ba": "ninguém",
-  "325276a3fe4e9d12": "Pull requests vinculados",
-  "f7068768fdf3e96b": "Threads vinculadas",
-  "0cfebee8b40cdf6e": "Thread arquivada",
   "ab8222ce9132da09": "Descrição",
-  "051acc34eaf9d1df": "Atividade",
-  "a315f1af55e1949b": "Não foi possível carregar os comentários.",
-  "9d82ebf35bfb4043": "Nada aconteceu aqui ainda.",
-  "352b007b8041ec80": "Rótulos…",
-  "57d8ca854c22553f": ["Rótulos (", ["count"], ")…"],
-  "94cfaf9b5d917194": "Responsável…",
-  "17aa68259c0c3649": ["Responsável: ", ["name"], "…"],
-  "6fe4f3dc8564a2e4": "Carregando mais issues",
-  "916ef61df1b2381a": "Tentar carregar mais issues novamente",
-  "ceb3277ddbff1866": "Carregar mais issues",
-  "c0a2d58ea50122a3": "O rastreador recusou.",
   "f101ed3586e8039c": "Fechar paleta de comandos",
   "fc080539514cc277": "Pesquisar comandos, projetos e threads",
   "dbc0288da29ce1d4": "Pesquisando mensagens…",
@@ -12958,17 +12458,6 @@
   "6ca37631ec036fbf": "Abre o rascunho no editor de nova tarefa. Deslize para a esquerda para descartar.",
   "2e185af8a72e4ed3": "Envia quando o ambiente se reconectar. Abre a tarefa para edição. Deslize para a esquerda para excluir.",
   "acc03b4574ee55a1": "Pendente",
-  "8006e6f0f5eca085": ["Abrir issue ", ["key"]],
-  "aa39617918698ec0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " issue vinculada"],
-        "other": [["count"], " issues vinculadas"]
-      }
-    ]
-  ],
   "44cce1ae2a0c6181": "Organizar threads…",
   "76381aba1fa60acd": "Tente copiar esta thread novamente.",
   "3f2c947ba5cd21d9": "Abre a thread. Deslize para a esquerda para arquivar.",
@@ -13365,31 +12854,9 @@
       "v": "v"
     }
   ],
-  "f86e230035fbc5eb": "Filtrar issues",
   "34bb3200495d37ad": "Filtrar pull requests",
-  "51e4c77f8ed218f0": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Não foi possível aplicar a visualização de issues",
-        "pullRequest": "Não foi possível aplicar a visualização de PR"
-      }
-    ]
-  ],
   "5e04eca857412078": "O dispositivo não conseguiu salvar seus filtros. Tente novamente.",
-  "faa750474945192c": [
-    [
-      "list",
-      "select",
-      {
-        "other": "Não foi possível salvar as visualizações de issues",
-        "pullRequest": "Não foi possível salvar as visualizações de PR"
-      }
-    ]
-  ],
   "627b14be9aa10437": "O dispositivo não conseguiu salvar suas visualizações. Tente novamente.",
-  "2e6d340986340a5d": [["list"], ", trocar de lista"],
   "90ad2e9842897efe": "Threads",
   "f90f0350d232b28f": "Filtrar threads",
   "f1f93588e6aae8ba": "Opções da lista de threads",
@@ -13424,7 +12891,6 @@
   "e476c7992bc7bd3e": "Recuperar espaço do banco de dados",
   "60edca873aeab5aa": "Estes bancos de dados ainda retêm o espaço liberado pela limpeza do histórico. Execute o comando em cada máquina para recuperá-lo. Isso reinicia o serviço em segundo plano. Feche o app desktop antes se ele hospedar o ambiente.",
   "4bc26e3e2f357d11": [["size"], " GiB"],
-  "288deff2475e5b17": ["Rastreadores de issues · ", ["environment"]],
   "3c6e7b02cb4c62de": "Prompt",
   "640ef61ba6165793": ["Reordenar ", ["item"]],
   "cad1b4daa85f3b10": "Filtrar ambientes e projetos das configurações",
@@ -14107,7 +13573,10 @@
     [
       "count",
       "plural",
-      { "one": [["count"], " em execução"], "other": [["count"], " em execução"] }
+      {
+        "one": [["count"], " em execução"],
+        "other": [["count"], " em execução"]
+      }
     ]
   ],
   "ed38905fcb789a13": ["Sua sessão em ", ["targetName"], " não pode criar códigos de pareamento."],
@@ -14124,5 +13593,12 @@
   "88ce790ab2ad728f": "Executa antes de cada execução agendada. O agente só começa se o script terminar com 0.",
   "b751a2090c6d9411": "Executa antes de cada execução agendada. O agente só começa se o script terminar com 0.",
   "41c31c6ea26aba37": "Organizar",
-  "cdba86ce40c29852": "Transferir"
+  "cdba86ce40c29852": "Transferir",
+  "3a96a5d9480699c9": "Renomear visualização de PR",
+  "b7a060d12fa4adf6": "Salvar visualização de PR",
+  "a691adfa4d7553b6": "Visualizações de pull requests salvas",
+  "c03a86379dff8c3c": "Lista",
+  "1082e50815c2f808": "Adicione um token do Bitbucket em Configurações → Controle de versão.",
+  "c26e9cfa4e611070": "Não foi possível aplicar a visualização de PR",
+  "16ff9de01648a2ab": "Não foi possível salvar as visualizações de PR"
 }

@@ -69,7 +69,6 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`environment`,
     msg({ context: "settings search keyword" })`machine`,
     msg({ context: "settings search keyword" })`pull request`,
-    msg({ context: "settings search keyword" })`issues`,
     msg({ context: "settings search keyword" })`provider`,
     msg({ context: "settings search keyword" })`agents`,
     msg({ context: "settings search keyword" })`subagents`,

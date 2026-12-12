@@ -763,7 +763,6 @@ export const layerWithOptions = (
               "orchestration",
               "worktree",
               "pull-requests",
-              "issues",
             ]);
             if (browserToolsAvailable) capabilities.add("preview");
             if (deviceToolsAvailable) capabilities.add("device");

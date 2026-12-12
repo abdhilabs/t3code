@@ -1,4 +1,3 @@
-import type { IssueCandidatesTarget } from "@t3tools/client-runtime/state/issues";
 import type { DefaultBranchConfirmableAction } from "@t3tools/client-runtime/state/vcs";
 import type {
   AssetResource,
@@ -262,23 +261,6 @@ export type DetailRoutes = AddProjectRoutes & {
     readonly label: string;
     readonly title?: string;
   };
-  Issue: {
-    readonly environmentId: EnvironmentId;
-    readonly projectId: ProjectId;
-    readonly tracker: string;
-    readonly host?: string;
-    readonly scope: string;
-    readonly issueKey: string;
-    readonly title: string;
-  };
-  IssueEdit: Omit<DetailRoutes["Issue"], "title"> & { readonly field: "title" | "body" };
-  IssueLabels: Omit<DetailRoutes["Issue"], "title">;
-  IssueAssignees: Omit<DetailRoutes["Issue"], "title">;
-  /** Searches the listed scopes' labels or people for the issue list's filter. */
-  IssueFilterSearch: {
-    readonly kind: "labels" | "assignee";
-    readonly scopes: ReadonlyArray<IssueCandidatesTarget>;
-  };
   /** Standalone Workflows runs list across connected environments. */
   Workflows: undefined;
   /** apps/mobile's WorkflowRun: one workflow run; `title` names it until the run loads. */
@@ -331,11 +313,6 @@ export type SettingsRoutes = {
     readonly environmentId: EnvironmentId;
     readonly kind: SourceControlProviderKind;
   };
-  IssueTracker: {
-    readonly environmentId: EnvironmentId;
-    readonly tracker: string;
-    readonly accountId?: string;
-  };
   ScheduledTasks: undefined;
   ScheduledTask: { readonly environmentId: EnvironmentId; readonly taskId: string | null };
   ScheduledTaskBranch: undefined;
@@ -355,7 +332,6 @@ export type SettingsRoutes = {
   /** Overflow navigation tabs opened from the top of Settings when not pinned to the tab bar. */
   OverflowChats: undefined;
   OverflowPullRequests: undefined;
-  OverflowIssues: undefined;
   OverflowUsage: undefined;
 };
 
@@ -369,17 +345,15 @@ export type UsageRoutes = {
   };
 };
 
-/** The Chats, PRs, and Issues tabs' stacks: their root screen, then the details they push. */
+/** The Chats and PRs tabs' stacks: their root screen, then the details they push. */
 export type TabStackRoutes = {
   Chats: undefined;
   PullRequestList: undefined;
-  IssueList: undefined;
 } & DetailRoutes;
 
 export type TabRoutes = {
   Chats: undefined;
   PullRequests: undefined;
-  IssuesTab: undefined;
   UsageTab: undefined;
   SettingsTab: undefined;
 };

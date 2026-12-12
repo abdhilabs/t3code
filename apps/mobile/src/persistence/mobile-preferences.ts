@@ -6,7 +6,6 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
 import { readSearchQueryHistory } from "@t3tools/client-runtime/search-query-history";
 import {
   PullRequestListControls,
@@ -18,9 +17,6 @@ import {
 } from "@t3tools/client-runtime/host-pressure-dismissals";
 import {
   EnvironmentId,
-  IssueInvolvement,
-  IssueListSort,
-  IssueListState,
   type ProviderInstanceId,
   PullRequestMergeMethod,
   type SidebarProjectGroupingMode,
@@ -43,19 +39,6 @@ const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unkno
 export { PullRequestListControls, PullRequestSavedView };
 const isPullRequestSavedView = Schema.is(PullRequestSavedView);
 
-export const IssueSavedView = Schema.Struct({
-  ...SavedViewIdentity.fields,
-  query: Schema.String,
-  state: IssueListState,
-  involvement: IssueInvolvement,
-  sort: IssueListSort,
-  labels: Schema.Array(Schema.String),
-  assignee: Schema.NullOr(
-    Schema.Struct({ login: Schema.String, name: Schema.NullOr(Schema.String) }),
-  ),
-});
-export type IssueSavedView = typeof IssueSavedView.Type;
-const isIssueSavedView = Schema.is(IssueSavedView);
 const isHostPressureDismissal = Schema.is(HostPressureDismissal);
 
 const ThreadListFilters = Schema.Struct({
@@ -92,17 +75,6 @@ const WorkspaceSelections = Schema.Struct({
       key: Schema.optional(Schema.String),
     }),
   ),
-  issues: Schema.optional(
-    Schema.Struct({
-      environmentId: Schema.String,
-      projectId: Schema.String,
-      tracker: Schema.String,
-      host: Schema.optional(Schema.String),
-      scope: Schema.String,
-      issueKey: Schema.String,
-      key: Schema.optional(Schema.String),
-    }),
-  ),
   settings: Schema.optional(Schema.String),
   settingsKey: Schema.optional(Schema.String),
   /** A draft the threads tab showed after its last chat; only meaningful in its session. */
@@ -130,8 +102,8 @@ export interface Preferences {
   readonly readAloud?: ReadAloudSettings;
   readonly navigationTabOrder?: readonly string[];
   readonly hiddenNavigationTabs?: readonly string[];
-  /** Whether pull requests or issues last held the tab bar slot they share. */
-  readonly sharedSlotTab?: "pullRequests" | "issues";
+  /** Whether pull requests last held the tab bar slot. */
+  readonly sharedSlotTab?: "pullRequests";
   readonly pullRequestHideTestFiles?: boolean;
   readonly pullRequestHideViewedFiles?: boolean;
   /** Which hidden-by-default PR activity is shown: bot comments and resolved or dismissed ones. */
@@ -194,7 +166,6 @@ export interface Preferences {
   readonly pullRequestListFilters?: PullRequestListPreferences;
   readonly workspaceSelections?: WorkspaceSelections;
   readonly pullRequestSavedViews?: ReadonlyArray<PullRequestSavedView>;
-  readonly issueSavedViews?: ReadonlyArray<IssueSavedView>;
 }
 
 export class MobilePreferencesLoadError extends Schema.TaggedError<MobilePreferencesLoadError>()(
@@ -245,7 +216,7 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     readAloud?: ReadAloudSettings;
     navigationTabOrder?: readonly string[];
     hiddenNavigationTabs?: readonly string[];
-    sharedSlotTab?: "pullRequests" | "issues";
+    sharedSlotTab?: "pullRequests";
     pullRequestHideTestFiles?: boolean;
     pullRequestHideViewedFiles?: boolean;
     pullRequestActivityVisibility?: PullRequestActivityVisibility;
@@ -296,7 +267,6 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     pullRequestListFilters?: PullRequestListPreferences;
     workspaceSelections?: WorkspaceSelections;
     pullRequestSavedViews?: ReadonlyArray<PullRequestSavedView>;
-    issueSavedViews?: ReadonlyArray<IssueSavedView>;
   } = {};
 
   if (isReadAloudSettings(parsed.readAloud)) preferences.readAloud = parsed.readAloud;
@@ -313,7 +283,7 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     );
   }
 
-  if (parsed.sharedSlotTab === "pullRequests" || parsed.sharedSlotTab === "issues") {
+  if (parsed.sharedSlotTab === "pullRequests") {
     preferences.sharedSlotTab = parsed.sharedSlotTab;
   }
 
@@ -515,9 +485,6 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   }
   if (Array.isArray(parsed.pullRequestSavedViews)) {
     preferences.pullRequestSavedViews = parsed.pullRequestSavedViews.filter(isPullRequestSavedView);
-  }
-  if (Array.isArray(parsed.issueSavedViews)) {
-    preferences.issueSavedViews = parsed.issueSavedViews.filter(isIssueSavedView);
   }
   return preferences;
 }

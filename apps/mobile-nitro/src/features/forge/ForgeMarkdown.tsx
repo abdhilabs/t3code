@@ -260,7 +260,7 @@ function collectGalleryItems(
 }
 
 /**
- * Markdown from a pull request or issue, matching RN's PullRequestMedia:
+ * Markdown from a pull request, matching RN's PullRequestMedia:
  * authenticated forge media proxy, inline images (tapping into swipe gallery), inline video
  * playback, and in-app PR links.
  */

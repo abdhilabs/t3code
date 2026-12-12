@@ -1,3 +1,4 @@
+// Historical migration: retain its identifier and SQL so existing databases upgrade safely.
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 

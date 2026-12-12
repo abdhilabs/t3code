@@ -1392,7 +1392,7 @@ const linkedThreadRefreshFamiliesByRuntime = new WeakMap<
   ReturnType<typeof makeLinkedThreadRefreshesAtomFamily>
 >();
 
-export function createLinkedThreadRefreshesAtomFamily<R, E>(
+function createLinkedThreadRefreshesAtomFamily<R, E>(
   runtime: Atom.AtomRuntime<EnvironmentRegistry | R, E>,
 ): ReturnType<typeof makeLinkedThreadRefreshesAtomFamily<R, E>> {
   const existing = linkedThreadRefreshFamiliesByRuntime.get(runtime);

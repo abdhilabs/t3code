@@ -1,6 +1,6 @@
 /// <reference lib="dom" />
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { CommandId, IssueTrackerKind, ProjectId, ThreadId } from "@t3tools/contracts";
+import { CommandId, ThreadId } from "@t3tools/contracts";
 import { expect } from "e2e";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -13,26 +13,6 @@ const uuid = Effect.flatMap(SecureRandom.SecureRandom, (random) => random.uuidV4
 const linkThreadItems = Effect.fn("scenario.linkThreadItems")(
   function* (origin: string, threadId: ThreadId) {
     const client = yield* rpcClient(T3_HOME, origin);
-    const { thread } = yield* client["orchestration.getThreadProjection"]({ threadId });
-    for (const [index, title] of [
-      [1, "First linked issue"],
-      [2, "Second linked issue"],
-    ] as const) {
-      yield* client["orchestration.dispatchCommand"]({
-        type: "thread.issue.link",
-        commandId: CommandId.make(yield* uuid),
-        threadId,
-        tracker: IssueTrackerKind.make("github"),
-        host: "github.scenario.invalid",
-        scope: "example/demo",
-        key: String(index),
-        projectId: ProjectId.make(thread.projectId),
-        url: `https://github.scenario.invalid/example/demo/issues/${index}`,
-        displayKey: `#${index}`,
-        title,
-        source: "manual",
-      });
-    }
     for (const [number, title, updatedAt] of [
       [101, "First pull request", "2026-01-01T00:00:00.000Z"],
       [102, "Second pull request", "2026-01-02T00:00:00.000Z"],
@@ -72,7 +52,7 @@ const linkThreadItems = Effect.fn("scenario.linkThreadItems")(
 );
 
 test(
-  "Expanded pull request and issue lists in thread details stay expanded when returning to a thread",
+  "Expanded pull request lists in thread details stay expanded when returning to a thread",
   WEB,
   async ({ t3, app, browser, screen }) => {
     const project = await t3.project("demo");
@@ -93,57 +73,39 @@ test(
 
     const detailsCard = browser.locator("[data-thread-details-card]");
     const prList = browser.locator("[data-thread-details-card] [data-thread-details-pr-list]");
-    const issueList = browser.locator(
-      "[data-thread-details-card] [data-thread-details-issue-list]",
-    );
     const showMoreButtons = detailsCard.getByRole("button", "Show 1 more", { exact: true });
 
     await detailsCard.getByText("#102: Second pull request", { exact: true }).waitFor();
-    await detailsCard.getByText("First linked issue", { exact: true }).waitFor();
-    await showMoreButtons.nth(1).waitFor();
+    await showMoreButtons.nth(0).waitFor();
 
-    // Expand both collapsed lists in Thread Details.
+    // Expand the collapsed pull request list in Thread Details.
     await showMoreButtons.nth(0).tap();
     await prList.waitFor();
-    await showMoreButtons.nth(0).tap();
-    await issueList.waitFor();
 
-    // Leave the thread for one without pull requests or issues, then come back.
+    // Leave the thread for one without pull requests, then come back.
     const sidebar = browser.locator('[data-sidebar="sidebar"]');
     await sidebar.getByRole("button", /^Other thread/).tap();
     await screen.getByText("Other thread prompt", { exact: true }).waitFor();
     await sidebar.getByRole("button", /^Stacked pull requests/).tap();
     await detailsCard.getByText("#102: Second pull request", { exact: true }).waitFor();
-    await detailsCard.getByText("First linked issue", { exact: true }).waitFor();
 
     await app.screenshot("returned-to-thread");
     const prExpandedAfterReturn = await prList.isVisible();
-    const issueExpandedAfterReturn = await issueList.isVisible();
 
     // Reload the app and check that persistence survives a full page reload.
     await t3.open(stackedThread);
     await detailsCard.getByText("#102: Second pull request", { exact: true }).waitFor();
-    await detailsCard.getByText("First linked issue", { exact: true }).waitFor();
 
     await app.screenshot("after-reload");
     const prExpandedAfterReload = await prList.isVisible();
-    const issueExpandedAfterReload = await issueList.isVisible();
 
     expect(
       prExpandedAfterReturn,
       "Expanded pull request list stays expanded after switching threads and returning",
     ).toBe(true);
     expect(
-      issueExpandedAfterReturn,
-      "Expanded issue list stays expanded after switching threads and returning",
-    ).toBe(true);
-    expect(
       prExpandedAfterReload,
       "Expanded pull request list stays expanded after reloading the page",
-    ).toBe(true);
-    expect(
-      issueExpandedAfterReload,
-      "Expanded issue list stays expanded after reloading the page",
     ).toBe(true);
 
     // Collapsing again persists too.

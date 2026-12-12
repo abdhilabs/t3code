@@ -246,9 +246,7 @@ describe("root reopen shortcut", () => {
     });
 
     const history = createMemoryHistory({
-      initialEntries: [
-        "/issues?who=assigned&status=closed&q=login&host=linear.app&tracker=linear&scope=ENG&key=ENG-12",
-      ],
+      initialEntries: ["/workflows?q=login"],
     });
     const root = createRootRoute({
       component: () => (
@@ -261,7 +259,7 @@ describe("root reopen shortcut", () => {
     const router = createRouter({
       history,
       routeTree: root.addChildren([
-        createRoute({ getParentRoute: () => root, path: "issues" }),
+        createRoute({ getParentRoute: () => root, path: "workflows" }),
         createRoute({ getParentRoute: () => root, path: "pull-requests" }),
       ]),
     });

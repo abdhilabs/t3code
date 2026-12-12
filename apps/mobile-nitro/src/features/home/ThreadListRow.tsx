@@ -83,12 +83,7 @@ import {
 import * as Actions from "./threadListActions.ts";
 import { threadPrBadge } from "./threadPrBadge.ts";
 import { rememberActiveThreadSearch } from "./threadSearchHistory.ts";
-import {
-  renderThreadRowToken,
-  ThreadRowLines,
-  type ThreadRowItemContent,
-  TITLE_TEXT_LAYOUT,
-} from "./ThreadRowLines.tsx";
+import { ThreadRowLines, TITLE_TEXT_LAYOUT } from "./ThreadRowLines.tsx";
 
 // apps/mobile's ThreadListV2Row (features/threads/thread-list-v2-items.tsx) and its metrics: body
 // text 16/23, label text 13/17, a 20 pt project icon, 20/10 row padding.
@@ -653,7 +648,6 @@ type ThreadPrBadge = NonNullable<ReturnType<typeof threadPrBadge>>;
 interface ThreadCardLive {
   readonly hostPressure: ThreadHostPressureNote | null;
   readonly onOpenPullRequest: (pr: ThreadPrBadge) => void;
-  readonly onOpenIssues: (() => void) | undefined;
   readonly onAcknowledgeWoke: () => void;
 }
 
@@ -690,31 +684,6 @@ function threadCardProvider(thread: EnvironmentThreadShell, context: CardContext
       displayName: instance.displayName,
       showBadge: instance.showBadge,
     }),
-  };
-}
-
-const SLIM_ISSUES_TOKEN = { id: "issues", form: null, key: "issues" } as const;
-
-/** Only the issue fields are read; a slim row draws everything else itself. */
-function slimIssuesContent(
-  thread: EnvironmentThreadShell,
-  issueAction: (() => void) | undefined,
-  tone: ThreadRowTone,
-): ThreadRowItemContent {
-  return {
-    tone,
-    environmentId: thread.environmentId,
-    title: thread.title,
-    project: null,
-    branch: null,
-    issues: thread.issues,
-    issueAction,
-    pr: null,
-    environmentLabel: null,
-    environmentMachine: undefined,
-    agents: null,
-    subagents: 0,
-    timeLabel: "",
   };
 }
 
@@ -780,8 +749,6 @@ export function threadCardLines(props: ThreadCardProps, theme: Theme, m: Message
         projectIconFallbacks: context.projectIconFallbacks,
         branch: thread.branch,
         isWorktree: Boolean(thread.worktreePath?.trim()),
-        issues: thread.issues,
-        issueAction: live?.onOpenIssues,
         pr:
           pr === null
             ? null
@@ -1400,23 +1367,6 @@ function ThreadListRowView(props: ThreadRowData) {
     // The thread screen's readers hold the subscription by then.
     setTimeout(release, 1000);
   };
-  const firstIssue = thread.issues?.[0];
-  // One linked issue opens it; several open the thread, which lists them.
-  const openIssues =
-    firstIssue === undefined
-      ? undefined
-      : () => {
-          if (thread.issues?.length !== 1) return openThread();
-          navigation.push("Issue", {
-            environmentId: thread.environmentId,
-            projectId: firstIssue.projectId,
-            tracker: firstIssue.tracker,
-            host: firstIssue.host,
-            scope: firstIssue.scope,
-            issueKey: firstIssue.key,
-            title: firstIssue.title,
-          });
-        };
   const live: ThreadCardLive = {
     hostPressure,
     onOpenPullRequest: (pr) => {
@@ -1437,7 +1387,6 @@ function ThreadListRowView(props: ThreadRowData) {
         });
       }
     },
-    onOpenIssues: selectionMode ? undefined : openIssues,
     onAcknowledgeWoke: () => {
       if (!selectionMode) Actions.acknowledgeWoke(thread, item.item.wokeAt ?? "");
     },
@@ -1461,10 +1410,6 @@ function ThreadListRowView(props: ThreadRowData) {
   const usesCustomLayout =
     variant === "card" &&
     !isDefaultSidebarRowLayout(context.rowLayout, MOBILE_DEFAULT_STORED_LAYOUT);
-  const showsSlimIssues =
-    variant !== "card" &&
-    firstIssue !== undefined &&
-    !context.rowLayout.hidden.some((token) => token.id === "issues");
   const cardLayout = outline
     ? sidebarPane
       ? SIDEBAR_OUTLINE_CONTAINER_LAYOUT
@@ -1564,14 +1509,6 @@ function ThreadListRowView(props: ThreadRowData) {
             {...(tone.status === null ? {} : { color: tone.status })}
           />
         )}
-        {showsSlimIssues
-          ? renderThreadRowToken(
-              SLIM_ISSUES_TOKEN,
-              slimIssuesContent(thread, openIssues, tone),
-              theme,
-              false,
-            )
-          : null}
         {item.hasQueuedMessages ? (
           <Icon name="tray.and.arrow.up" size={12} color={tone.muted} />
         ) : null}

@@ -1309,13 +1309,6 @@ export interface ThreadSearchSubject {
     /** Values such as URLs, matched only by the whole query. */
     readonly references?: ReadonlyArray<string>;
   }>;
-  /** Linked issues, matched only by a query naming one: its key ("#12", "ENG-12") or its link. */
-  readonly issues?: ReadonlyArray<{
-    readonly displayKey: string;
-    readonly title: string;
-    readonly scope: string;
-    readonly url: string;
-  }>;
   /** Latest user activity, in epoch ms. */
   readonly activityAt: number | null;
   readonly opens?: ThreadOpenStats | null;
@@ -1401,7 +1394,7 @@ const canonicalLink = (link: string) => {
 };
 
 type LinkedItemQuery =
-  | { readonly kind?: "pr" | "issue"; readonly key: string }
+  | { readonly kind?: "pr"; readonly key: string }
   | { readonly scoped: string }
   | { readonly link: string };
 
@@ -1410,49 +1403,41 @@ let lastLinkedItemQuery:
   | undefined;
 
 /**
- * What a query names when it is a pull request or issue as a whole: a number with or without
- * "#", "pr", or "issue"; a key ("ENG-12"); "owner/repo#12" or "group/sub/repo#12"; or a link.
+ * What a query names when it is a pull request as a whole: a number with or without
+ * "#" or "pr"; "owner/repo#12" or "group/sub/repo#12"; or a link.
  * Anything else is null.
  */
 function parseLinkedItemQuery(normalizedQuery: string): LinkedItemQuery | null {
   if (lastLinkedItemQuery?.query === normalizedQuery) return lastLinkedItemQuery.parsed;
   const query = (exactPhrase(normalizedQuery) ?? normalizedQuery).trim();
-  const number = /^(?:(pr|pull request|pull|issue)\s*)?#?\s*(\d+)$/.exec(query);
+  const number = /^(?:(pr|pull request|pull)\s*)?#?\s*(\d+)$/.exec(query);
   const parsed: LinkedItemQuery | null = number
-    ? { ...(number[1] ? { kind: number[1] === "issue" ? "issue" : "pr" } : {}), key: number[2]! }
-    : /^[a-z][a-z0-9_]*-\d+$/.test(query)
-      ? { kind: "issue", key: query }
-      : // "host/owner/repo/issues/7#123" is a link with a fragment, not a scoped reference.
-        /^[\w.-]+(?:\/[\w.-]+)+#\d+$/.test(query) &&
-          !(LINK.test(query) && HAS_ITEM_ROUTE.test(query))
-        ? { scoped: query }
-        : LINK.test(query)
-          ? { link: canonicalLink(query) }
-          : null;
+    ? { ...(number[1] ? { kind: "pr" as const } : {}), key: number[2]! }
+    : // "host/owner/repo/issues/7#123" is a link with a fragment, not a scoped reference.
+      /^[\w.-]+(?:\/[\w.-]+)+#\d+$/.test(query) && !(LINK.test(query) && HAS_ITEM_ROUTE.test(query))
+      ? { scoped: query }
+      : LINK.test(query)
+        ? { link: canonicalLink(query) }
+        : null;
   lastLinkedItemQuery = { query: normalizedQuery, parsed };
   return parsed;
 }
 
-/** The linked pull request or issue the whole query names, as a hint for the result row. */
+/** The linked pull request the whole query names, as a hint for the result row. */
 function linkedItemHint(
   normalizedQuery: string,
   thread: ThreadSearchSubject,
 ): SearchMatchHint | undefined {
-  if (!thread.pullRequests?.length && !thread.issues?.length) return undefined;
+  if (!thread.pullRequests?.length) return undefined;
   const query = parseLinkedItemQuery(normalizedQuery);
   if (query === null) return undefined;
-  const names = (key: string, kind: "pr" | "issue", references: ReadonlyArray<string>) =>
+  const names = (key: string, kind: "pr", references: ReadonlyArray<string>) =>
     "key" in query
       ? query.key === key && (query.kind ?? kind) === kind
       : "scoped" in query
         ? references.some((reference) => reference.toLowerCase() === query.scoped)
         : references.some((reference) => canonicalLink(reference) === query.link);
-  const hint = (
-    field: "pull-request" | "issue",
-    label: string,
-    name: string,
-    title?: string | null,
-  ) => ({
+  const hint = (field: "pull-request", label: string, name: string, title?: string | null) => ({
     field,
     label,
     text: title ? `${name} ${title}` : name,
@@ -1461,13 +1446,6 @@ function linkedItemHint(
   for (const pullRequest of thread.pullRequests ?? []) {
     if (names(String(pullRequest.number), "pr", pullRequest.references ?? [])) {
       return hint("pull-request", "PR", `#${pullRequest.number}`, pullRequest.title);
-    }
-  }
-  for (const issue of thread.issues ?? []) {
-    const key = issue.displayKey.toLowerCase().replace(/^#/, "");
-    const scoped = issue.displayKey.startsWith("#") ? [issue.scope + issue.displayKey] : [];
-    if (names(key, "issue", [issue.url, ...scoped])) {
-      return hint("issue", "Issue", issue.displayKey, issue.title);
     }
   }
   return undefined;
@@ -1522,7 +1500,7 @@ export interface ThreadSearchMatch {
   readonly pickedExactly?: boolean;
   /** Below the whole-name class; see `scoreThreadSearch`. */
   readonly groupQuality: number;
-  /** Linked to the pull request or issue the query names; see `rankSearchGroups`. */
+  /** Linked to the pull request the query names; see `rankSearchGroups`. */
   readonly linked?: boolean;
   /** Use past the cap; breaks ties between equal scores. */
   readonly use: number;
@@ -1530,7 +1508,6 @@ export interface ThreadSearchMatch {
 
 export type SearchMatchHintField =
   | "pull-request"
-  | "issue"
   | "branch"
   | "project"
   | "environment"
@@ -1684,7 +1661,7 @@ export function scoreThreadSearch(
     fieldMatch || linkedHint
       ? null
       : matchReference(exactPhrase(normalizedQuery) ?? normalizedQuery, thread);
-  // A thread linked to the pull request or issue the query names ranks above every
+  // A thread linked to the pull request the query names ranks above every
   // thread that only mentions it; see `rankSearchGroups`.
   const match = linkedHint
     ? {

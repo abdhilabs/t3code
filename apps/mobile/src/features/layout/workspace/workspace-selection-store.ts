@@ -58,19 +58,11 @@ function save() {
 function withoutRouteKeys(saved: WorkspaceSelections | undefined): WorkspaceSelections {
   const omitKey = <Selection extends { readonly key?: string }>({ key: _, ...rest }: Selection) =>
     rest;
-  const {
-    threads,
-    pullRequests,
-    issues,
-    settingsKey: _,
-    threadsDraft: _draft,
-    ...rest
-  } = saved ?? {};
+  const { threads, pullRequests, settingsKey: _, threadsDraft: _draft, ...rest } = saved ?? {};
   return {
     ...rest,
     ...(threads ? { threads: omitKey(threads) } : {}),
     ...(pullRequests ? { pullRequests: omitKey(pullRequests) } : {}),
-    ...(issues ? { issues: omitKey(issues) } : {}),
   };
 }
 
@@ -161,7 +153,6 @@ export const workspaceSelectionCheck: WorkspaceSelectionCheck = {
     });
   },
   pullRequest: (selection) => !environmentRemoved(selection.environmentId),
-  issue: (selection) => !environmentRemoved(selection.environmentId),
 };
 
 // Where the remembered chat was read when its screen closed. Without columns the way to another

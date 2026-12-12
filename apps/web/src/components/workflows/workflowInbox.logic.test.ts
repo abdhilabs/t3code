@@ -67,7 +67,7 @@ describe("workflow inbox queue", () => {
           question(id, "2026-12-01T10:00:00.000Z", "bug"),
         ),
       });
-      expect(typed.map((row) => row.item)).toEqual(["issue", "other", "pr", "other"]);
+      expect(typed.map((row) => row.item)).toEqual(["other", "other", "pr", "other"]);
     } finally {
       URL.parse = parse;
     }

@@ -91,16 +91,6 @@ const FLEX_NONE_LAYOUT = { flexShrink: 0 } as const;
 // The title keeps room for a few letters beside badges that do not shrink.
 const TITLE_GROW_LAYOUT = { flex: 1, minWidth: 48 } as const;
 const TITLE_SHRINK_LAYOUT = { flexShrink: 1, minWidth: 48 } as const;
-const BADGE_PRESSABLE_LAYOUT = {
-  flexDirection: "row" as const,
-  alignItems: "center" as const,
-  gap: 4,
-  marginTop: -10,
-  marginBottom: -10,
-  marginLeft: -10,
-  marginRight: -10,
-  padding: 10,
-};
 const FADE_OPACITY = 0.55;
 const FADE_STYLE = { opacity: FADE_OPACITY } as const;
 const VISIBLE_ROW_LINES = ["top", "middle", "bottom"] as const;
@@ -132,9 +122,6 @@ export interface ThreadRowItemContent {
   readonly projectIconFallbacks?: ReadonlyArray<ProjectFaviconSource> | undefined;
   readonly branch: string | null;
   readonly isWorktree?: boolean;
-  readonly issues: ReadonlyArray<{ readonly displayKey: string }> | undefined;
-  /** Makes the linked issue badge a button; the settings preview leaves it inert. */
-  readonly issueAction?: (() => void) | undefined;
   readonly pr: ThreadRowPrDisplay | null;
   readonly environmentLabel: string | null;
   readonly environmentMachine: EnvironmentMachineKind | undefined;
@@ -307,33 +294,6 @@ export function renderThreadRowToken(
         </View>
       );
       return pr.onPress ? <Pressable onPress={pr.onPress}>{badge}</Pressable> : badge;
-    }
-    case "issues": {
-      const issues = content.issues;
-      const first = issues?.[0];
-      if (!issues || !first) return null;
-      const badge = (
-        <View layout={INLINE_ROW_LAYOUT}>
-          <Icon name="git.issue" size={12} color={tertiary} opacity={opacity} />
-          <Text
-            fontSize={13}
-            lineHeight={METADATA_LINE_HEIGHT}
-            color={tertiary}
-            numberOfLines={1}
-            iosRenderer="core-text"
-            style={dimStyle}
-          >
-            {issues.length === 1 ? first.displayKey.replace(/^#/, "") : `+${issues.length}`}
-          </Text>
-        </View>
-      );
-      return content.issueAction ? (
-        <Pressable onPress={content.issueAction} layout={BADGE_PRESSABLE_LAYOUT}>
-          {badge}
-        </Pressable>
-      ) : (
-        badge
-      );
     }
     case "agents": {
       if (content.agents === null) return null;

@@ -2885,6 +2885,8 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       icon: "icon.icns",
       category: "public.app-category.developer-tools",
       extendInfo: {
+        CFBundleDisplayName: updateChannel === "nightly" ? "TriCode (Nightly)" : "TriCode (Beta)",
+        CFBundleName: updateChannel === "nightly" ? "TriCode (Nightly)" : "TriCode (Beta)",
         // macOS 26 offers Messages/Mail codes in every text field unless opted out.
         NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac: true,
         NSLocalNetworkUsageDescription:
