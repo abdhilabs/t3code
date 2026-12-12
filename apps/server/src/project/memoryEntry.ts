@@ -1,3 +1,6 @@
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Filename handles need synchronous, stable SHA-256 without adding service requirements.
+import * as NodeCrypto from "node:crypto";
+
 export interface MemoryEntry {
   readonly run: string;
   readonly thread: string;
@@ -20,12 +23,13 @@ export const memorySlug = (title: string) =>
     .slice(0, 64)
     .replace(/^-+|-+$/g, "") || "run";
 
-// Colons in real thread IDs cannot be literal Windows filename characters.
-export const memoryThreadPrefix = (thread: string) =>
-  encodeURIComponent(thread.slice(0, 8)).replace(
-    /[!'()*]/g,
-    (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
-  );
+export const memoryThreadPrefix = (thread: string) => {
+  const remainder = thread.slice(thread.lastIndexOf(":") + 1);
+  const prefix = remainder.slice(0, 8).replace(/[^A-Za-z0-9_-]/g, "");
+  return remainder.length >= 8 && prefix.length >= 4
+    ? prefix
+    : `h${NodeCrypto.createHash("sha256").update(thread).digest("hex").slice(0, 8)}`;
+};
 
 const line = (value: string) => value.replace(/[\x00-\x1f\x7f\u2028\u2029]+/g, " ").trim();
 

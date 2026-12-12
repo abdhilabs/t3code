@@ -34,7 +34,18 @@ import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import * as ProjectDocs from "./ProjectDocs.ts";
 import * as ProjectMemory from "./ProjectMemory.ts";
 import { assert, it } from "@effect/vitest";
-import { memorySlug, serializeMemory } from "./memoryEntry.ts";
+import { memorySlug, memoryThreadPrefix, serializeMemory } from "./memoryEntry.ts";
+
+it.each([
+  ["thread:12345678-1234-1234-1234-123456789abc", "12345678"],
+  ["12345678-without-colon", "12345678"],
+  ["thread:abc", "hbb1648c5"],
+  ["thread:!?@#$%^a", "h3073ecfb"],
+  ["nested:thread:abcdefgh-rest", "abcdefgh"],
+  ["thread:ab!cd_-$remaining", "abcd_-"],
+])("uses a portable memory filename handle for %s", (thread, expected) => {
+  assert.strictEqual(memoryThreadPrefix(thread), expected);
+});
 
 it("uses a bounded path-safe slug with a fallback", () => {
   assert.strictEqual(memorySlug("  Fix: Cache / ../ 🧠  "), "fix-cache");

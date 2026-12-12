@@ -1,3 +1,7 @@
+/**
+ * Best-effort automatic memory: no durable outbox or hard-crash recovery.
+ * Abrupt exit or capture exceeding the bounded shutdown drain can lose pending entries.
+ */
 import type { OrchestrationV2Run, OrchestrationV2StoredEvent } from "@t3tools/contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

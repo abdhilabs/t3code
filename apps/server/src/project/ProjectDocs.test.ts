@@ -120,7 +120,7 @@ it.effect(
         yield* docs.init("secure");
         const memory = {
           run: "literal-prefix",
-          thread: "thread:foo",
+          thread: "thread:12345678-1234-1234-1234-123456789abc",
           title: "Fix",
           date: "2026-12-12T12:00:00+00:00",
           provider: "codex",
@@ -139,8 +139,8 @@ it.effect(
           thread: "thread-foo",
         });
         assert.include(
-          yield* docs.read("secure", "memory/2026-12-12-thread%3Af-fix.md"),
-          'thread: "thread:foo"',
+          yield* docs.read("secure", "memory/2026-12-12-12345678-fix.md"),
+          'thread: "thread:12345678-1234-1234-1234-123456789abc"',
         );
         assert.include(
           yield* docs.read("secure", "memory/2026-12-12-thread-f-fix.md"),
