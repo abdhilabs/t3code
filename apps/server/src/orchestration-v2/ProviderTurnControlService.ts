@@ -1,4 +1,5 @@
 import * as ProjectDocs from "../project/ProjectDocs.ts";
+import * as ServerSettings from "../serverSettings.ts";
 import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
 import { Quiescence } from "@t3tools/shared/Quiescence";
 import {
@@ -109,6 +110,7 @@ export const layer: Layer.Layer<
   never,
   | EventSink.EventSinkV2
   | ProjectDocs.ProjectDocs
+  | ServerSettings.ServerSettingsService
   | McpAppModelContext.McpAppModelContext
   | ProjectionStore.ProjectionStoreV2
   | ProviderSessionManager.ProviderSessionManagerV2
@@ -120,6 +122,7 @@ export const layer: Layer.Layer<
     const sessions = yield* ProviderSessionManager.ProviderSessionManagerV2;
     const mcpAppModelContext = yield* McpAppModelContext.McpAppModelContext;
     const projectDocs = yield* ProjectDocs.ProjectDocs;
+    const serverSettings = yield* ServerSettings.ServerSettingsService;
 
     const load = Effect.fn("ProviderTurnControlService.load")(function* (input: {
       readonly threadId: ThreadId;
@@ -440,7 +443,10 @@ export const layer: Layer.Layer<
           const { thread } = yield* projections.getThreadRecords(input.threadId, []);
           const appContext = [
             ...mcpContext,
-            ...(yield* projectDocs.promptContext(thread.projectId)),
+            ...(yield* projectDocs.promptContext(
+              thread.projectId,
+              (yield* serverSettings.getSettings).projectSettingsOverrides[thread.projectId],
+            )),
           ];
           yield* loaded.session.value
             .steerTurn({

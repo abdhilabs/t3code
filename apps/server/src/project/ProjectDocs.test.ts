@@ -1,8 +1,12 @@
 import { assert, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
+import * as Console from "effect/Console";
+import * as DateTime from "effect/DateTime";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as Logger from "effect/Logger";
+import * as References from "effect/References";
 import * as ServerConfig from "../config.ts";
 import * as Sqlite from "../persistence/Sqlite.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
@@ -270,6 +274,168 @@ it.effect(
         ),
       );
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);
+
+it.effect("injects the newest three memory entries within the default character budget", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const base = yield* fs.makeTempDirectoryScoped();
+    const opened: Array<string> = [];
+    yield* Effect.gen(function* () {
+      const docs = yield* ProjectDocs.ProjectDocs;
+      for (const day of [1, 5, 2, 4, 3]) {
+        yield* docs.write(
+          "recent",
+          `memory/2026-12-0${day}-entry.md`,
+          `---\ndate: "2026-12-0${day}T12:00:00Z"\nkind: "note"\ntitle: "Entry ${day}"\nsource: "agent"\n---\n\nBody ${day}\n`,
+        );
+      }
+      yield* docs.write("recent", "decisions/2026-12-09.md", "Not memory");
+      const context = yield* docs.promptContext("recent");
+      const memory = context.find((entry) => entry.key.endsWith(":memory"));
+      assert.isDefined(memory);
+      assert.isAtMost(memory!.text.length, 4000);
+      assert.deepEqual(
+        [...memory!.text.matchAll(/Body (\d)/g)].map((match) => match[1]),
+        ["5", "4", "3"],
+      );
+      assert.include(memory!.text, "Entry 5");
+      assert.include(memory!.text, "2026-12-05T12:00:00Z");
+      assert.include(memory!.text, "note");
+      assert.notInclude(memory!.text, "Not memory");
+      assert.deepEqual(
+        opened.map((file) => file.slice(file.lastIndexOf("/") + 1)),
+        ["2026-12-05-entry.md", "2026-12-04-entry.md", "2026-12-03-entry.md"],
+      );
+      yield* Console.log(
+        `Readback evidence: ${memory!.text.length}/4000 characters; order 5,4,3`,
+      ).pipe(Effect.provideService(Console.Console, globalThis.console));
+      for (const [name, hour] of [
+        ["a", 18],
+        ["z", 10],
+        ["m", 14],
+        ["b", 16],
+      ] as const) {
+        const file = `memory/2026-12-06-${name}.md`;
+        yield* docs.write(
+          "recent",
+          file,
+          `---\ndate: "2026-12-06"\nkind: "auto"\n---\nSame-day ${name}`,
+        );
+        const date = DateTime.toDateUtc(DateTime.makeUnsafe(`2026-12-06T${hour}:00:00Z`));
+        yield* fs.utimes(`${base}/docs/recent/${file}`, date, date);
+      }
+      const sameDay = (yield* docs.promptContext("recent")).find((entry) =>
+        entry.key.endsWith(":memory"),
+      )!;
+      assert.deepEqual(
+        [...sameDay.text.matchAll(/Same-day (\w)/g)].map((match) => match[1]),
+        ["a", "b", "m"],
+      );
+    }).pipe(
+      Effect.provide(
+        ProjectDocs.layer.pipe(
+          Layer.provide(Sqlite.layerMemory),
+          Layer.provide(ServerConfig.layerTest(base, base)),
+          Layer.provide(
+            Layer.succeed(FileSystem.FileSystem, {
+              ...fs,
+              stream: (file, options) => {
+                opened.push(file);
+                return fs.stream(file, options);
+              },
+            }),
+          ),
+        ),
+      ),
+    );
+  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);
+
+it.effect("disables memory readback and omits missing memory stores", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const base = yield* fs.makeTempDirectoryScoped();
+    const problems: Array<string> = [];
+    const logger = Logger.make(({ logLevel }) => {
+      if (logLevel === "Warn" || logLevel === "Error") problems.push(logLevel);
+    });
+    yield* Effect.gen(function* () {
+      const docs = yield* ProjectDocs.ProjectDocs;
+      assert.lengthOf(yield* docs.promptContext("missing"), 3);
+      yield* docs.write(
+        "off",
+        "memory/2026-12-05-entry.md",
+        '---\ndate: "2026-12-05"\nkind: "auto"\n---\nSecret body',
+      );
+      assert.lengthOf(yield* docs.promptContext("off", { memoryReadbackCount: 0 }), 3);
+      yield* fs.remove(`${base}/docs/off/memory`, { recursive: true });
+      assert.lengthOf(yield* docs.promptContext("off"), 3);
+      assert.deepEqual(problems, []);
+    }).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          ProjectDocs.layer.pipe(
+            Layer.provide(Sqlite.layerMemory),
+            Layer.provide(ServerConfig.layerTest(base, base)),
+          ),
+          Logger.layer([logger]),
+          Layer.succeed(References.MinimumLogLevel, "Info"),
+        ),
+      ),
+    );
+  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);
+
+it.effect("truncates only memory bodies, preserves labels and respects a configured budget", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const base = yield* fs.makeTempDirectoryScoped();
+    yield* Effect.gen(function* () {
+      const docs = yield* ProjectDocs.ProjectDocs;
+      yield* docs.write(
+        "huge",
+        "memory/2026-12-05-entry.md",
+        `---\ndate: "2026-12-05"\nkind: "decision"\ntitle: "Complete title"\nsource: "agent"\n---\n${"long body ".repeat(10000)}`,
+      );
+      const context = yield* docs.promptContext("huge", {
+        memoryReadbackCount: 1,
+        memoryReadbackCharBudget: 512,
+      });
+      const memory = context.find((entry) => entry.key.endsWith(":memory"))!;
+      assert.isDefined(memory);
+      assert.isAtMost(memory.text.length, 512);
+      assert.include(memory.text, "… (truncated)");
+      assert.include(memory.text, "Title: Complete title\n");
+      assert.include(memory.text, "Date: 2026-12-05\nKind: decision\n");
+      assert.notInclude(memory.text, "---");
+      assert.isTrue(memory.text.endsWith("</memory-entry>\n</project-memory>"));
+      assert.lengthOf(yield* docs.promptContext("huge", { memoryReadbackCharBudget: 1 }), 3);
+      yield* Console.log(
+        `Truncation evidence: ${memory.text.length}/512 characters; complete metadata; explicit marker`,
+      ).pipe(Effect.provideService(Console.Console, globalThis.console));
+      for (const day of [6, 7]) {
+        yield* docs.write(
+          "huge",
+          `memory/2026-12-0${day}-entry.md`,
+          `---\ndate: "2026-12-0${day}"\nkind: "auto"\n---\n${"body ".repeat(10000)}`,
+        );
+      }
+      const shared = (yield* docs.promptContext("huge")).find((entry) =>
+        entry.key.endsWith(":memory"),
+      )!;
+      assert.isAtMost(shared.text.length, 4000);
+      assert.lengthOf([...shared.text.matchAll(/<memory-entry /g)], 3);
+      assert.lengthOf([...shared.text.matchAll(/… \(truncated\)/g)], 3);
+    }).pipe(
+      Effect.provide(
+        ProjectDocs.layer.pipe(
+          Layer.provide(Sqlite.layerMemory),
+          Layer.provide(ServerConfig.layerTest(base, base)),
+        ),
+      ),
+    );
+  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
 
 it.effect("atomically allocates memory suffixes and deduplicates run delivery across restart", () =>

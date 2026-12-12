@@ -1180,14 +1180,8 @@ export const layer: Layer.Layer<
           failure,
           threadDisposition: "reusable",
         });
-        const responseStreamingMode = yield* Effect.gen(function* () {
-          const responseStreamingMode = yield* serverSettings.getSettings.pipe(
-            Effect.map(
-              (settings) =>
-                resolveProjectSettings(settings, input.appThread.projectId).settings
-                  .responseStreamingMode,
-            ),
-          );
+        const preparedSettings = yield* Effect.gen(function* () {
+          const currentSettings = yield* serverSettings.getSettings;
           yield* input.baseline ?? captureRunBaseline(input);
           if (
             input.shouldStartProviderTurn !== undefined &&
@@ -1195,7 +1189,7 @@ export const layer: Layer.Layer<
           ) {
             return null;
           }
-          return responseStreamingMode;
+          return currentSettings;
         }).pipe(
           Effect.catchCause((cause) =>
             Effect.gen(function* () {
@@ -1239,9 +1233,13 @@ export const layer: Layer.Layer<
               }),
           ),
         );
-        if (responseStreamingMode === null) {
+        if (preparedSettings === null) {
           return;
         }
+        const responseStreamingMode = resolveProjectSettings(
+          preparedSettings,
+          input.appThread.projectId,
+        ).settings.responseStreamingMode;
         const terminalEvent = yield* Ref.make<ProviderTerminalEvent | null>(null);
         const latestTurnItemOrdinal = yield* Ref.make(input.providerTurnOrdinal * 100);
         const latestProviderThread = yield* Ref.make(input.providerThread);
@@ -2332,7 +2330,10 @@ export const layer: Layer.Layer<
         );
         const appContext = [
           ...mcpContext,
-          ...(yield* projectDocs.promptContext(input.appThread.projectId)),
+          ...(yield* projectDocs.promptContext(
+            input.appThread.projectId,
+            preparedSettings.projectSettingsOverrides[input.appThread.projectId],
+          )),
         ];
         const turnInput = {
           appThread: input.appThread,
