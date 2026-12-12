@@ -130,13 +130,33 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         );
         assert.strictEqual(invalid._tag, "Failure");
         const patch = yield* decodeServerSettingsPatch({
-          projectSettingsOverrides: { [project]: { autoMemoryEnabled: false } },
+          projectSettingsOverrides: {
+            [project]: {
+              autoMemoryEnabled: false,
+              memoryReadbackCount: 0,
+              memoryReadbackCharBudget: 512,
+            },
+          },
         });
         yield* service.updateSettings(patch);
         const saved = yield* decodeServerSettingsJson(
           yield* fs.readFileString(config.settingsPath),
         );
         assert.strictEqual(saved.projectSettingsOverrides[project]?.autoMemoryEnabled, false);
+        assert.strictEqual(saved.projectSettingsOverrides[project]?.memoryReadbackCount, 0);
+        assert.strictEqual(saved.projectSettingsOverrides[project]?.memoryReadbackCharBudget, 512);
+        for (const override of [
+          { memoryReadbackCount: -1 },
+          { memoryReadbackCount: 1.5 },
+          { memoryReadbackCharBudget: 4001 },
+        ]) {
+          assert.strictEqual(
+            (yield* Effect.exit(
+              decodeServerSettingsPatch({ projectSettingsOverrides: { [project]: override } }),
+            ))._tag,
+            "Failure",
+          );
+        }
         assert.strictEqual(
           (yield* service.getSettings).projectSettingsOverrides[project]?.autoMemoryEnabled,
           false,

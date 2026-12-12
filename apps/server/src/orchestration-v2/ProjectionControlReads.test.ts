@@ -1,4 +1,5 @@
 import * as ProjectDocs from "../project/ProjectDocs.ts";
+import * as ServerSettings from "../serverSettings.ts";
 import { assert, it } from "@effect/vitest";
 import {
   EventId,
@@ -402,6 +403,7 @@ it.effect.each(storageCases)(
             Layer.provide(
               Layer.mergeAll(
                 layerSessions,
+                ServerSettings.layerTest(),
                 layerEvents,
                 McpAppModelContext.layerEmpty,
                 Layer.mock(ProjectDocs.ProjectDocs)({ promptContext: () => Effect.succeed([]) }),

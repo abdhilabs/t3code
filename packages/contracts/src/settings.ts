@@ -1289,6 +1289,12 @@ export type ProjectProviderInstanceOverride = typeof ProjectProviderInstanceOver
 export const ProjectSettingsOverrides = Schema.Struct({
   /** Project-only: omitted means enabled. */
   autoMemoryEnabled: Schema.optionalKey(Schema.Boolean),
+  memoryReadbackCount: Schema.optionalKey(
+    Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 100 })),
+  ),
+  memoryReadbackCharBudget: Schema.optionalKey(
+    Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 4000 })),
+  ),
   worktreeCleanup: Schema.optionalKey(WorktreeCleanup),
   defaultModelSelection: Schema.optionalKey(Schema.NullOr(ModelSelection)),
   defaultRuntimeMode: Schema.optionalKey(RuntimeMode),
@@ -1323,7 +1329,11 @@ export const ProjectSettingsOverrides = Schema.Struct({
   mcpServers: ForwardCompatibleOptional(McpServerProjectOverrides),
   disabledSkills: ForwardCompatibleOptional(DisabledSkillsProjectOverride),
 } satisfies Record<
-  ProjectScopedServerSettingKey | "providerInstances" | "autoMemoryEnabled",
+  | ProjectScopedServerSettingKey
+  | "providerInstances"
+  | "autoMemoryEnabled"
+  | "memoryReadbackCount"
+  | "memoryReadbackCharBudget",
   unknown
 >);
 export type ProjectSettingsOverrides = typeof ProjectSettingsOverrides.Type;
