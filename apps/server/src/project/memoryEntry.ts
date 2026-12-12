@@ -16,6 +16,17 @@ export interface MemoryEntry {
   readonly next: ReadonlyArray<string>;
 }
 
+export interface AgentMemoryEntry {
+  readonly thread: string;
+  readonly date: string;
+  readonly provider: string;
+  readonly model: string;
+  readonly kind: "decision" | "note";
+  readonly title: string;
+  readonly files: ReadonlyArray<string>;
+  readonly body: string;
+}
+
 export const memorySlug = (title: string) =>
   title
     .toLowerCase()
