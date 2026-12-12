@@ -13,6 +13,7 @@ import {
   memorySlug,
   memoryThreadPrefix,
   serializeMemory,
+  type AgentMemoryEntry,
   type MemoryEntry,
 } from "./memoryEntry.ts";
 import * as ServerConfig from "../config.ts";
@@ -30,6 +31,14 @@ export class ProjectDocsError extends Schema.TaggedError<ProjectDocsError>()("Pr
 export class ProjectDocs extends Context.Service<
   ProjectDocs,
   {
+    readonly appendAgentMemory: (
+      projectId: string,
+      entry: AgentMemoryEntry,
+      commit?: boolean,
+    ) => Effect.Effect<
+      { readonly path: string; readonly revision: string | null },
+      ProjectDocsError
+    >;
     readonly appendMemory: (
       projectId: string,
       entry: MemoryEntry,
@@ -461,7 +470,35 @@ const make = Effect.gen(function* () {
     },
     (effect, id) => mutations.withLock(id, effect),
   );
+  const appendAgentMemory = Effect.fn("ProjectDocs.appendAgentMemory")(
+    function* (id: string, entry: AgentMemoryEntry, shouldCommit = true) {
+      if (
+        !entry.title.trim() ||
+        /[\x00-\x1f\x7f\u2028\u2029]/.test(entry.title) ||
+        entry.title.length > 4000
+      )
+        return yield* invalid();
+      yield* init(id);
+      const basename = `${entry.date.slice(0, 10)}-${memoryThreadPrefix(entry.thread)}-${entry.kind}-${memorySlug(entry.title)}`;
+      let file = `memory/${basename}.md`;
+      let suffix = 2;
+      while (yield* io(fs.exists(yield* safePath(id, file)))) {
+        file = `memory/${basename}-${suffix++}.md`;
+      }
+      const { body, ...metadata } = entry;
+      const content = `---\n${Object.entries({ ...metadata, source: "agent" })
+        .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
+        .join("\n")}\n---\n\n${body}`;
+      yield* write(id, file, content);
+      const revision = shouldCommit
+        ? yield* commit(id, `memory(${entry.kind}): ${entry.title}`, [file])
+        : null;
+      return { path: file, revision };
+    },
+    (effect, id) => mutations.withLock(id, effect),
+  );
   return ProjectDocs.of({
+    appendAgentMemory,
     appendMemory,
     init,
     list,
