@@ -118,6 +118,34 @@ it.effect(
       yield* Effect.gen(function* () {
         const docs = yield* ProjectDocs.ProjectDocs;
         yield* docs.init("secure");
+        const memory = {
+          run: "literal-prefix",
+          thread: "thread:foo",
+          title: "Fix",
+          date: "2026-12-12T12:00:00+00:00",
+          provider: "codex",
+          model: "sol",
+          status: "completed",
+          duration: "1s",
+          files: [],
+          commits: [],
+          changed: [],
+          next: [],
+        };
+        yield* docs.appendMemory("secure", memory);
+        yield* docs.appendMemory("secure", {
+          ...memory,
+          run: "hyphen-prefix",
+          thread: "thread-foo",
+        });
+        assert.include(
+          yield* docs.read("secure", "memory/2026-12-12-thread%3Af-fix.md"),
+          'thread: "thread:foo"',
+        );
+        assert.include(
+          yield* docs.read("secure", "memory/2026-12-12-thread-f-fix.md"),
+          'thread: "thread-foo"',
+        );
         for (const file of [
           "../escape",
           ".git/config",
@@ -242,4 +270,91 @@ it.effect(
         ),
       );
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);
+
+it.effect("atomically allocates memory suffixes and deduplicates run delivery across restart", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const base = yield* fs.makeTempDirectoryScoped();
+    const vcs = yield* VcsProcess.VcsProcess;
+    const entry = {
+      run: "run-1",
+      thread: "abcdefgh-thread",
+      title: "Fix cache",
+      date: "2026-12-12T12:00:00+00:00",
+      provider: "codex",
+      model: "sol",
+      status: "completed",
+      duration: "1m 5s",
+      files: ["src/cache.ts"],
+      commits: [],
+      changed: ["Fixed cache"],
+      next: [],
+    };
+    const persistence = Sqlite.layerConfig;
+    const run = <A, E>(body: (docs: ProjectDocs.ProjectDocs["Service"]) => Effect.Effect<A, E>) =>
+      Effect.flatMap(ProjectDocs.ProjectDocs, body).pipe(
+        Effect.provide(
+          ProjectDocs.layer.pipe(
+            Layer.provide(persistence),
+            Layer.provide(ServerConfig.layerTest(base, base)),
+          ),
+        ),
+      );
+    yield* run((docs) =>
+      Effect.gen(function* () {
+        yield* docs.write("memory", "draft.md", "Operator draft\n");
+        yield* docs.write("memory", "architecture.md", "Staged operator edit\n");
+        const git = (args: ReadonlyArray<string>) =>
+          vcs.run({ operation: "test", command: "git", args, cwd: `${base}/docs/memory` });
+        yield* git(["add", "--", "architecture.md"]);
+        const indexBefore = (yield* git(["diff", "--cached", "--binary"])).stdout;
+        yield* Effect.all(
+          [
+            docs.appendMemory("memory", entry),
+            docs.appendMemory("memory", { ...entry, run: "run-2" }),
+          ],
+          { concurrency: "unbounded" },
+        );
+        assert.deepEqual(
+          (yield* docs.list("memory"))
+            .filter((file) => file.path.endsWith(".md") && file.path.startsWith("memory/"))
+            .map((file) => file.path),
+          ["memory/2026-12-12-abcdefgh-fix-cache-2.md", "memory/2026-12-12-abcdefgh-fix-cache.md"],
+        );
+        assert.strictEqual((yield* git(["diff", "--cached", "--binary"])).stdout, indexBefore);
+        assert.strictEqual(yield* docs.read("memory", "draft.md"), "Operator draft\n");
+        assert.strictEqual(
+          yield* docs.show("memory", "HEAD", "architecture.md"),
+          "# Architecture\n",
+        );
+        assert.strictEqual(
+          (yield* Effect.exit(docs.show("memory", "HEAD", "draft.md")))._tag,
+          "Failure",
+        );
+        assert.lengthOf(yield* docs.log("memory"), 3);
+        assert.strictEqual(
+          (yield* docs.log("memory"))[0]?.message,
+          "memory: Fix cache (2026-12-12)",
+        );
+      }),
+    );
+    yield* run((docs) =>
+      Effect.gen(function* () {
+        yield* docs.appendMemory("memory", {
+          ...entry,
+          title: "Renamed title",
+          date: "2026-12-13T12:00:00+00:00",
+        });
+        assert.lengthOf(yield* docs.log("memory"), 3);
+        assert.include(
+          yield* docs.read("memory", "memory/2026-12-12-abcdefgh-fix-cache.md"),
+          "Fixed cache",
+        );
+      }),
+    );
+  }).pipe(
+    Effect.scoped,
+    Effect.provide(VcsProcess.layer.pipe(Layer.provideMerge(NodeServices.layer))),
+  ),
 );

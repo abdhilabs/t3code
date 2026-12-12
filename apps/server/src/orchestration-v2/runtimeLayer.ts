@@ -1,3 +1,4 @@
+import * as ProjectMemory from "../project/ProjectMemory.ts";
 import * as ProjectDocs from "../project/ProjectDocs.ts";
 import * as WorktreeBranchSync from "./WorktreeBranchSync.ts";
 import * as GuestShareService from "../guest/GuestShareService.ts";
@@ -103,8 +104,13 @@ const layerStores = Layer.mergeAll(
   TurnItemPositionStore.layer,
 );
 
+export const layerProjectMemory = ProjectMemory.layer.pipe(
+  Layer.provide(Layer.mergeAll(ProjectDocs.layer, ProjectionStore.layer, ProjectStore.layer)),
+);
+
 // The server provides this same layer to thread subscriptions; memoized, they share one registry.
 export const layerEventSink = EventSink.layerFromStores.pipe(
+  Layer.provide(layerProjectMemory),
   Layer.provide(Layer.mergeAll(layerStores, ProjectionStore.layer, ThreadViewers.layer)),
 );
 const layerProjectionMaintenanceProvided = ProjectionMaintenance.layer.pipe(

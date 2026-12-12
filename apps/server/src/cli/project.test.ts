@@ -390,6 +390,7 @@ const makeThreadPersistenceLayer = Effect.fn("ProjectCliTest.makeThreadPersisten
       ProjectionStore.layer,
       EventStore.layer,
     ).pipe(
+      Layer.provideMerge(ServerSettings.layerTest()),
       Layer.provideMerge(SqlitePersistence.layerConfig),
       Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       Layer.provide(ServerConfig.layer(config)),

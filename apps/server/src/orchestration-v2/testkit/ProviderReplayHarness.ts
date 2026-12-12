@@ -1,3 +1,4 @@
+import * as ProjectMemory from "../../project/ProjectMemory.ts";
 import * as ProjectDocs from "../../project/ProjectDocs.ts";
 import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
 import { DEFAULT_SIGNAL_EXPORT } from "@t3tools/shared/observability";
@@ -10,6 +11,8 @@ import type {
   ProviderReplayTranscript,
   ResponseStreamingMode,
 } from "@t3tools/contracts";
+import * as Config from "effect/Config";
+import * as Option from "effect/Option";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -72,9 +75,17 @@ export function makeReplayServerConfig(
   return Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({
+    const evidence = yield* Config.option(Config.String("T3_REPLAY_EVIDENCE_DIR")).pipe(
+      Effect.orDie,
+    );
+    if (Option.isSome(evidence)) yield* fs.makeDirectory(evidence.value, { recursive: true });
+    const directoryOptions = {
       prefix: `t3-orchestration-v2-replay-${safeScenario}-`,
-    });
+      ...(Option.isSome(evidence) ? { directory: evidence.value } : {}),
+    };
+    const baseDir = yield* Option.isSome(evidence)
+      ? fs.makeTempDirectory(directoryOptions)
+      : fs.makeTempDirectoryScoped(directoryOptions);
     const stateDir = path.join(baseDir, "userdata");
     const logsDir = path.join(stateDir, "logs");
     const providerLogsDir = path.join(logsDir, "provider");
@@ -266,6 +277,7 @@ export function layerProviderReplay<Transcript extends ProviderReplayTranscript,
   | EffectWorker.OrchestrationEffectWorkerV2
   | EventSink.EventSinkV2
   | ProjectDocs.ProjectDocs
+  | ProjectMemory.ProjectMemory
   | CommandOutputRecorder.CommandOutputRecorder
   | ProviderSessionManager.ProviderSessionManagerV2,
   Error | MigrationError | PlatformError.PlatformError | SqlError
@@ -377,6 +389,7 @@ export function layerWithRegistry<Error>(
   const layerReplayRuntime = Layer.mergeAll(
     RuntimeLayer.layerCore,
     RuntimeLayer.layerEventSink,
+    RuntimeLayer.layerProjectMemory,
     EffectOutbox.layer,
     // The same memoized instances the orchestrator and run execution service use.
     PreviewAgentActivity.layer,

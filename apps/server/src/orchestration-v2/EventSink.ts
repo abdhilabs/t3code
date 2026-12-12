@@ -1,3 +1,4 @@
+import * as ProjectMemory from "../project/ProjectMemory.ts";
 import {
   CommandId,
   type OrchestrationV2Run,
@@ -70,6 +71,11 @@ export class EventSinkStreamError extends Schema.TaggedError<EventSinkStreamErro
 
 export const EventSinkV2Error = Schema.Union([EventSinkWriteError, EventSinkStreamError]);
 export type EventSinkV2Error = typeof EventSinkV2Error.Type;
+
+interface PreparedRunOutcomes {
+  readonly metrics: ReadonlyArray<RunOutcome>;
+  readonly memories: ReadonlyArray<ProjectMemory.SettledMemory>;
+}
 
 interface ProviderBatchPublication {
   readonly publish: Array<Effect.Effect<void>>;
@@ -292,6 +298,7 @@ const layerBase: Layer.Layer<
 > = Layer.effect(
   EventSinkV2,
   Effect.gen(function* () {
+    const memory = yield* Effect.serviceOption(ProjectMemory.ProjectMemory);
     const sql = yield* SqlClient.SqlClient;
     const threadViewers = yield* ThreadViewers.ThreadViewers;
     const commandReceipts = yield* CommandReceiptStore.CommandReceiptStoreV2;
@@ -325,13 +332,16 @@ const layerBase: Layer.Layer<
     // Recorded before publication, so an interrupted publish cannot lose a committed outcome.
     const publishStoredEvents = (
       events: ReadonlyArray<OrchestrationV2StoredEvent>,
-      outcomes: ReadonlyArray<RunOutcome>,
+      outcomes: PreparedRunOutcomes,
     ) =>
       runOutcomes
-        .record(outcomes)
+        .record(outcomes.metrics)
         .pipe(
           Effect.andThen(eventStore.publishCommitted(events)),
           Effect.andThen(publishLiveEvents(events)),
+          Effect.andThen(
+            Option.isSome(memory) ? memory.value.schedule(outcomes.memories) : Effect.void,
+          ),
         );
 
     // Serialize commit and publish; reordered publication makes clients drop earlier sequences.
@@ -472,8 +482,11 @@ const layerBase: Layer.Layer<
           if (batch !== undefined) batch.projectedSequence = sequence;
           else yield* recordProjectedSequence(sequence);
         }
-        // Read lineage here, on the connection this transaction holds; see makeRunOutcomeRecorder.
-        return yield* runOutcomes.prepare(storedEvents);
+        // Read on this transaction's connection; deletion cleanup can purge items after commit.
+        return {
+          metrics: yield* runOutcomes.prepare(storedEvents),
+          memories: Option.isSome(memory) ? yield* memory.value.prepare(storedEvents) : [],
+        };
       });
 
     // The enclosing write or commit span already traces this per-event projection merge.
@@ -514,7 +527,7 @@ const layerBase: Layer.Layer<
         projectedThreadIds(input.events),
         Effect.gen(function* () {
           if (input.onlyIf !== undefined && !(yield* input.onlyIf)) {
-            return { committed: [], outcomes: [] };
+            return { committed: [], outcomes: { metrics: [], memories: [] } };
           }
           // Check ownership in the same transaction that claims the native session.
           const imported = input.unlessNativeThreadOwned;
@@ -528,7 +541,8 @@ const layerBase: Layer.Layer<
                 AND json_extract(payload_json, '$.nativeThreadRef.nativeId') = ${imported.nativeThreadRef.nativeId}
               LIMIT 1
             `;
-            if (owners.length > 0) return { committed: [], outcomes: [] };
+            if (owners.length > 0)
+              return { committed: [], outcomes: { metrics: [], memories: [] } };
           }
           // Checkpoint capture can finish after a cohort writer reads its parent run.
           // Merge in this transaction so the event log and projection keep that completion.

@@ -1825,11 +1825,12 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
       );
       // Stands in for a long send or delegated bookkeeping holding the busy thread's lock.
       const lockHeld = yield* Deferred.make<void>();
+      const releaseBusyLock = yield* Deferred.make<void>();
       const busyLock = yield* executor
         .withLock(
           busyThreadId,
           Deferred.succeed(lockHeld, undefined).pipe(
-            Effect.andThen(Effect.sleep("1 minute")),
+            Effect.andThen(Deferred.await(releaseBusyLock)),
             Effect.andThen(Effect.sync(() => order.push("busy thread's lock released"))),
           ),
         )
@@ -1838,9 +1839,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
 
       yield* endRun(busyRun);
       yield* endRun(idleRun);
-      yield* TestClock.adjust("1 minute");
-      yield* Fiber.join(busyLock);
       yield* Fiber.join(queuedRunStarted);
+      assert.deepEqual(order, ["idle thread's queued run started"]);
+      yield* Deferred.succeed(releaseBusyLock, undefined);
+      yield* Fiber.join(busyLock);
 
       assert.deepEqual(order, ["idle thread's queued run started", "busy thread's lock released"]);
     }),

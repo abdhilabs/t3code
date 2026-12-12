@@ -112,6 +112,47 @@ function strictSecretReferencePaths(
 }
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings", (it) => {
+  it.effect(
+    "roundtrips the project automatic-memory opt-out through settings updates and disk",
+    () =>
+      Effect.gen(function* () {
+        const service = yield* ServerSettingsModule.ServerSettingsService;
+        const config = yield* ServerConfig.ServerConfig;
+        const fs = yield* FileSystem.FileSystem;
+        const project = ProjectId.make("memory-settings");
+        assert.isUndefined(
+          (yield* service.getSettings).projectSettingsOverrides[project]?.autoMemoryEnabled,
+        );
+        const invalid = yield* Effect.exit(
+          decodeServerSettingsPatch({
+            projectSettingsOverrides: { [project]: { autoMemoryEnabled: "false" } },
+          }),
+        );
+        assert.strictEqual(invalid._tag, "Failure");
+        const patch = yield* decodeServerSettingsPatch({
+          projectSettingsOverrides: { [project]: { autoMemoryEnabled: false } },
+        });
+        yield* service.updateSettings(patch);
+        const saved = yield* decodeServerSettingsJson(
+          yield* fs.readFileString(config.settingsPath),
+        );
+        assert.strictEqual(saved.projectSettingsOverrides[project]?.autoMemoryEnabled, false);
+        assert.strictEqual(
+          (yield* service.getSettings).projectSettingsOverrides[project]?.autoMemoryEnabled,
+          false,
+        );
+        yield* service.updateSettings({
+          projectSettingsOverrides: { [project]: { autoMemoryEnabled: true } },
+        });
+        assert.strictEqual(
+          (yield* service.getSettings).projectSettingsOverrides[project]?.autoMemoryEnabled,
+          true,
+        );
+        yield* service.updateSettings({ projectSettingsOverrides: { [project]: null } });
+        assert.isUndefined((yield* service.getSettings).projectSettingsOverrides[project]);
+      }).pipe(Effect.provide(layerServerSettings())),
+  );
+
   it.effect("persists and broadcasts model preferences to other connected clients", () =>
     Effect.scoped(
       Effect.gen(function* () {

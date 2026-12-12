@@ -9,6 +9,12 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";
 import type { ProjectDocsCommit, ProjectDocsFile, ProjectDocsStatus } from "@t3tools/contracts";
+import {
+  memorySlug,
+  memoryThreadPrefix,
+  serializeMemory,
+  type MemoryEntry,
+} from "./memoryEntry.ts";
 import * as ServerConfig from "../config.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 
@@ -24,6 +30,10 @@ export class ProjectDocsError extends Schema.TaggedError<ProjectDocsError>()("Pr
 export class ProjectDocs extends Context.Service<
   ProjectDocs,
   {
+    readonly appendMemory: (
+      projectId: string,
+      entry: MemoryEntry,
+    ) => Effect.Effect<void, ProjectDocsError>;
     readonly promptContext: (
       projectId: string,
     ) => Effect.Effect<
@@ -66,6 +76,8 @@ export class ProjectDocs extends Context.Service<
     ) => Effect.Effect<void, ProjectDocsError>;
   }
 >()("t3/project/ProjectDocs") {}
+
+const encodeRun = Schema.encodeEffect(Schema.fromJsonString(Schema.String));
 
 const seeds = {
   "AGENTS.md":
@@ -287,11 +299,21 @@ const make = Effect.gen(function* () {
     yield* io(fs.makeDirectory(path.dirname(target), { recursive: true }));
     yield* io(fs.writeFileString(target, content));
   });
-  const commit = Effect.fn("ProjectDocs.commit")(function* (id: string, message: string) {
+  const commit = Effect.fn("ProjectDocs.commit")(function* (
+    id: string,
+    message: string,
+    paths?: ReadonlyArray<string>,
+  ) {
     if (!message.trim() || message.length > 4096 || message.includes("\0")) return yield* invalid();
     yield* list(id);
-    yield* git(id, ["add", "--", "."]);
-    yield* git(id, ["commit", "-m", message]);
+    for (const file of paths ?? []) yield* safePath(id, file);
+    yield* git(id, ["add", "--", ...(paths ?? ["."])]);
+    yield* git(id, [
+      "commit",
+      "-m",
+      message,
+      ...(paths === undefined ? [] : ["--only", "--", ...paths]),
+    ]);
     return (yield* git(id, ["rev-parse", "HEAD"])).trim();
   });
   const show = Effect.fn("ProjectDocs.show")(function* (
@@ -399,7 +421,48 @@ const make = Effect.gen(function* () {
         ),
     }),
   );
+  const appendMemory = Effect.fn("ProjectDocs.appendMemory")(
+    function* (id: string, entry: MemoryEntry) {
+      yield* init(id);
+      const encodedRun = yield* encodeRun(entry.run).pipe(Effect.mapError(invalid));
+      const day = entry.date.slice(0, 10);
+      const threadPrefix = `${memoryThreadPrefix(entry.thread)}-`;
+      const prefix = `${day}-${threadPrefix}`;
+      const memoryDir = yield* safePath(id, "memory");
+      yield* io(fs.makeDirectory(memoryDir, { recursive: true }));
+      const names = yield* io(fs.readDirectory(memoryDir));
+      for (const name of names.filter(
+        (name) => name.slice(11).startsWith(threadPrefix) && name.endsWith(".md"),
+      )) {
+        const file = `memory/${name}`;
+        const content = yield* read(id, file);
+        if (!content.startsWith(`---\nrun: ${encodedRun}\n`)) continue;
+        // A failed commit leaves the entry available for the next delivery to finish.
+        if ((yield* git(id, ["status", "--porcelain", "--", file])).length > 0)
+          yield* commit(
+            id,
+            `memory: ${entry.title.replace(/[\x00-\x1f\x7f]+/g, " ").slice(0, 512)} (${day})`,
+            [file],
+          );
+        return;
+      }
+      const basename = `${prefix}${memorySlug(entry.title)}`;
+      let file = `memory/${basename}.md`;
+      let suffix = 2;
+      while (yield* io(fs.exists(yield* safePath(id, file)))) {
+        file = `memory/${basename}-${suffix++}.md`;
+      }
+      yield* write(id, file, serializeMemory(entry));
+      yield* commit(
+        id,
+        `memory: ${entry.title.replace(/[\x00-\x1f\x7f]+/g, " ").slice(0, 512)} (${day})`,
+        [file],
+      );
+    },
+    (effect, id) => mutations.withLock(id, effect),
+  );
   return ProjectDocs.of({
+    appendMemory,
     init,
     list,
     read,
