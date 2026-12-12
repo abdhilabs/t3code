@@ -6,8 +6,6 @@ import {
   type DesktopUpdateState,
 } from "@t3tools/contracts";
 import { desktopUpdateChannelOf } from "@t3tools/shared/cliRelease";
-import { errorTag } from "@t3tools/shared/observability";
-import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -154,66 +152,8 @@ export class DesktopUpdates extends Context.Service<
   }
 >()("@t3tools/desktop/updates/DesktopUpdates") {}
 
-function redactMessage(message: string): string {
-  return (message.split(/[\r\n]/, 1)[0] ?? "")
-    .replace(/\b(?:https?|file):\/\/[^\s"'<>]+/gi, "[redacted URL]")
-    .replace(/\b(?:Bearer|Basic)\s+[^\s,;]+/gi, "[redacted credential]")
-    .replace(
-      /\b(?:authorization|proxy-authorization|cookie|set-cookie)\s*[:=].*$/gi,
-      "[redacted header]",
-    )
-    .replace(
-      /\b[\w-]*(?:token|password|secret|credential|api[_-]?key)[\w-]*\s*[:=]\s*(?:"[^"]*"|'[^']*'|[^\s,;]+)/gi,
-      "[redacted credential]",
-    )
-    .slice(0, 512)
-    .replace(/\p{Surrogate}$/u, "");
-}
-
-function summarizeCause(cause: unknown, depth: number): string {
-  if (depth >= 3) return "[truncated cause]";
-  if (Cause.isCause(cause)) {
-    return cause.reasons
-      .slice(0, 3)
-      .map((reason) =>
-        reason._tag === "Fail"
-          ? summarizeCause(reason.error, depth + 1)
-          : reason._tag === "Die"
-            ? summarizeCause(reason.defect, depth + 1)
-            : "Interrupted",
-      )
-      .join("; ");
-  }
-  if (typeof cause === "string") return redactMessage(cause);
-  if (typeof cause !== "object" || cause === null) return errorTag(cause);
-
-  const error = cause as {
-    readonly message?: unknown;
-    readonly code?: unknown;
-    readonly cause?: unknown;
-  };
-  const code =
-    typeof error.code === "string" && /^[A-Z][A-Z0-9_]{0,127}$/.test(error.code)
-      ? ` [${error.code}]`
-      : "";
-  const message = typeof error.message === "string" ? `: ${redactMessage(error.message)}` : "";
-  const nested =
-    error.cause === undefined ? "" : `; caused by ${summarizeCause(error.cause, depth + 1)}`;
-  return `${errorTag(cause)}${code}${message}${nested}`;
-}
-
-export function describeUpdateErrorCause(cause: unknown): string {
-  try {
-    return summarizeCause(cause, 0)
-      .slice(0, 1024)
-      .replace(/\p{Surrogate}$/u, "");
-  } catch {
-    return "UnknownError";
-  }
-}
-
 // This fork never consumes upstream feeds, installer caches or restart markers, even when packaged.
-export const make = Effect.gen(function* () {
+const make = Effect.gen(function* () {
   const environment = yield* DesktopEnvironment.DesktopEnvironment;
   const desktopState = yield* DesktopState.DesktopState;
   const windows = yield* ElectronWindow.ElectronWindow;
